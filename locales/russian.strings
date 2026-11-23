@@ -94,8 +94,14 @@ access.window = "Вспомогательное окно";
 alert.aborted = "Операция прервана!";
 // Autosave popup
 alert.autoSave.auto = "Автосохранение через... $0с";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "Файл не найден, открыто автосохранение:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "Автосохранение, ожидание ввода...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "Простое нажатие позволяет выйти из режима трансформации.";
+alert.bend.desync = "Изгиб не синхронизирован!";
 alert.colorPicker = "Проведите пальцем по объекту для выбора цвета.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "Динамическая топология отключена";
@@ -115,23 +121,21 @@ alert.gizmo.editObject = "Режим редактирования объекта
 alert.gizmo.editPivot = "Режим редактирования опорной точки.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "Нажмите на объект или проведите по нему, чтобы включить или выключить группы граней.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "Скрыть карту высот";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "Карта высот включена!";
 // The user decided to display hidden faces
 alert.hideIgnored = "Скрытие игнорируется!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "Не удалось загрузить часть истории.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "Данные истории отсутствуют или повреждены, эту операцию нельзя отменить или повторить.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "У объекта нет отверстий!";
-// Button that turns the inspector off
-alert.inspect.hide = "Скрыть инспектор";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "Инспектор включён!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "Решетка не синхронизирована!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "Обновить решетку";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "Повреждённые объекты загружены как пустые группы: $0";
 // No operation occurred because the mesh is already manifold
@@ -162,6 +166,8 @@ alert.paintingHidden = "Рисование скрыто!";
 alert.quickSave = "Сохранение...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "Детализация находится на высоком уровне и может потребовать большое количество памяти!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "Некоторые копии репитеров отсутствуют!";
 // Hide the objects that are not selected
 alert.selection.isolate = "Изолирование выделения";
 // Show the objects that are hidden
@@ -268,6 +274,10 @@ binding.gamepad = "Геймпад";
 // Inverse direction zooming
 binding.invertZoomY = "Инверсия масштаба Y";
 binding.joystick = "Джойстик";
+binding.onBackground = "На фоне";
+binding.onBackground.help = "Удерживайте клавишу и тяните от фона, чтобы нарисовать лассо.
+
+По умолчанию используется настройка инструмента в меню «Жест».";
 binding.pan.backward = "Панорама назад";
 binding.pan.down = "Панорама вниз";
 binding.pan.forward = "Панорама вперед";
@@ -444,6 +454,7 @@ camera.view = "Просмотр";
 clipboard = "Буфер обмена";
 clipboard.copied = "Скопировано в буфер обмена";
 clipboard.copy = "Копировать";
+clipboard.cut = "";
 clipboard.paste = "Вставить";
 
 color = "Цвет";
@@ -476,10 +487,29 @@ cube.right = "Справа";
 cube.top = "Сверху";
 
 curve.bevel = "Фаска";
+// Curve type: Bézier points with two handles
+curve.bezier = "Безье";
 curve.bspline = "B-сплайн";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "Масштаб от центра";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "Привязка центра";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "2 пальца";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "Купол";
+curve.dome.help = "Скругляет вершину спада в купол вместо острия.";
 curve.editor = "Редактор кривой";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "Развернуть";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "Задержка удержания";
+curve.holdDelay.help = "Когда эта кнопка включена, долго нажмите на точку или ручку кривой, затем тяните:
+• Точка: меняет её резкость. Удерживайте перед перетаскиванием, чтобы изменить все точки.
+• Ручка Безье: двигается без противоположной ручки, и точка становится острой.
+• Радиус, поворот, интенсивность, отверстие и т. д.: меняет все значения вместе (режимы 2 и N).
+
+С IK долгое нажатие на точку блокирует или разблокирует все точки.";
 curve.ik = "IK";
 curve.ik.help = "Обратная кинематика (IK): перетаскивайте точку, чтобы задать позу кривой; связанные точки следуют за ней. Нажмите на точку, чтобы заблокировать или разблокировать её. Удерживайте точку, чтобы заблокировать или разблокировать все точки. Заблокированные точки остаются на месте; перетаскивайте замок, чтобы двигать всю кривую.";
 curve.ik.stretch = "Растяжение";
@@ -503,6 +533,8 @@ curve.radius = "Радиус";
 curve.sharpness = "Резкость";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "Сдвиг";
+curve.shift.help = "Сдвигает спад к центру или к краю кисти.";
+curve.simplify = "Упростить";
 // snap
 curve.snap = "Привязка";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -531,6 +563,7 @@ curve.snap.normal.help = "Воздействует только на перву�
 
 Расстояние до соседней точки сохраняется.";
 curve.snap.offset = "Сдвиг";
+curve.snap.offset.bottom = "Профиль";
 curve.snap.offset.help = "Значение 100% равно радиусу трубки или половине размера повторяемых объектов в направлении поверхности.";
 curve.snap.surface = "Поверхность";
 curve.snap.vertex = "Вершина";
@@ -591,6 +624,28 @@ debug.logInputs ="Журнал событий";
 debug.logs = "Журнал";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "Перенос слов";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "Память";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "$0 с назад";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "Разбивка";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "Наведите на блок, чтобы увидеть подробности";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "Прочие: $0";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "Пауза";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "Размеры сцены не обновляются во время задачи";
+// Memory window: total memory the system charges the app
+debug.memory.process = "Процесс";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "Подробности в статистике";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "Временная шкала";
 debug.parallel = "Многопоточность: общая";
 debug.parallelSculpt = "Многопоточность: скульптинг";
 debug.pathTrace = "Рендер: трассировка путей";
@@ -664,8 +719,13 @@ extract.polish.corners.help = "Переключает между Смягчен�
 extract.polish.sharp = "Острый край";
 // Preview extract
 extract.preview = "Предпросмотр";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "Углы";
+extract.profile.corners.help = "Сохраняет углы контура острыми, а не скругляет их. Лучше всего на чистом контуре: неровная граница становится шероховатой.";
 extract.profile.width = "Ширина";
 extract.relax.help = "Сглаживает направление выдавливания (нормали поверхности), чтобы вылепленные детали не создавали шипы на извлечённом меше. Сами детали сохраняются.";
+extract.separate = "Отделить";
+extract.separate.help = "Создаёт отдельный объект для каждой выбранной группы граней. Если выключено, выбранные группы граней остаются объединёнными в один объект.";
 extract.side.bevel = "Фаска";
 extract.side.bevel.help = "Ширина наклонного переднего края. Глубина ограничена половиной высоты.";
 extract.side.divisions = "Деления стенки";
@@ -684,7 +744,6 @@ extract.wall = "Стенка";
 
 // Auto save section
 file.autoSave = "Автосохранение";
-file.autoSave.confirm = "Отключить автосохранение?";
 // Delete the current autoSave data
 file.autoSave.delete = "Сбросить автосохранение";
 file.autoSave.help = "Регулярно сохраняйте проект в отдельном файле.
@@ -706,6 +765,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "Исследовать";
 // Export scene file
 file.export = "Экспорт";
+file.export.3mf.color = "";
+file.export.3mf.color.filament = "";
+file.export.3mf.color.help = "";
+file.export.3mf.color.none = "";
+file.export.3mf.color.vertex = "";
+file.export.3mf.filaments = "";
+file.export.3mf.filaments.help = "";
+file.export.3mf.join = "";
+file.export.3mf.join.help = "";
+file.export.3mf.unit = "";
+file.export.3mf.unit.help = "";
+file.export.3mf.warning = "";
 file.export.color0 = "Цвета вершин";
 file.export.color1 = "Окрашивание PBR";
 file.export.color1.help = "Экспорт шероховатости, металличности и окрашивания масок. Будет игнорироваться другими программами.";
@@ -814,6 +885,8 @@ file.import.skipTextures = "Игнорировать текстуры";
 file.import.skipTextures.help = "Не загружать встроенные текстуры из файла.";
 // Import file section
 file.import.title = "Импорт";
+file.import.zbrush.dynamicSubdivision = "Динамическое подразделение";
+file.import.zbrush.dynamicSubdivision.help = "Преобразует Dynamic Subdivision из ZBrush в уровни мультиразрешения. Отключите, чтобы импортировать только низкополигональные меши и сэкономить память.";
 // Configure import options
 file.importSettings = "Настройки импорта";
 // Export the current selected objects instead of the entire scene
@@ -826,6 +899,13 @@ file.project.add = "Добавить на сцену";
 file.project.add.confirm = "Добавить $0 на сцену?";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "Копировать $0?";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "Файлы преобразованы в проекты: $0
+Исходные файлы находятся в $1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "Текущий проект";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "Это текущий открытый проект!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "Удалить $0?";
 // Delete a project (corresponding to the currently opened one)
@@ -867,6 +947,12 @@ file.quarantine.deleteAll = "Удалить все";
 file.quarantine.failedImport = "Ошибка импорта";
 // $0 = number of days
 file.quarantine.help = "Данные проектов, покинувших папку проектов, и файлы, заменённые при импорте, хранятся здесь $0 дн. Неудачно импортированные файлы остаются, пока вы их не удалите.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "Больше не спрашивать";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "Недавние файлы";
 // Render a screenshot of the scene
 file.render = "Рендеринг";
 // height of exported screenshot
@@ -894,14 +980,22 @@ file.render.warn = "Высокое разрешение экспорта ($0x$1)
 Обязательно сохраните проект в случае, если вашему устройству не хватит видео-ОЗУ и произойдет аварийное завершение работы.";
 // width of exported screenshot
 file.render.width = "Ширина";
-// Open file explorer
-file.scope = "Область применения";
-file.scope.external = "На месте";
-file.scope.external.help = "При импорте проекта из внешнего источника сохранение перезапишет оригинальный файл.
-Автосохранение не поддерживается для внешних проектов.";
-file.scope.internal = "Внутренний";
-file.scope.internal.help = "Поведение по умолчанию, такое же, как и на мобильном. 
-Проекты сохраняются только внутри основной папки Nomad.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "Новые проекты";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "Где сохранять проекты?";
+// Last line of that popup
+file.scope.ask.help = "Это можно изменить позже в меню «Файлы».";
+file.scope.external = "На моём компьютере";
+file.scope.external.help = "Как в других настольных приложениях.
+Сохранение открывает проводник. Проект, открытый с компьютера, сохраняется поверх своего файла.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "Компьютер";
+file.scope.internal = "Внутри Nomad";
+file.scope.internal.help = "Как на iPad и Android.
+Проекты сохраняются в папке Nomad и отображаются в меню «Файлы».";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "Nomad";
 file.select.all = "Все";
 // Filter nodes that we want to export
 file.select.include = "Включать";
@@ -979,24 +1073,31 @@ gesture.history.hold = "Долгое нажатие";
 gesture.history.hold.help = "Продолжительно зажать 2/3 пальца.";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "Долгое нажатие";
-gesture.mask.holdIdle = "Инструмент";
-gesture.mask.holdIdle.help = "Долгое нажатие и отпускание без движения для переключения между Mask и SelMask.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "Штрих";
-gesture.mask.holdStroke.help = "Долгое нажатие будет переключать между Mask и SelMask и начинать новый штрих.
+gesture.longPress.drag = "Долгое нажатие + перетаскивание";
+gesture.longPress.drag.help = "Долгое нажатие, затем перетаскивание: инструмент переключается между кистью и лассо на один штрих. Сглаживание переключается на инструмент «Выбрать».
 
-По окончании штриха предыдущий инструмент выбирается обратно.";
+В конце штриха снова выбирается прежний.";
+gesture.longPress.release = "Долгое нажатие + отпускание";
+gesture.longPress.release.help = "Долгое нажатие и отпускание без движения: инструмент переключается между кистью и лассо и остаётся в этом режиме.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "Удерж.";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "Маска одним касанием";
-gesture.mask.oneTap.help = "Позволяет быстрой клавише произвести действие «Маска», однократно нажав на экран, не зажимая быструю клавишу маски.
-
-Это включит следующие жесты:
-• нажатие на фон произведет инверсию маски
-• нажатие на зону маски произведет размытие маски
-• нажатие на зону без маски усилит резкость маски";
 // Mouse/Trackpad
 gesture.mouse = "Мышь";
 gesture.node = "Редактирование узла";
+gesture.onBackground = "На фоне";
+gesture.onBackground.help = "Удерживайте быструю клавишу или кнопку инструмента и тяните от фона, чтобы нарисовать лассо. Сглаживание рисует его инструментом «Выбрать».
+
+Когда выключено, перетаскивание начинает штрих вне объекта, если он разрешён, иначе перемещает камеру.
+
+Каждая привязка клавиш может переопределить эту настройку.";
+gesture.oneTap.help = "Позволяет вызвать быструю клавишу инструмента одним касанием экрана, не удерживая кнопку.";
+gesture.oneTap.hide.help = "• Фон: инвертировать скрытые грани
+• Меш: скрыть часть под касанием";
+gesture.oneTap.mask.help = "• Фон: инвертировать маску
+• Замаскированная область: размыть маску
+• Незамаскированная область: повысить резкость маски";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "Отклонение ладони";
 gesture.palmRejection.confirm = "Отключите эту функцию, если у вас возникают сложности при работе с холстом!";
@@ -1018,7 +1119,6 @@ gesture.sculpt = "Скульптурирование";
 gesture.select = "Выбрать объект";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "Быстрая клавиша";
-gesture.smooth.holdSelect.help = "Долгое нажатие переключит на инструмент выбора на время выбора штриха.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "Привязка штриха";
 gesture.strokeSnap.delay = "Задержка удержания";
@@ -1043,6 +1143,13 @@ gesture.tool.select = "Выбрать";
 gesture.tool.transform = "Трансформация";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "Трекпад";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "Редактор кривой";
+gesture.trackpad.curve.help = "Перемещайтесь по редакторам кривых и форм с помощью трекпада. Сведение двух пальцев всегда изменяет масштаб.";
+gesture.trackpad.curve.pan = "Панорамирование";
+gesture.trackpad.curve.pan.help = "Два пальца панорамируют редактор. Колесо мыши по-прежнему масштабирует.";
+gesture.trackpad.curve.zoom = "Масштаб";
+gesture.trackpad.curve.zoom.help = "Прокрутка двумя пальцами масштабирует, как колесо мыши.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "Два пальца";
 gesture.trackpad.two.help = "Перемещайтесь по виду с помощью трекпада. Сведение двух пальцев всегда изменяет масштаб, а поворот управляет наклоном; если поднять один палец, включится другое действие.";
@@ -1105,8 +1212,22 @@ history.replay.camera = "Восстановление камеры";
 history.replay.camera.help = "Камера следует за воспроизводимыми операциями, даже если опция «Восстановление камеры» в истории отключена.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "Воспроизвести историю?";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "Ручки";
+history.replay.handles.help = "Показывает гизмо, ручки и наложения инструментов в окне просмотра.";
 history.replay.help = "Возвращается к началу, затем повторяет операции по одной с этой скоростью (операций в секунду).
 Нажмите кнопку ещё раз, чтобы остановить. Отмена, повтор или нажатие на запись также останавливают воспроизведение.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "Уменьшение интерфейса";
+history.replay.minify.help = "Скрывает и элементы управления воспроизведением. Коснитесь экрана, чтобы приостановить воспроизведение.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "Воспроизведение приостановлено";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "В конец";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "Продолжить";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "Остановить здесь";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "Возврат";
 history.replay.reverse.help = "Отменяет операции от текущего состояния до начала вместо воспроизведения с начала.";
@@ -1315,6 +1436,8 @@ item.edit = "Правка";
 item.edit.help = "Добавляет плоскость, уже сформированную этим штампом, со слоем скульптинга и одним четырёхугольником на пиксель.
 
 Отредактируйте её и снова запеките через `Топология -> Запекание -> VDM`.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "Включить";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "Исправить";
 item.fix.help = "Исправляет само изображение: среднее значение, инверсию, поворот.
@@ -1372,6 +1495,8 @@ item.searchFolder = "Искать только в этой папке";
 item.select = "Выбрать";
 // Show an item (object, layer, etc)
 item.show = "Показать";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "";
 // Show the name of every item under its preview image
 item.showName = "Показывать имена";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1518,7 +1643,18 @@ light.type.point = "Точечный";
 light.type.spot = "Прожектор";
 
 link.address = "Это устройство";
-link.ai.request = "";
+link.ai.allow = "Разрешить ИИ-приложения";
+link.ai.allow.help = "Позволяет ИИ-приложениям на этом компьютере управлять Nomad через MCP.
+
+Скопируйте адрес и добавьте его в ИИ-приложение как HTTP MCP-сервер или скопируйте промпт настройки и отправьте его ИИ. Вход и ключ не нужны.
+
+Nomad спрашивает один раз, прежде чем приложение получит управление. Удалите его из сопряжённых устройств, чтобы вопрос появился снова.";
+link.ai.copy = "Копировать адрес MCP";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "Копировать промпт настройки";
+link.ai.portBusy = "Порт $0 занят другим приложением";
+link.ai.prompt = "Добавь Nomad как MCP-сервер: имя nomad, транспорт HTTP, URL $0, без аутентификации.";
+link.ai.request = "$0 хочет управлять Nomad";
 link.approve = "Принять";
 link.bridges = "Скрипты моста (GitHub)";
 link.cameras = "Камеры";
@@ -1561,7 +1697,7 @@ link.mode.nomad.help = "Выберите Хост на одном устройс
 link.nearby = "Устройства поблизости";
 link.objects = "Объекты и геометрия";
 link.off = "Выкл.";
-link.pairings = "";
+link.pairings = "Сопряжённые устройства";
 link.peer = "Узел";
 link.peerAddress = "Адрес клиента";
 link.port = "Сетевой порт";
@@ -1616,8 +1752,8 @@ material.displacement.apply = "Применить";
 material.displacement.apply.help = "Сдвигает вершины на величину смещения, затем удаляет карту. Результат попадает в активный слой.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "Высота";
-material.displacement.space.help = "Локально: высота растет и уменьшается вместе с масштабом объекта.
-Мир: высота остается прежней при любом масштабе объекта.";
+material.displacement.space.help = "• Локально: высота растет и уменьшается вместе с масштабом объекта.
+• Мир: высота остается прежней при любом масштабе объекта.";
 // Light that the surface can emit (glow)
 material.emissive = "Излучение";
 // Invert which side of the object's triangles is culled
@@ -1655,13 +1791,15 @@ material.pbrRefraction.warning = "Для преломления необходи
 // See glossary
 material.pbrRoughnessMetalness.warning = "Для шероховатости и металличности необходим режим затенения PBR.";
 // See glossary
+material.pbrShadowCatcher.warning = "Для ловушки теней необходим режим затенения PBR.";
+// See glossary
 material.pbrSubsurface.warning = "Для подповерхности необходим режим затенения PBR.";
 // material (additive and blending) will write into depth
 material.preRefract = "Проход до рефракции";
 material.preRefract.help = "Заставляет прозрачные материалы отрисовываться до прохода рефракции.
 
 Полезно, когда материал с рефракцией рендерится перед другими прозрачными поверхностями.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "Применить пресет материала";
 // Material preview in the viewport
 material.preview = "Предпросмотр материала";
@@ -1698,7 +1836,7 @@ material.texture.mipmap = "Мипмап";
 // Nearest Filtering (closest sample)
 material.texture.nearest = "Ближайший";
 // Help on the link buttons of the texture settings: a linked section is shared by every linked texture channel
-material.texture.sync = "";
+material.texture.sync = "Общее для всех связанных текстур";
 // Textures, basically images wrapped on models (synonym: Maps, Texture maps)
 material.textures = "Текстуры";
 material.textures.help = "Импортированные изображения синхронизируются с исходным файлом, когда вы возвращаетесь в Nomad.";
@@ -1876,6 +2014,8 @@ paint.gradient = "Градиент";
 paint.gradient.mirror.help = "Отражает кривую относительно середины линии: редактируйте одну половину, вторая следует за ней.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "Конечный материал";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "Продолжает за контуром: поверхность вокруг формы получает конечный материал.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "Копирует материал рисования в конечный материал.";
 // Factor/Opacity of paint tool
@@ -2119,11 +2259,16 @@ pressure.useGlobal.help = "По умолчанию инструменты исп
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "Примитивы";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "Базовая линия";
 primitive.box = "Коробка";
 // Box
 primitive.boxRegular = "Одинаковый размер (куб)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "Крышка";
+primitive.cap.clamp = "Ограничить перекрытие";
+primitive.cap.clamp.help = "Останавливает фаску до столкновения рёбер, сохраняя чистые петли квадов и ровный верх. Выключите, чтобы протолкнуть полную фаску сквозь узкие участки.";
+primitive.cap.clamp.short = "Ограничить";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "Заполнение";
 primitive.cap.grid = "Сетка";
@@ -2183,6 +2328,7 @@ primitive.planeSameSize = "Одинаковый размер (квадрат)";
 primitive.profile = "Профиль";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "Точка";
+primitive.profile.sync.help = "Изменения этого профиля также применяются к другим объектам, которые используют его с включённой синхронизацией.";
 primitive.profile.viewport = "Отображать во вьюпорте";
 // project points onto a sphere
 primitive.projectSphere = "Сфера";
@@ -2190,6 +2336,21 @@ primitive.projectSphere = "Сфера";
 primitive.radius = "Радиус";
 primitive.radius.end = "Конец радиуса";
 primitive.radius.start = "Начало радиуса";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "Форма";
+primitive.shape.edit = "Правка";
+primitive.shape.empty = "В этом файле не найдено заполненных форм.";
+primitive.shape.limit = "Достигнут предел граней. Увеличьте его, чтобы показать всю форму.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "Порядок";
+primitive.shape.order.help = "Формы спереди назад. Удерживайте строку, затем перетащите её, чтобы изменить порядок. Отпустите кривую на верхней половине строки, чтобы сгруппировать её с этой строкой. Коснитесь группы, чтобы перемещать, вращать или масштабировать её целиком. Отверстие вырезает все формы под ним, сплошная форма заполняет отверстия под ней.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "Перекрытия";
+primitive.shape.overlaps.help = "Как кривые группы заполняются там, где перекрываются. Вырез: кривая внутри другой всегда вырезает её. Заливка: перекрывающиеся кривые складываются, если только одна из них не нарисована в обратном направлении.";
 // Size (of cube x dimension)
 primitive.size = "Размер";
 primitive.sizeX = "Размер X";
@@ -2205,8 +2366,11 @@ primitive.text.bend = "Изгиб";
 primitive.text.bold = "Полужирный";
 primitive.text.boldItalic = "Полужирный курсив";
 primitive.text.center = "Центрование";
+primitive.text.conform = "Прилегание";
+primitive.text.conform.help = "Насколько точно меш следует поверхности. Меньшие значения игнорируют мелкие неровности и приближают форму к жёсткой.";
 primitive.text.depth = "Глубина";
 primitive.text.edit = "Изменить текст";
+primitive.text.fan = "Веер";
 primitive.text.font = "Шрифт";
 primitive.text.italic = "Курсив";
 primitive.text.left = "Слева";
@@ -2253,6 +2417,8 @@ primitive.triplanar.title.help = "Трипланарность использу�
 
 Вы можете использовать функцию топологической связи в панели масок для окрашивания плоскости, влияющей на остальные плоскости.";
 primitive.tube = "Трубка";
+primitive.tube.unfold = "Без складок";
+primitive.tube.unfold.help = "Сжимает внутреннюю сторону крутых изгибов, чтобы трубка не складывалась сама на себя.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "Завершить";
 
@@ -2312,9 +2478,9 @@ repeater.surface.scatter = "Рассеять";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "Перемешать";
 repeater.surface.shuffle.help = "Выбирает новый случайный набор.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "Привязать";
-repeater.surface.snap.help = "Проецирует ось оригинала на ближайшую точку поверхности и выравнивает его вертикальную ось по нормали. Копии следуют за ним.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "Сбросить дочерний";
+repeater.surface.snap.help = "Возвращает первый дочерний объект на поверхность: его опорную точку — в ближайшую точку, его верхнюю ось — вдоль нормали. Размер сохраняется, остальные дочерние объекты следуют за ним.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "Интервалы";
 repeater.surface.spacing.help = "Минимальное расстояние между двумя копиями. Перемешать создаёт другое расположение.";
@@ -2487,6 +2653,24 @@ settings.multires.lowResVertices.help = "Более низкое разреше�
 // Maximum number of vertices (points)
 settings.multires.maxVertices = "Максимальное количество вершин";
 settings.multires.maxVertices.help = "Nomad не проводит проверку памяти перед проведением подразделения, высокое количество полигонов может привести к аварийному завершению работы.";
+// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
+settings.navigator = "Навигатор";
+// Alignment (can be auto/on/off)
+settings.navigator.align = "Ограничить выравнивание";
+settings.navigator.align.help = "Выравнивание видов по осям мира. Если включено, возможно только 6 направлений привязки.
+
+В автоматическом режиме ограничение будет применяться только если камера находится в режиме Орбиты.";
+// Extra snapping views on the edges and corners of the navigator
+settings.navigator.edgeCorner = "Рёбра и углы";
+settings.navigator.edgeCorner.help = "Добавляет виды привязки к рёбрам и углам (янтарные зоны).";
+// Flip the camera (rotate 180° to see the other side)
+settings.navigator.flip = "Перевернуть на 180°";
+settings.navigator.flip.help = "Переверните вид, если вид уже зацеплен.";
+// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
+settings.navigator.turntable = "Перетаскивание в режиме турнтейбла";
+settings.navigator.turntable.help = "При перетаскивании Навигатора камера вращается без крена и останавливается на каждом виде привязки.
+
+Отключите этот параметр, чтобы перетаскивать Навигатор с вращением в режиме «Трекбол». В обоих случаях перетаскивание остаётся горизонтальным или вертикальным.";
 // These options will be reset when the app restarts
 settings.notSaved = "Эти опции не сохраняются в настройках.";
 // Outline (contour highlight around the selected object)
@@ -2537,27 +2721,13 @@ settings.showMasking = "Показать маску";
 settings.showPainting = "Показать окрашивание";
 // https://en.wikipedia.org/wiki/Shading
 settings.smoothShading = "Плавное затенение";
-// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
-settings.navigator = "Навигатор";
-// Alignment (can be auto/on/off)
-settings.navigator.align = "Ограничить выравнивание";
-settings.navigator.align.help = "Выравнивание видов по осям мира. Если включено, возможно только 6 направлений привязки.
-
-В автоматическом режиме ограничение будет применяться только если камера находится в режиме Орбиты.";
-// Extra snapping views on the edges and corners of the navigator
-settings.navigator.edgeCorner = "Рёбра и углы";
-settings.navigator.edgeCorner.help = "Добавляет виды привязки к рёбрам и углам (янтарные зоны).";
-// Flip the camera (rotate 180° to see the other side)
-settings.navigator.flip = "Перевернуть на 180°";
-settings.navigator.flip.help = "Переверните вид, если вид уже зацеплен.";
-// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
-settings.navigator.turntable = "Перетаскивание в режиме турнтейбла";
-settings.navigator.turntable.help = "При перетаскивании Навигатора камера вращается без крена и останавливается на каждом виде привязки.
-
-Отключите этот параметр, чтобы перетаскивать Навигатор с вращением в режиме «Трекбол». В обоих случаях перетаскивание остаётся горизонтальным или вертикальным.";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "Статистика";
 settings.stats.all = "Показать всю сцену";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "Подробности памяти";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "Касание открывает «Память»";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "Две стороны";
 settings.twoSided.help = "Грани будут видны с двух сторон.";
@@ -2612,13 +2782,13 @@ shading.textures.help = "В данный момент вы не можете с�
 
 Если вы импортируете файл с текстурами, эта функция должна стать доступна.
 
-• Поддерживаемые текстуры
-Непрозрачность: Освещено, маткап, не освещено
-Нормали: Освещено, маткап
-Цвет: Освещено, не освещено
-Излучение: Освещено
-Шероховатость: Освещено
-Металличность: Освещено";
+Поддерживаемые текстуры:
+• Непрозрачность: Освещено, маткап, не освещено
+• Нормали: Освещено, маткап
+• Цвет: Освещено, не освещено
+• Излучение: Освещено
+• Шероховатость: Освещено
+• Металличность: Освещено";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "Не освещено";
 shading.unlit.help = "Режим затенения цветами без освещения.";
@@ -2638,6 +2808,8 @@ space.local = "Локально";
 space.screen = "Экран";
 space.world = "Мир";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "Ресурсы";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "История на диске";
 // Polygon faces, not human faces
@@ -2656,11 +2828,15 @@ stat.ramOther = "Другое";
 // Memory taken by the scene
 stat.ramScene = "Сцена";
 stat.scene.vertex = "Вершины сцены";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "Неучтённое";
 stat.used = "Использовано: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "Использовано памяти";
 stat.vertex = "Вершина";
 stat.vertices = "Вершины";
+// VRAM = video memory on the graphics card
+stat.vram = "Видео-ОЗУ";
 // VRAM = video memory on the graphics card
 stat.vramRender = "Видео-ОЗУ рендеринг";
 // VRAM = video memory on the graphics card
@@ -2841,20 +3017,19 @@ stroke.depth.min = "Нижняя область";
 stroke.depth.offset = "Смещение по высоте";
 stroke.falloffProject = "Влияние";
 stroke.falloffProject.circle = "Круг";
-stroke.falloffProject.cylinder = "Цилиндр";
-stroke.falloffProject.help = "• Сфера (3D)
-Влияние вычисляется, исходя из расстояния от вершины до центра кисти.
-
-• Круг (2D)
-Сначала вершина проецируется на плоскость области, а затем вычисляется её расстояние до центра кисти.
+stroke.falloffProject.circle.help = "Сначала вершина проецируется на плоскость области, а затем вычисляется её расстояние до центра кисти.
 Это похоже на способ выборки альфа.";
+stroke.falloffProject.cylinder = "Цилиндр";
+stroke.falloffProject.cylinder.help = "Кисть игнорирует глубину вдоль оси силуэта и проходит сквозь весь меш.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "Гребень";
+stroke.falloffProject.ridge.help = "Спад идёт поперёк штриха: кривая становится сечением штриха.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "Отражает профиль поперёк штриха: вы редактируете одну сторону, другая следует за ней.
 
 Если выключено, кривая идёт от левой стороны штриха к его правой стороне.";
 stroke.falloffProject.sphere = "Сфера";
+stroke.falloffProject.sphere.help = "Влияние вычисляется, исходя из расстояния от вершины до центра кисти.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "Рандомизировать";
 stroke.jitter.period = "Период (медленнее)";
@@ -2907,6 +3082,17 @@ stroke.sculptOffset.help = "Применить регулярный сдвиг �
 // Share the radius value across all tools
 stroke.shareRadius = "Общий радиус";
 stroke.shareRadius.help = "Общий размер радиуса для всех инструментов.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "Боковая панель";
+stroke.sideBar.all = "Применить ко всем инструментам";
+stroke.sideBar.all.confirm = "Использовать эту раскладку боковой панели для всех инструментов?";
+stroke.sideBar.button = "Одна кнопка";
+stroke.sideBar.button.help = "Одна кнопка открывает список штрихов.";
+stroke.sideBar.column = "Все штрихи";
+stroke.sideBar.column.help = "По кнопке на каждый штрих. Радиус и интенсивность переходят во всплывающее окно каждого штриха.";
+stroke.sideBar.help = "Как боковая панель показывает штрихи, для каждого инструмента.";
+stroke.sideBar.hidden = "Скрыто";
+stroke.sideBar.hidden.help = "Без кнопки штриха. Выберите штрих в этом меню.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "Силуэт";
 stroke.silhouette.closest = "Ближайший";
@@ -2936,16 +3122,18 @@ stroke.trail.count.help = "Повторно применить самые пос
 stroke.trail.enable = "Шлейф за штрихом";
 stroke.trail.intensity = "Интенсивность шлейфа";
 stroke.trail.radius = "Радиус шлейфа";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "Точка";
 // Sculpt continuously
 stroke.type.drag = "Перетаскивание";
 // Lock a region and move it around
 stroke.type.grab = "Движение";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "Фиксация + интенсивность";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "Фиксация + радиус";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "Якорная интенсивность";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "Якорный радиус";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "Катить";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3033,20 +3221,40 @@ symmetry.toolIgnore = "Текущий инструмент игнорирует 
 toggle.auto = "Авто";
 toggle.no = "Нет";
 toggle.off = "Выкл.";
+toggle.on = "Вкл.";
 toggle.yes = "Да";
 
 // If an option is shared among the tools
 tool.all = "Все";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "Упорядочить";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "Изгиб";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "Активировать";
+tool.bend.activate.help = "Включите, чтобы изгибать объект кривой. Когда выключено, кривая перемещается, не изгибая объект, поэтому её можно сначала расположить.";
+tool.bend.fit = "Автоподгонка";
+tool.bend.fit.help = "Укладывает кривую вдоль середины объекта.";
+tool.bend.fitSurface = "По поверхности";
+tool.bend.fitSurface.help = "Укладывает кривую вдоль объекта по его поверхности.";
 // Ideally short strings
 tool.brush = "Кисть";
+tool.brush.clampRadius = "Не выходить за радиус";
+tool.brush.clampRadius.help = "Вершины никогда не выходят за радиус кисти, поэтому высокая интенсивность не оставляет шипов. Отключите для более сильного эффекта.";
 // Ideally short strings
 tool.clay = "Глина";
 // Ideally short strings (Subtract)
 tool.clay.sub = "Вычитание";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "Удал. слой";
+tool.conform = "Прилегание";
+tool.conform.attract = "Притяжение";
+tool.conform.attract.help = "Притягивает близкие части меша к другим поверхностям при перетаскивании. При 0% меш только сталкивается, не прилипая.";
+tool.conform.nodes = "Детали";
+tool.conform.selfCollide = "Самостолкновение";
+tool.conform.showNodes = "Узлы";
+tool.conform.wrap = "Обтянуть";
+tool.conform.wrap.help = "Притягивает меш к ближайшим поверхностям. Нажмите ещё раз, чтобы притянуть ближе.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "Борозда";
 tool.crease.offsetFactor = "Коэффициент смещения";
@@ -3096,6 +3304,8 @@ tool.gizmo.autoHide = "Скрывать при взаимодействии";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "Компактный";
 tool.gizmo.distribute = "Распределить";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "";
 // Ideally short strings
 tool.gizmo.editPivot = "Ось";
 // Angle threshold
@@ -3160,6 +3370,9 @@ tool.gizmo.tap.normal = "По нормали";
 tool.gizmo.tap.normal.help = "Переместить гизмо к первому пересечению и выровнять по нормали поверхности.";
 tool.gizmo.tap.pivot = "Одним касанием (режим «Ось»)";
 tool.gizmo.tap.pivot.help = "Работает только при включённой «Оси»: определяет, как перемещать опорную точку при одном касании поверхности сетки.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "";
+tool.gizmo.uniformRing.help = "";
 // Ideally short strings (Hide)
 tool.hide = "Скрыть";
 // Fill the object's hole
@@ -3173,6 +3386,8 @@ tool.hole.threshold = "Порог эпсилон";
 tool.hole.threshold.help = "Настройка этого значения может помочь работе алгоритма по заполнению дырок.";
 // Ideally short strings
 tool.inflate = "Надуть";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "Шар";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "Вставить";
 // Intensity of the tool (force)
@@ -3202,6 +3417,8 @@ tool.lattice.falloff = "Спад";
 tool.lattice.grid = "Точки решётки";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "Инвертировать выделение";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "Скрытые";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "Точки";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3356,20 +3573,29 @@ tool.shape = "Форма";
 tool.shape.band = "Полоса";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "Продлить";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "Продлить: обе";
+tool.shape.bandExtend.both.help = "Ближняя сторона тоже продолжается, со значением в начале кривой.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "Продлить: одна";
 tool.shape.bandExtend.help = "Продолжает за направляющими: дальняя сторона получает полное значение, а не обрывается на полосе.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "Продлить: выкл.";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "Обратить";
+tool.shape.bandWidth = "";
+tool.shape.bandWidth.help = "";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "Закрыт";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "Кривые";
 tool.shape.edit = "Правка";
-tool.shape.edit.help = "Выкл.: применить при отпускании.
-Вкл.: редактировать при отпускании.
-Удержание: применить при отпускании или удерживать для редактирования.";
 tool.shape.edit.longPress = "Правка: удержание";
+tool.shape.edit.longPress.help = "Применить при отпускании или удерживать для редактирования.";
 tool.shape.edit.off = "Правка: выкл.";
+tool.shape.edit.off.help = "Применить при отпускании.";
 tool.shape.edit.on = "Правка: вкл.";
+tool.shape.edit.on.help = "Редактировать при отпускании.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "Эллипс";
 // The selection ellipse will be centered around the cursor
@@ -3378,10 +3604,14 @@ tool.shape.ellipseCentered = "Центрование";
 tool.shape.ellipseCircle = "Круг";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "Переворот";
+tool.shape.join = "";
+tool.shape.join.help = "";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "Лассо";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "Линия";
+tool.shape.offset = "";
+tool.shape.offset.help = "";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "Путь";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3402,21 +3632,23 @@ tool.smooth = "Сглаживание";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "Сохранять углы";
 tool.smooth.corner.help = "Границы групп граней остаются на месте там, где они поворачивают больше чем на этот угол, поэтому углы остаются острыми, а стороны сглаживаются. Работает со «Сглаживание» и «Смягчение» группы граней.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "Острая граница";
+tool.smooth.group.help = "Границы групп граней только скользят вдоль себя, поэтому каждая группа сохраняет свой контур.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "Сохранить границы";
 tool.smooth.keepBoundary.help = "Вершины на границе сетки останутся неподвижными.";
+tool.smooth.keepBoundary.short = "Сохр. границы";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "Смягчение";
 tool.smooth.screen = "Сглаживание на экране";
 tool.smooth.screen.help = "Используйте эту опцию для получения сглаживания, не зависящего от топологии, даже при большом количестве полигонов.";
 tool.smooth.screen.samples = "Образцы экрана";
-tool.smooth.stable = "Стабильное сглаживание";
-tool.smooth.stable.help = "Пытается сделать сглаживание независимым от топологии.
-
-Этот режим лучше всего работает с различной плотностью топологии и с высоким значением интенсивности сглаживания.";
 tool.smooth.taubin = "Сохранить объем";
-tool.smooth.taubin.inflate = "Надуть";
-tool.smooth.taubin.shrink = "Уменьшить";
+tool.smooth.taubin.short = "Сохр. объём";
+tool.smooth.uniform = "Равномерное сглаживание";
+tool.smooth.uniform.help = "Масштабирует сглаживание по локальной длине рёбер, чтобы грубые области не сглаживались быстрее плотных.";
+tool.smooth.uniform.short = "Равномерно";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "Растушевка";
 tool.smudge.quality = "Качество";
@@ -3555,9 +3787,9 @@ topology.bake.title.help = "Создание текстур выполняетс
 После операции цвета вершин будут перемещены в новый отключенный слой, чтобы они игнорировались вместо того, чтобы умножаться на цветную текстуру.
 
 Чтобы выбрать, какие объекты будут использованы для запекания, применяется следующая логика:
-- все выбранные объекты и главный выделенный объект будут запеканы (самое яркое выделение в меню сцены)
-- если выбран только один объект, то Nomad учтет все видимые объекты.
-- если все объекты скрыты (например, через Solo), то учитывается вся сцена";
+• все выбранные объекты и главный выделенный объект будут запеканы (самое яркое выделение в меню сцены)
+• если выбран только один объект, то Nomad учтет все видимые объекты.
+• если все объекты скрыты (например, через Solo), то учитывается вся сцена";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "Скульптура достигает границы плоскости, поэтому при использовании штампа VDM покажет жёсткий край.";
 // Error shown when a VDM bake fails
@@ -3610,22 +3842,17 @@ topology.dynamic.detail = "Детали";
 topology.dynamic.global = "Глобально включить/выключить";
 topology.dynamic.method = "Дали базируются на...";
 topology.dynamic.method.constant = "Постоянная";
-topology.dynamic.method.help = "• Масштабирование
-Детализация зависит от близости к поверхности.
-
-• Радиус
-Инструмент `Радиус` определяет количество деталей.
-
-• Постоянная
-Деталь закреплена, а значение детализации связано со слайдером вокселей.";
+topology.dynamic.method.constant.help = "Деталь закреплена, а значение детализации связано со слайдером вокселей.";
 topology.dynamic.method.radius = "Радиус";
+topology.dynamic.method.radius.help = "Инструмент `Радиус` определяет количество деталей.";
 topology.dynamic.method.screen = "Экран";
+topology.dynamic.method.screen.help = "Детализация зависит от близости к поверхности.";
 topology.dynamic.quality = "Предпочтение...";
-topology.dynamic.quality.help = "Если вы выбираете опцию `Качество`, два основных различия:
-• улучшение применяется до скульптурирования, результатом является меньшее количество интерполирующих артефактов при окрашивании или скульптурировании очень мелких деталей
-• улучшение не применяется пошагово, при скульптурировании очень мелких деталей или быстрых штрихах топология будет корректно улучшаться";
 topology.dynamic.quality.quality = "Качество";
+topology.dynamic.quality.quality.help = "Улучшение применяется до скульптурирования, результатом является меньшее количество интерполирующих артефактов при окрашивании или скульптурировании очень мелких деталей.
+Улучшение не применяется пошагово, при скульптурировании очень мелких деталей или быстрых штрихах топология будет корректно улучшаться.";
 topology.dynamic.quality.speed = "Скорость";
+topology.dynamic.quality.speed.help = "Улучшает меньше точек штриха за один проход. Быстрее, но быстрые штрихи и очень мелкие детали могут оказаться менее проработанными.";
 topology.dynamic.useFalloff = "Использовать спад штрихов";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "Использовать нажим на радиусе";
@@ -3720,14 +3947,13 @@ topology.surface.extrapolate = "Экстраполяция вершин";
 topology.surface.method = "Метод";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "Упрощение";
-topology.surface.method.help = "Поведение динамической топологии:
-• Униформизация: добавление и удаление деталей
-• Подразделение: добавление деталей
-• Упрощение: удаление деталей";
+topology.surface.method.decimation.help = "Удаление деталей.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "Подразделение";
+topology.surface.method.subdivision.help = "Добавление деталей.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "Униформизация";
+topology.surface.method.uniformisation.help = "Добавление и удаление деталей.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "Перестройка меша";
 topology.surface.useMasking = "Защита области маски";

@@ -94,8 +94,14 @@ access.window = "Hjälpfönster";
 alert.aborted = "Operation avbruten!";
 // Autosave popup
 alert.autoSave.auto = "Autospara om... $0s";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "Filen hittades inte, den autosparade filen öppnades:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "Autospara, väntar på inmatning...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "Enkel beröring för att avsluta transformationsläge.";
+alert.bend.desync = "Böj är inte synkroniserat!";
 alert.colorPicker = "Dra på objektet för att välja en färg.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "Dynamisk topologi AV";
@@ -115,23 +121,21 @@ alert.gizmo.editObject = "Redigera objektläge.";
 alert.gizmo.editPivot = "Redigera pivotläge.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "Tryck eller dra på objektet för att slå på eller av ytgrupper.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "Dölj höjdkarta";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "Höjdkartan är på!";
 // The user decided to display hidden faces
 alert.hideIgnored = "Dölj ignoreras!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "En del av historiken kunde inte läsas in.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "Historikdata saknas eller är skadad, den här åtgärden kan inte ångras eller göras om.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "Objektet har inga hål!";
-// Button that turns the inspector off
-alert.inspect.hide = "Dölj inspektör";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "Inspektören är på!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "Gallret är inte synkroniserat!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "Uppdatera gallret";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "Skadade objekt, inlästa som tomma grupper: $0";
 // No operation occurred because the mesh is already manifold
@@ -162,6 +166,8 @@ alert.paintingHidden = "Målningen är dold!";
 alert.quickSave = "Sparar...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "Detaljvärdet är högt och kan kräva mycket minne!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "Vissa repeaterkopior saknas!";
 // Hide the objects that are not selected
 alert.selection.isolate = "Isolera markering";
 // Show the objects that are hidden
@@ -266,6 +272,10 @@ binding.gamepad = "Gamepad";
 // Inverse direction zooming
 binding.invertZoomY = "Vänd zoom Y";
 binding.joystick = "Joystick";
+binding.onBackground = "På bakgrunden";
+binding.onBackground.help = "Håll tangenten och dra från bakgrunden för att rita en lasso.
+
+Som standard följer den verktygsinställningen i menyn Gest.";
 binding.pan.backward = "Panorera bakåt";
 binding.pan.down = "Panorera nedåt";
 binding.pan.forward = "Panorera framåt";
@@ -442,6 +452,7 @@ camera.view = "Vy";
 clipboard = "Urklipp";
 clipboard.copied = "Kopierat till urklipp";
 clipboard.copy = "Kopiera";
+clipboard.cut = "";
 clipboard.paste = "Klistra in";
 
 color = "Färg";
@@ -474,10 +485,29 @@ cube.right = "Höger";
 cube.top = "Övre";
 
 curve.bevel = "Fasning";
+// Curve type: Bézier points with two handles
+curve.bezier = "Bézier";
 curve.bspline = "B-spline";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "Skala från mitten";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "Fäst mitten";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "2 fingrar";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "Kupol";
+curve.dome.help = "Rundar av toppen av avtoningen till en kupol i stället för en spets.";
 curve.editor = "Kurvredigerare";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "Förstora";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "Hållfördröjning";
+curve.holdDelay.help = "När den här knappen är på håller du intryckt på en kurvpunkt eller ett handtag och drar sedan:
+• Punkt: ändrar dess skärpa. Fortsätt hålla innan du drar för att ändra alla punkter.
+• Bézierhandtag: flyttar det utan det motsatta handtaget, så att punkten blir skarp.
+• Radie, rotation, intensitet, hål osv.: ändrar alla värden tillsammans (lägena 2 och N).
+
+Med IK håller du intryckt på en punkt för att låsa eller låsa upp alla punkter.";
 curve.ik = "IK";
 curve.ik.help = "Invers kinematik (IK): dra en punkt för att posera kurvan; anslutna punkter följer med. Tryck på en punkt för att låsa eller låsa upp den. Håll intryckt på en punkt för att låsa eller låsa upp alla punkter. Låsta punkter stannar på plats; dra ett lås för att flytta hela kurvan.";
 curve.ik.stretch = "Sträckning";
@@ -501,6 +531,8 @@ curve.radius = "Radie";
 curve.sharpness = "Skarphet";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "Förskjutning";
+curve.shift.help = "Skjuter avtoningen mot penselns mitt eller kant.";
+curve.simplify = "Förenkla";
 // snap
 curve.snap = "Snap";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -529,6 +561,7 @@ Flyttar angränsande punkter så att rörändarna linjeras med ytans normal.
 
 Avståndet till den angränsande punkten bevaras.";
 curve.snap.offset = "Förskjutning";
+curve.snap.offset.bottom = "Profil";
 curve.snap.offset.help = "Ett värde på 100% motsvarar rörets radie eller halva storleken på de upprepade objekten i riktning mot ytan.";
 curve.snap.surface = "Yta";
 curve.snap.vertex = "Vertex";
@@ -589,6 +622,28 @@ debug.logInputs ="Logga händelser";
 debug.logs = "Loggar";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "Radbrytning";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "Minne";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "för $0 s sedan";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "Uppdelning";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "Håll pekaren över ett block för att se detaljer";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "$0 övriga";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "Paus";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "Scenstorlekar pausade medan ett jobb körs";
+// Memory window: total memory the system charges the app
+debug.memory.process = "Process";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "Visa detaljer i statistiken";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "Tidslinje";
 debug.parallel = "Flertrådat: allmänt";
 debug.parallelSculpt = "Flertrådat: skulptering";
 debug.pathTrace = "Rendering: path tracing";
@@ -664,8 +719,13 @@ extract.polish.corners.help = "Växlar mellan Slappna av, som behåller de skarp
 extract.polish.sharp = "Skarp kant";
 // Preview extract
 extract.preview = "Förhandsgranska";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "Hörn";
+extract.profile.corners.help = "Håller konturens hörn skarpa i stället för att runda av dem. Fungerar bäst med en ren kontur: en ojämn kant blir grov.";
 extract.profile.width = "Bredd";
 extract.relax.help = "Jämnar ut extruderingsriktningen (ytnormalerna) så att skulpterade detaljer inte skapar spikar på den extraherade meshen. Själva detaljerna behålls.";
+extract.separate = "Separera";
+extract.separate.help = "Skapar ett separat objekt för varje vald ytgrupp. När det är av förblir de valda ytgrupperna sammanslagna i ett objekt.";
 extract.side.bevel = "Fasning";
 extract.side.bevel.help = "Den sluttande framkantens bredd. Djupet begränsas till halva höjden.";
 extract.side.divisions = "Väggdelningar";
@@ -684,7 +744,6 @@ extract.wall = "Vägg";
 
 // Auto save section
 file.autoSave = "Automatisk spara";
-file.autoSave.confirm = "Inaktivera Auto Spara?";
 // Delete the current autoSave data
 file.autoSave.delete = "Kassera Auto Spara";
 file.autoSave.help = "Spara ditt projekt i en separat fil med jämna mellanrum.
@@ -706,6 +765,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "Utforska";
 // Export scene file
 file.export = "Exportera";
+file.export.3mf.color = "";
+file.export.3mf.color.filament = "";
+file.export.3mf.color.help = "";
+file.export.3mf.color.none = "";
+file.export.3mf.color.vertex = "";
+file.export.3mf.filaments = "";
+file.export.3mf.filaments.help = "";
+file.export.3mf.join = "";
+file.export.3mf.join.help = "";
+file.export.3mf.unit = "";
+file.export.3mf.unit.help = "";
+file.export.3mf.warning = "";
 file.export.color0 = "Vertexfärger";
 file.export.color1 = "PBR målarfärg";
 file.export.color1.help = "Exportera grovhet, metallisk och maskmålning. Detta kommer att ignoreras av andra programvaror.";
@@ -814,6 +885,8 @@ file.import.skipTextures = "Hoppa över texturer";
 file.import.skipTextures.help = "Läs inte in inbäddade texturer från filen.";
 // Import file section
 file.import.title = "Importera";
+file.import.zbrush.dynamicSubdivision = "Dynamisk indelning";
+file.import.zbrush.dynamicSubdivision.help = "Gör om ZBrushs Dynamic Subdivision till multires-nivåer. Inaktivera för att bara importera lågpoly-meshen och spara minne.";
 // Configure import options
 file.importSettings = "Importera alternativ";
 // Export the current selected objects instead of the entire scene
@@ -826,6 +899,13 @@ file.project.add = "Lägg till i scenen";
 file.project.add.confirm = "Lägg till $0 till scenen?";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "Klon $0?";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "Filer konverterade till projekt: $0
+Originalfilerna finns i $1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "Aktuellt projekt";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "Det här är det aktiva projektet!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "Radera $0?";
 // Delete a project (corresponding to the currently opened one)
@@ -867,6 +947,12 @@ file.quarantine.deleteAll = "Radera alla";
 file.quarantine.failedImport = "Misslyckad import";
 // $0 = number of days
 file.quarantine.help = "Data från projekt som har lämnat projektmappen och filer som ersatts av en import sparas här i $0 dagar. Misslyckade importer finns kvar tills du raderar dem.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "Fråga inte igen";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "Senaste filer";
 // Render a screenshot of the scene
 file.render = "Rendera";
 // height of exported screenshot
@@ -894,14 +980,22 @@ file.render.warn = "Exportupplösningen är hög ($0x$1)!
 Se till att spara ditt projekt om din enhet får slut på VRAM och kraschar.";
 // width of exported screenshot
 file.render.width = "Bredd";
-// Open file explorer
-file.scope = "Omfång";
-file.scope.external = "På plats";
-file.scope.external.help = "När ett projekt importeras utifrån, kommer sparande att skriva över den ursprungliga filen.
-Autospar är inte stödd för externa projekt.";
-file.scope.internal = "Intern";
-file.scope.internal.help = "Standardbeteende, samma som mobil.
-Projekt sparas endast i huvudmappen för Nomad.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "Nya projekt";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "Var vill du spara projekt?";
+// Last line of that popup
+file.scope.ask.help = "Du kan ändra detta senare i menyn Filer.";
+file.scope.external = "På min dator";
+file.scope.external.help = "Som i andra datorprogram.
+Spara öppnar filutforskaren. Ett projekt som öppnats från datorn sparas över sin fil.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "Dator";
+file.scope.internal = "I Nomad";
+file.scope.internal.help = "Som på iPad och Android.
+Projekt sparas i Nomad-mappen och visas i menyn Filer.";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "Nomad";
 file.select.all = "Alla";
 // Filter nodes that we want to export
 file.select.include = "Inkludera";
@@ -979,24 +1073,31 @@ gesture.history.hold = "Håll intryckt";
 gesture.history.hold.help = "Håll två/tre fingrar nere.";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "Håll intryckt";
-gesture.mask.holdIdle = "Verktyg";
-gesture.mask.holdIdle.help = "Håll in och släpp utan att röra på dig för att växla mellan Mask och SelMask.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "Streck";
-gesture.mask.holdStroke.help = "Långtryck växlar mellan Mask och SelMask och börjar ett nytt drag.
+gesture.longPress.drag = "Håll intryckt + dra";
+gesture.longPress.drag.help = "Håll intryckt och dra sedan: verktyget växlar mellan pensel och lasso för ett penseldrag. Jämna ut växlar till verktyget Välj.
 
-I slutet av draget väljs det föregående verktyget tillbaka.";
+När penseldraget är klart väljs det föregående verktyget igen.";
+gesture.longPress.release = "Håll intryckt + släpp";
+gesture.longPress.release.help = "Håll intryckt och släpp utan att röra dig: verktyget växlar mellan pensel och lasso och stannar där.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "Håll";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "Enkeltapp kortkommandon";
-gesture.mask.oneTap.help = "Tillåt Mask-genvägen genom att trycka en gång på skärmen, utan att behöva hålla ned maskningsknappen.
-
-Det kommer att möjliggöra följande gester:
-• tryck på bakgrunden för att invertera masken
-• tryck på ett maskerat område för att sudda masken
-• tryck på ett omaskerat område för att skärpa masken";
 // Mouse/Trackpad
 gesture.mouse = "Mus";
 gesture.node = "Nodredigering";
+gesture.onBackground = "På bakgrunden";
+gesture.onBackground.help = "Håll verktygets kortkommando eller knapp och dra från bakgrunden för att rita en lasso. Jämna ut ritar den med verktyget Välj.
+
+När det är av startar dragningen ett penseldrag utanför objektet om det är tillåtet, annars flyttas kameran.
+
+Varje tangentbindning kan åsidosätta den här inställningen.";
+gesture.oneTap.help = "Aktivera verktygets kortkommando genom att trycka en gång på skärmen, utan att behöva hålla in kortkommandoknappen.";
+gesture.oneTap.hide.help = "• Bakgrund: invertera dolda ytor
+• Mesh: dölj den tryckta delen";
+gesture.oneTap.mask.help = "• Bakgrund: invertera masken
+• Maskerat område: sudda masken
+• Omaskerat område: skärp masken";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "Handflatsavvisning";
 gesture.palmRejection.confirm = "Se till att inaktivera detta alternativ om du har problem med att interagera med duken!";
@@ -1018,7 +1119,6 @@ gesture.sculpt = "Skulptera";
 gesture.select = "Markera objekt";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "Kortkommando";
-gesture.smooth.holdSelect.help = "Håll intryckt för att växla till väljverktyg under strokevalet.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "Fäst penseldrag";
 gesture.strokeSnap.delay = "Hålltid";
@@ -1043,6 +1143,13 @@ gesture.tool.select = "Välj";
 gesture.tool.transform = "Transformera";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "Styrplatta";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "Kurvredigerare";
+gesture.trackpad.curve.help = "Navigera i kurv- och formredigerarna med styrplattan. Två fingrar zoomar alltid med en nypgest.";
+gesture.trackpad.curve.pan = "Panorera";
+gesture.trackpad.curve.pan.help = "Två fingrar panorerar redigeraren. Mushjulet zoomar fortfarande.";
+gesture.trackpad.curve.zoom = "Zooma";
+gesture.trackpad.curve.zoom.help = "Rullning med två fingrar zoomar, precis som mushjulet.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "Två fingrar";
 gesture.trackpad.two.help = "Navigera i vyn med styrplattan. Med två fingrar zoomar en nypgest alltid och en vridgest styr rullningen; om du lyfter ett finger växlar du till den andra åtgärden.";
@@ -1105,8 +1212,22 @@ history.replay.camera = "Återställ kamera";
 history.replay.camera.help = "Kameran följer de uppspelade åtgärderna även när historikens alternativ Återställ kamera är avstängt.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "Spela upp historiken?";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "Handtag";
+history.replay.handles.help = "Visar gizmon, handtagen och verktygens överlägg i vyn.";
 history.replay.help = "Går tillbaka till början och gör sedan om åtgärderna en i taget med denna hastighet (åtgärder per sekund).
 Tryck på knappen igen för att stoppa. Ångra, gör om eller ett tryck på en post stoppar också uppspelningen.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "Minimera gränssnitt";
+history.replay.minify.help = "Döljer även uppspelningskontrollerna. Tryck på skärmen för att pausa uppspelningen.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "Uppspelning pausad";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "Gå till slutet";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "Fortsätt";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "Stanna här";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "Omvänd";
 history.replay.reverse.help = "Ångrar från det aktuella läget tillbaka till början i stället för att spela upp från början.";
@@ -1315,6 +1436,8 @@ item.edit = "Redigera";
 item.edit.help = "Lägger till ett plan som redan formats av denna stämpel, med ett skulpturlager och en fyrhörning per pixel.
 
 Skulptera det och baka sedan tillbaka det med `Topologi -> Baka -> VDM`.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "Aktivera";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "Korrigera";
 item.fix.help = "Korrigerar själva bilden: mellanvärde, invertering, rotation.
@@ -1372,6 +1495,8 @@ item.searchFolder = "Sök bara i den här mappen";
 item.select = "Välj";
 // Show an item (object, layer, etc)
 item.show = "Visa";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "";
 // Show the name of every item under its preview image
 item.showName = "Visa namn";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1517,7 +1642,18 @@ light.type.point = "Punkt";
 light.type.spot = "Spot";
 
 link.address = "Den här enheten";
-link.ai.request = "";
+link.ai.allow = "Tillåt AI-appar";
+link.ai.allow.help = "Låter AI-appar på den här datorn styra Nomad via MCP.
+
+Kopiera adressen och lägg till den i din AI-app som en HTTP MCP-server, eller kopiera installationsprompten och skicka den till din AI. Ingen inloggning eller nyckel behövs.
+
+Nomad frågar en gång innan en app tar kontrollen. Ta bort den från Parkopplade enheter för att få frågan igen.";
+link.ai.copy = "Kopiera MCP-adress";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "Kopiera installationsprompt";
+link.ai.portBusy = "Port $0 används av en annan app";
+link.ai.prompt = "Lägg till Nomad som MCP-server: namn nomad, HTTP-transport, URL $0, ingen autentisering.";
+link.ai.request = "$0 vill styra Nomad";
 link.approve = "Godkänn";
 link.bridges = "Bryggskript (GitHub)";
 link.cameras = "Kameror";
@@ -1560,7 +1696,7 @@ link.mode.nomad.help = "Välj Värd på en enhet och Anslut på de andra och try
 link.nearby = "Enheter i närheten";
 link.objects = "Objekt och geometri";
 link.off = "Av";
-link.pairings = "";
+link.pairings = "Parkopplade enheter";
 link.peer = "Peer";
 link.peerAddress = "Klientadress";
 link.port = "Nätverksport";
@@ -1615,8 +1751,8 @@ material.displacement.apply = "Tillämpa";
 material.displacement.apply.help = "Flyttar hörnpunkterna enligt förskjutningen och tar sedan bort kartan. Resultatet hamnar i det aktiva lagret.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "Höjd";
-material.displacement.space.help = "Lokal: höjden växer och krymper med objektets skala.
-Värld: höjden förblir densamma oavsett objektets skala.";
+material.displacement.space.help = "• Lokal: höjden växer och krymper med objektets skala.
+• Värld: höjden förblir densamma oavsett objektets skala.";
 // Light that the surface can emit (glow)
 material.emissive = "Emissiv";
 // Invert which side of the object's triangles is culled
@@ -1654,13 +1790,15 @@ material.pbrRefraction.warning = "Refraction kräver PBR-skuggning.";
 // See glossary
 material.pbrRoughnessMetalness.warning = "Roughness och metalness kräver PBR-skuggning.";
 // See glossary
+material.pbrShadowCatcher.warning = "Skuggfångare kräver PBR-skuggning.";
+// See glossary
 material.pbrSubsurface.warning = "Underyta kräver PBR-skuggning.";
 // material (additive and blending) will write into depth
 material.preRefract = "Förbrytningspass";
 material.preRefract.help = "Tvingar transparenta material att ritas före brytningspasset.
 
 Användbart när ett brytande material renderas framför andra transparenta ytor.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "Tillämpa en materialförinställning";
 // Material preview in the viewport
 material.preview = "Materialförhandsvisning";
@@ -1697,7 +1835,7 @@ material.texture.mipmap = "Mipmap";
 // Nearest Filtering (closest sample)
 material.texture.nearest = "Närmaste";
 // Help on the link buttons of the texture settings: a linked section is shared by every linked texture channel
-material.texture.sync = "";
+material.texture.sync = "Delas av alla länkade texturer";
 // Textures, basically images wrapped on models (synonym: Maps, Texture maps)
 material.textures = "Texturer";
 material.textures.help = "Importerade bilder synkas med sin originalfil när du går tillbaka till Nomad.";
@@ -1875,6 +2013,8 @@ paint.gradient = "Gradient";
 paint.gradient.mirror.help = "Speglar kurvan kring linjens mitt: redigera ena halvan, den andra följer med.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "Slutmaterial";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "Fortsätter förbi konturen: ytan runt formen får slutmaterialet.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "Kopierar målningsmaterialet till slutmaterialet.";
 // Factor/Opacity of paint tool
@@ -2115,11 +2255,16 @@ Avmarkera det här alternativet om du vill ha specifika tryckinställningar för
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "Primitiv";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "Baslinje";
 primitive.box = "Box";
 // Box
 primitive.boxRegular = "Samma storlek (kub)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "Hätta";
+primitive.cap.clamp = "Begränsa överlapp";
+primitive.cap.clamp.help = "Stoppar fasningen innan kanter kolliderar, för rena quad-loopar och plana toppar. Stäng av för att trycka hela fasningen förbi smala partier.";
+primitive.cap.clamp.short = "Begränsa";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "Fyllning";
 primitive.cap.grid = "Rutnät";
@@ -2179,6 +2324,7 @@ primitive.planeSameSize = "Samma storlek (kvadrat)";
 primitive.profile = "Profil";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "Punkt";
+primitive.profile.sync.help = "Ändringar i den här profilen uppdaterar även andra objekt som använder den med Synka på.";
 primitive.profile.viewport = "Visa i viewport";
 // project points onto a sphere
 primitive.projectSphere = "Sfär";
@@ -2186,6 +2332,21 @@ primitive.projectSphere = "Sfär";
 primitive.radius = "Radie";
 primitive.radius.end = "Radie slut";
 primitive.radius.start = "Radie start";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "Form";
+primitive.shape.edit = "Redigera";
+primitive.shape.empty = "Ingen fylld form hittades i den här filen.";
+primitive.shape.limit = "Maximalt antal ytor nått. Höj gränsen för att visa hela formen.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "Ordning";
+primitive.shape.order.help = "Former framifrån och bakåt. Håll en rad och dra den för att ändra ordningen. Släpp en kurva på den övre halvan av en rad för att gruppera den med den raden. Tryck på en grupp för att flytta, rotera eller skala den som en helhet. Ett hål skär ut varje form under det, en fylld form fyller hålen under den.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "Överlappningar";
+primitive.shape.overlaps.help = "Hur kurvorna i en grupp fyller där de överlappar. Klipp: en kurva inuti en annan skär alltid ut den. Fyll: överlappande kurvor läggs ihop, om inte en av dem är ritad i motsatt riktning.";
 // Size (of cube x dimension)
 primitive.size = "Storlek";
 primitive.sizeX = "Storlek X";
@@ -2201,8 +2362,11 @@ primitive.text.bend = "Böj";
 primitive.text.bold = "Fet";
 primitive.text.boldItalic = "Fet kursiv";
 primitive.text.center = "Mitten";
+primitive.text.conform = "Formanpassa";
+primitive.text.conform.help = "Hur nära meshen följer ytan. Lägre värden ignorerar små ojämnheter och planas ut mot Styv.";
 primitive.text.depth = "Djup";
 primitive.text.edit = "Redigera text";
+primitive.text.fan = "Solfjäder";
 primitive.text.font = "Typsnitt";
 primitive.text.italic = "Kursiv";
 primitive.text.left = "Vänster";
@@ -2249,6 +2413,8 @@ Du bör nog inaktivera symmetri eftersom den kanske inte fungerar som förvänta
 
 Du kan använda `Topologiskt kopplad` - alternativet i maskpanelen för att måla ett plan som påverkar de andra planen.";
 primitive.tube = "Rör";
+primitive.tube.unfold = "Undvik veck";
+primitive.tube.unfold.help = "Trycker ihop insidan av snäva böjar så att röret inte viker sig över sig självt.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "Slutför";
 
@@ -2308,9 +2474,9 @@ repeater.surface.scatter = "Sprid";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "Blanda om";
 repeater.surface.shuffle.help = "Drar ett nytt slumpmässigt urval.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "Fäst";
-repeater.surface.snap.help = "Projicerar originalets pivot på närmaste ytpunkt och riktar uppaxeln längs normalen. Kopiorna följer med.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "Återställ barn";
+repeater.surface.snap.help = "Lägger tillbaka det första barnet på ytan: dess pivot på närmaste punkt, dess uppåtaxel längs normalen. Storleken behålls, de andra barnen följer med.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "Mellanrum";
 repeater.surface.spacing.help = "Minsta avstånd mellan två kopior. Blanda om skapar en annan fördelning.";
@@ -2483,6 +2649,24 @@ Du kan öka detta värde om du vill visa en högre upplösning av meshet.";
 // Maximum number of vertices (points)
 settings.multires.maxVertices = "Max antal vertiser";
 settings.multires.maxVertices.help = "Nomad utför ingen minneskontroll innan indelning, ett högt antal polygoner kan lätt leda till kraschar.";
+// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
+settings.navigator = "Navigator";
+// Alignment (can be auto/on/off)
+settings.navigator.align = "Begränsa justering";
+settings.navigator.align.help = "Justera vyerna till världsaxeln. Om aktiverat, endast 6 snapping-vyer är möjliga.
+
+På Auto kommer begränsningen endast att ske om kameran är i Orbit-läge.";
+// Extra snapping views on the edges and corners of the navigator
+settings.navigator.edgeCorner = "Kanter och hörn";
+settings.navigator.edgeCorner.help = "Lägger till fästvyer på kanter och hörn (bärnstensfärgade zoner).";
+// Flip the camera (rotate 180° to see the other side)
+settings.navigator.flip = "Vänd 180°";
+settings.navigator.flip.help = "Vänd vy om vyn redan är snappad.";
+// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
+settings.navigator.turntable = "Dragning med vändskiva";
+settings.navigator.turntable.help = "När du drar Navigatorn roterar kameran utan att rulla och stannar vid varje fästvy.
+
+Inaktivera detta för att i stället dra Navigatorn med Trackball-rotation. Dragningen förblir horisontell eller vertikal i båda fallen.";
 // These options will be reset when the app restarts
 settings.notSaved = "Dessa alternativ sparas inte i inställningarna.";
 // Outline (contour highlight around the selected object)
@@ -2533,27 +2717,13 @@ settings.showMasking = "Visa mask";
 settings.showPainting = "Visa måleri";
 // https://en.wikipedia.org/wiki/Shading
 settings.smoothShading = "Jämn skuggning";
-// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
-settings.navigator = "Navigator";
-// Alignment (can be auto/on/off)
-settings.navigator.align = "Begränsa justering";
-settings.navigator.align.help = "Justera vyerna till världsaxeln. Om aktiverat, endast 6 snapping-vyer är möjliga.
-
-På Auto kommer begränsningen endast att ske om kameran är i Orbit-läge.";
-// Extra snapping views on the edges and corners of the navigator
-settings.navigator.edgeCorner = "Kanter och hörn";
-settings.navigator.edgeCorner.help = "Lägger till fästvyer på kanter och hörn (bärnstensfärgade zoner).";
-// Flip the camera (rotate 180° to see the other side)
-settings.navigator.flip = "Vänd 180°";
-settings.navigator.flip.help = "Vänd vy om vyn redan är snappad.";
-// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
-settings.navigator.turntable = "Dragning med vändskiva";
-settings.navigator.turntable.help = "När du drar Navigatorn roterar kameran utan att rulla och stannar vid varje fästvy.
-
-Inaktivera detta för att i stället dra Navigatorn med Trackball-rotation. Dragningen förblir horisontell eller vertikal i båda fallen.";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "Statistik";
 settings.stats.all = "Visa fullständig scen";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "Minnesdetaljer";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "Tryck öppnar Minne";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "Två sidor";
 settings.twoSided.help = "Ytor kommer att synas från båda sidor.";
@@ -2608,13 +2778,13 @@ shading.textures.help = "För tillfället kan du inte skapa eller redigera textu
 
 Men om du importerar en fil med texturer i, borde den fungera.
 
-• Stödda texturer
-Opacitet: Upplyst, MatCap, Obelyst
-Normal: Lit, MatCap
-Färg: Upplyst, Obelyst
-Ljus: Lit
-Grovhet: Lit
-Metallness: Lit";
+Stödda texturer:
+• Opacitet: Upplyst, MatCap, Obelyst
+• Normal: Lit, MatCap
+• Färg: Upplyst, Obelyst
+• Ljus: Lit
+• Grovhet: Lit
+• Metallness: Lit";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "Obelyst";
 shading.unlit.help = "Skuggningsläge med enfärgad yta, utan belysning.";
@@ -2634,6 +2804,8 @@ space.local = "Lokal";
 space.screen = "Skärm";
 space.world = "Värld";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "Resurser";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "Historik på disk";
 // Polygon faces, not human faces
@@ -2652,11 +2824,15 @@ stat.ramOther = "Övrigt";
 // Memory taken by the scene
 stat.ramScene = "Scen";
 stat.scene.vertex = "Vertexer i scenen";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "Ej spårat";
 stat.used = "Använd: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "Använt minne";
 stat.vertex = "Vertex";
 stat.vertices = "Vertexer";
+// VRAM = video memory on the graphics card
+stat.vram = "VRAM";
 // VRAM = video memory on the graphics card
 stat.vramRender = "Vram rendering";
 // VRAM = video memory on the graphics card
@@ -2837,20 +3013,19 @@ stroke.depth.min = "Nedre området";
 stroke.depth.offset = "Höjdkompensation";
 stroke.falloffProject = "Påverkan";
 stroke.falloffProject.circle = "Cirkel";
-stroke.falloffProject.cylinder = "Cylinder";
-stroke.falloffProject.help = "• Sfär (3d)
-Påverkan beräknas genom att ta avståndet från vertex till penselns mittpunkt.
-
-• Cirkel (2d)
-Vertex projiceras först på områdesplanet, innan avståndet tas till penselns centrum.
+stroke.falloffProject.circle.help = "Vertex projiceras först på områdesplanet, innan avståndet tas till penselns centrum.
 Detta liknar hur alpha-värden samplas.";
+stroke.falloffProject.cylinder = "Cylinder";
+stroke.falloffProject.cylinder.help = "Penseln ignorerar djupet längs silhuettaxeln och når genom hela meshen.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "Ås";
+stroke.falloffProject.ridge.help = "Avtoningen går tvärs över penseldraget: kurvan blir penseldragets tvärsnitt.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "Speglar profilen över draget: redigera en sida, så följer den andra.
 
 När det är av går kurvan från dragets vänstra sida till dess högra sida.";
 stroke.falloffProject.sphere = "Sfär";
+stroke.falloffProject.sphere.help = "Påverkan beräknas genom att ta avståndet från vertex till penselns mittpunkt.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "Randomisera";
 stroke.jitter.period = "Period (långsammare)";
@@ -2903,6 +3078,17 @@ Detta alternativ finns där för att hjälpa små skärmar vid användning av fi
 // Share the radius value across all tools
 stroke.shareRadius = "Dela radie";
 stroke.shareRadius.help = "Dela radievärdet mellan alla verktyg.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "Sidofält";
+stroke.sideBar.all = "Tillämpa på alla verktyg";
+stroke.sideBar.all.confirm = "Använda den här sidofältslayouten för alla verktyg?";
+stroke.sideBar.button = "En knapp";
+stroke.sideBar.button.help = "En enda knapp öppnar listan med penseldrag.";
+stroke.sideBar.column = "Alla penseldrag";
+stroke.sideBar.column.help = "En knapp per penseldrag. Radie och intensitet flyttas till varje penseldrags popup.";
+stroke.sideBar.help = "Hur sidofältet visar penseldragen, för varje verktyg.";
+stroke.sideBar.hidden = "Dold";
+stroke.sideBar.hidden.help = "Ingen penseldragsknapp. Välj penseldraget i den här menyn.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "Silhuett";
 stroke.silhouette.closest = "Närmaste";
@@ -2932,16 +3118,18 @@ stroke.trail.count.help = "Återanvänd de senaste punkterna i penseldraget.";
 stroke.trail.enable = "Spårning bakom penseldraget";
 stroke.trail.intensity = "Spårintensitet";
 stroke.trail.radius = "Spårradie";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "Punkt";
 // Sculpt continuously
 stroke.type.drag = "Dra";
 // Lock a region and move it around
 stroke.type.grab = "Greppa";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "Lås + intensitet";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "Lås + radie";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "Förankrad intensitet";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "Förankrad radie";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "Rulla";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3029,20 +3217,40 @@ symmetry.toolIgnore = "Det aktuella verktyget ignorerar symmetri.";
 toggle.auto = "Auto";
 toggle.no = "Nej";
 toggle.off = "Av";
+toggle.on = "På";
 toggle.yes = "Ja";
 
 // If an option is shared among the tools
 tool.all = "Alla";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "Ordna";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "Böj";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "Aktivera";
+tool.bend.activate.help = "Slå på för att böja objektet med kurvan. När det är av flyttas kurvan utan att böja objektet, så att du kan placera den först.";
+tool.bend.fit = "Autopassa";
+tool.bend.fit.help = "Lägger kurvan längs objektets mitt.";
+tool.bend.fitSurface = "Följ ytan";
+tool.bend.fitSurface.help = "Lägger kurvan längs objektet och följer dess yta.";
 // Ideally short strings
 tool.brush = "Pensel";
+tool.brush.clampRadius = "Stanna inom radien";
+tool.brush.clampRadius.help = "Hörnpunkter rör sig aldrig förbi penselradien, så en hög intensitet kan inte lämna spikar efter sig. Stäng av för en starkare effekt.";
 // Ideally short strings
 tool.clay = "Lera";
 // Ideally short strings (Subtract)
 tool.clay.sub = "Sub";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "Radera lager";
+tool.conform = "Formanpassa";
+tool.conform.attract = "Attrahera";
+tool.conform.attract.help = "Drar närliggande delar av meshen mot andra ytor medan du drar. Vid 0% kolliderar meshen bara, utan att fastna.";
+tool.conform.nodes = "Detalj";
+tool.conform.selfCollide = "Självkollision";
+tool.conform.showNodes = "Noder";
+tool.conform.wrap = "Linda";
+tool.conform.wrap.help = "Drar meshen mot närliggande ytor. Tryck igen för att dra den närmare.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "Veck";
 tool.crease.offsetFactor = "Offsetfaktor";
@@ -3092,6 +3300,8 @@ tool.gizmo.autoHide = "Dölj vid interaktion";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "Kompakt";
 tool.gizmo.distribute = "Fördela";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "";
 // Ideally short strings
 tool.gizmo.editPivot = "Pivot";
 // Angle threshold
@@ -3156,6 +3366,9 @@ tool.gizmo.tap.normal = "Normal";
 tool.gizmo.tap.normal.help = "Flytta gizmon till den första skärningspunkten och rikta den efter ytnormalen.";
 tool.gizmo.tap.pivot = "Vid tryck (Pivot-läge)";
 tool.gizmo.tap.pivot.help = "Endast aktiv när Pivot är på: styr hur pivoten flyttas när du trycker en gång på meshens yta.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "";
+tool.gizmo.uniformRing.help = "";
 // Ideally short strings (Hide)
 tool.hide = "Dölj";
 // Fill the object's hole
@@ -3169,6 +3382,8 @@ tool.hole.threshold = "Tröskel epsilon";
 tool.hole.threshold.help = "Att justera detta värde kan hjälpa algoritmen för hålfyllning.";
 // Ideally short strings
 tool.inflate = "Blås upp";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "Ballong";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "Infoga";
 // Intensity of the tool (force)
@@ -3198,6 +3413,8 @@ tool.lattice.falloff = "Avtoning";
 tool.lattice.grid = "Rutnätspunkter";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "Invertera urval";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "Skymd";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "Punkter";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3352,20 +3569,29 @@ tool.shape = "Form";
 tool.shape.band = "Band";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "Förläng";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "Förläng: Båda";
+tool.shape.bandExtend.both.help = "Den närmre sidan fortsätter också, med värdet vid kurvans början.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "Förläng: En sida";
 tool.shape.bandExtend.help = "Fortsätter förbi guiderna: den bortre sidan får fullt värde i stället för att sluta vid bandet.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "Förläng: Av";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "Vänd";
+tool.shape.bandWidth = "";
+tool.shape.bandWidth.help = "";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "Stängd";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "Kurva";
 tool.shape.edit = "Redigera";
-tool.shape.edit.help = "Av: tillämpa när du släpper.
-På: redigera när du släpper.
-Håll: tillämpa när du släpper eller håll för att redigera.";
 tool.shape.edit.longPress = "Redigera: håll";
+tool.shape.edit.longPress.help = "Tillämpa när du släpper eller håll för att redigera.";
 tool.shape.edit.off = "Redigera: av";
+tool.shape.edit.off.help = "Tillämpa när du släpper.";
 tool.shape.edit.on = "Redigera: på";
+tool.shape.edit.on.help = "Redigera när du släpper.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "Ellips";
 // The selection ellipse will be centered around the cursor
@@ -3374,10 +3600,14 @@ tool.shape.ellipseCentered = "Centrerad";
 tool.shape.ellipseCircle = "Cirkel";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "Vänd";
+tool.shape.join = "";
+tool.shape.join.help = "";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "Lasso";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "Linje";
+tool.shape.offset = "";
+tool.shape.offset.help = "";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "Bana";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3398,21 +3628,23 @@ tool.smooth = "Jämna ut";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "Bevara hörn";
 tool.smooth.corner.help = "Ytgruppernas kanter står still där de svänger mer än denna vinkel, så hörnen förblir skarpa medan sidorna jämnas ut. Fungerar med ytgruppernas ”Jämna ut” och ”Slappna av”.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "Skarp gräns";
+tool.smooth.group.help = "Ytgruppernas kanter glider bara längs sig själva, så varje grupp behåller sin kontur.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "Bevara kanter";
 tool.smooth.keepBoundary.help = "Hörn på nätmodellens gräns kommer att förbli stilla.";
+tool.smooth.keepBoundary.short = "Bevara kanter";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "Slappna av";
 tool.smooth.screen = "Skärmutjämning";
 tool.smooth.screen.help = "Använd detta alternativ för att få topologioberoende utjämning, även vid höga poly.";
 tool.smooth.screen.samples = "Skärmexempel";
-tool.smooth.stable = "Stabil utjämning";
-tool.smooth.stable.help = "Försöker göra utjämningen oberoende av topologi.
-
-Detta läge fungerar bäst med varierande topologitäthet och med högt utjämningsintensitetsvärde.";
 tool.smooth.taubin = "Bevara volymen";
-tool.smooth.taubin.inflate = "Blås upp";
-tool.smooth.taubin.shrink = "Krymp";
+tool.smooth.taubin.short = "Bevara volymen";
+tool.smooth.uniform = "Enhetlig utjämning";
+tool.smooth.uniform.help = "Skalar utjämningen efter lokal kantlängd så att grova områden inte jämnas ut snabbare än täta områden.";
+tool.smooth.uniform.short = "Enhetlig";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "Smeta ut";
 tool.smudge.quality = "Kvalitet";
@@ -3551,9 +3783,9 @@ Nu bör du ha en mesh med låg upplösning som behåller det mesta av din föreg
 Efter operationen kommer vertexfärger att flyttas till ett nytt inaktiverat lager, så att de ignoreras istället för att multipliceras mot den färgade texturen.
 
 Följande logik kommer att gälla för vilka objekt som används för bakning:
-- alla valda objekt och huvudsakliga valda objekt kommer att bakas (det starkaste markerade i scenmenyn)
-- om det bara finns ett valt objekt kommer Nomad istället överväga alla synliga objekt
-- om alla objekt är dolda (till exempel genom att använda Solo), kommer hela scenen att beaktas";
+• alla valda objekt och huvudsakliga valda objekt kommer att bakas (det starkaste markerade i scenmenyn)
+• om det bara finns ett valt objekt kommer Nomad istället överväga alla synliga objekt
+• om alla objekt är dolda (till exempel genom att använda Solo), kommer hela scenen att beaktas";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "Skulpturen når planets kant, så VDM visar en hård kant när den stämplas.";
 // Error shown when a VDM bake fails
@@ -3610,22 +3842,17 @@ topology.dynamic.detail = "Detalj";
 topology.dynamic.global = "Global på/av";
 topology.dynamic.method = "Detaljer baserade på...";
 topology.dynamic.method.constant = "Konstant";
-topology.dynamic.method.help = "• Zooma
-Detaljnivån baseras på hur långt bort du är från ytan.
-
-• Radie
-Verktygsradien bestämmer mängden detaljer.
-
-• Konstant
-Detaljen är fast, detaljvärdet delas även med voxel-reglaget.";
+topology.dynamic.method.constant.help = "Detaljen är fast, detaljvärdet delas även med voxel-reglaget.";
 topology.dynamic.method.radius = "Radie";
+topology.dynamic.method.radius.help = "Verktygsradien bestämmer mängden detaljer.";
 topology.dynamic.method.screen = "Skärm";
+topology.dynamic.method.screen.help = "Detaljnivån baseras på hur långt bort du är från ytan.";
 topology.dynamic.quality = "Föredra...";
-topology.dynamic.quality.help = "Om du väljer Kvalitet är de två huvudsakliga skillnaderna:
-• Förfining tillämpas innan skulpteringsoperatören, du får färre interpoleringsartefakter när du målar eller skulpterar mycket små detaljer
-• Förfining tillämpas inte stegvis, om du skulpterar mycket små detaljer eller gör snabba drag kommer topologin alltid att förfinas korrekt";
 topology.dynamic.quality.quality = "Kvalitet";
+topology.dynamic.quality.quality.help = "Förfining tillämpas innan skulpteringsoperatören, du får färre interpoleringsartefakter när du målar eller skulpterar mycket små detaljer.
+Förfining tillämpas inte stegvis, om du skulpterar mycket små detaljer eller gör snabba drag kommer topologin alltid att förfinas korrekt.";
 topology.dynamic.quality.speed = "Hastighet";
+topology.dynamic.quality.speed.help = "Förfinar färre punkter av penseldraget, i ett enda pass. Snabbare, men snabba penseldrag och mycket små detaljer kan bli mindre förfinade.";
 topology.dynamic.useFalloff = "Använd penseldragets avtoning";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "Använd tryck på radien";
@@ -3720,14 +3947,13 @@ topology.surface.extrapolate = "Vertexextrapolering";
 topology.surface.method = "Metod";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "Decimering";
-topology.surface.method.help = "Beteende hos dynamisk topologi:
-• Uniformisering: lägga till och ta bort detalj
-• Subdivision: lägga till detalj
-• Decimation: ta bort detalj";
+topology.surface.method.decimation.help = "Ta bort detalj.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "Indelning";
+topology.surface.method.subdivision.help = "Lägga till detalj.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "Uniformisering";
+topology.surface.method.uniformisation.help = "Lägga till och ta bort detalj.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "Omnäta";
 topology.surface.useMasking = "Skydda maskerat område";

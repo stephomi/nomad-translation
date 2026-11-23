@@ -94,8 +94,14 @@ access.window = "نافذة مساعدة";
 alert.aborted = "تم إلغاء العملية!";
 // Autosave popup
 alert.autoSave.auto = "الحفظ التلقائي في... $0s";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "لم يُعثر على الملف، تم فتح الحفظ التلقائي:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "الحفظ التلقائي، في انتظار الإدخال...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "انقر مرة للخروج من وضع التحويل.";
+alert.bend.desync = "الانحناء غير متزامن!";
 alert.colorPicker = "اسحب على الكائن لاختيار لون.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "إيقاف الطوبوغرافيا الديناميكية";
@@ -115,23 +121,21 @@ alert.gizmo.editObject = "وضع تحرير الجسم.";
 alert.gizmo.editPivot = "وضع تحرير المحور.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "انقر على الكائن أو اسحب عليه لتبديل مجموعات الوجوه.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "إخفاء خريطة الارتفاع";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "خريطة الارتفاع مفعّلة!";
 // The user decided to display hidden faces
 alert.hideIgnored = "تم تجاهل الإخفاء!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "تعذّر تحميل جزء من السجل.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "بعض بيانات السجل مفقودة أو تالفة، لا يمكن التراجع عن هذه العملية أو إعادتها.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "الكائن ليس لديه فتحات!";
-// Button that turns the inspector off
-alert.inspect.hide = "إخفاء الفاحص";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "الفاحص مفعّل!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "الشبكة غير متزامنة!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "تحديث الشبكة";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "كائنات تالفة، حُمّلت كمجموعات فارغة: $0";
 // No operation occurred because the mesh is already manifold
@@ -162,6 +166,8 @@ alert.paintingHidden = "الرسم مخفي!";
 alert.quickSave = "جارٍ الحفظ...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "قيمة التفصيل عالية وقد تتطلب ذاكرة كبيرة!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "بعض نسخ المكررات مفقودة!";
 // Hide the objects that are not selected
 alert.selection.isolate = "عزل التحديد";
 // Show the objects that are hidden
@@ -268,6 +274,10 @@ binding.gamepad = "يد التحكم";
 // Inverse direction zooming
 binding.invertZoomY = "عكس تكبير المحور Y";
 binding.joystick = "عصا التحكم";
+binding.onBackground = "على الخلفية";
+binding.onBackground.help = "اضغط مطولًا على المفتاح واسحب من الخلفية لرسم لاسو.
+
+افتراضيًا، يتبع إعداد الأداة في قائمة الإيماءة.";
 binding.pan.backward = "التحريك للخلف";
 binding.pan.down = "التحريك للأسفل";
 binding.pan.forward = "التحريك للأمام";
@@ -444,6 +454,7 @@ camera.view = "عرض";
 clipboard = "الحافظة";
 clipboard.copied = "تم النسخ إلى الحافظة";
 clipboard.copy = "نسخ";
+clipboard.cut = "";
 clipboard.paste = "لصق";
 
 color = "اللون";
@@ -476,10 +487,29 @@ cube.right = "يمين";
 cube.top = "أعلى";
 
 curve.bevel = "شطف";
+// Curve type: Bézier points with two handles
+curve.bezier = "بيزيه";
 curve.bspline = "B-السبلين";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "تحجيم من المركز";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "محاذاة المركز";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "إصبعان";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "قبة";
+curve.dome.help = "يجعل طرف الاضمحلال التدريجي مستديرًا كالقبة بدل أن يكون مدببًا.";
 curve.editor = "محرر المنحنى";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "توسيع";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "مهلة الضغط المطوّل";
+curve.holdDelay.help = "عند تشغيل هذا الزر، اضغط مطولًا على نقطة أو مقبض في المنحنى، ثم اسحب:
+• النقطة: تغيير حدتها. استمر في الضغط قبل السحب لتغيير كل النقاط.
+• مقبض بيزيه: تحريكه دون المقبض المقابل، فتصبح النقطة حادة.
+• نصف القطر، التدوير، الكثافة، الثقب، إلخ: تغيير كل القيم معًا (وضعا 2 وN).
+
+مع IK، اضغط مطولًا على نقطة لقفل كل النقاط أو فتحها.";
 curve.ik = "IK";
 curve.ik.help = "الحركيات العكسية (IK): اسحب نقطة لتغيير وضعية المنحنى، فتتبعها النقاط المتصلة. انقر على نقطة لقفلها أو فتحها. اضغط مطولًا على نقطة لقفل كل النقاط أو فتحها. تبقى النقاط المقفلة في مكانها؛ اسحب قفلًا لتحريك المنحنى كله.";
 curve.ik.stretch = "تمدد";
@@ -503,6 +533,8 @@ curve.radius = "نصف القطر";
 curve.sharpness = "الحدة";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "إزاحة";
+curve.shift.help = "يدفع الاضمحلال التدريجي نحو مركز الفرشاة أو حافتها.";
+curve.simplify = "تبسيط";
 // snap
 curve.snap = "محاذاة";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -531,6 +563,7 @@ curve.snap.normal.help = "يؤثر فقط على أول وآخر نقاط تحك
 
 يتم الحفاظ على المسافة إلى النقطة المجاورة.";
 curve.snap.offset = "الإزاحة";
+curve.snap.offset.bottom = "المقطع";
 curve.snap.offset.help = "تعادل قيمة 100% نصف قطر الأنبوب، أو نصف حجم الأجسام المكررة في الاتجاه نحو السطح.";
 curve.snap.surface = "السطح";
 curve.snap.vertex = "رأس";
@@ -591,6 +624,28 @@ debug.logInputs ="تسجيل الأحداث";
 debug.logs = "السجلات";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "التفاف الكلمات";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "الذاكرة";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "قبل $0 ث";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "التفصيل";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "مرّر المؤشر فوق كتلة لرؤية تفاصيلها";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "$0 أخرى";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "إيقاف مؤقت";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "أحجام المشهد متوقفة أثناء تشغيل مهمة";
+// Memory window: total memory the system charges the app
+debug.memory.process = "العملية";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "إظهار التفاصيل في الإحصائيات";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "الخط الزمني";
 debug.parallel = "تعدد الخيوط: عام";
 debug.parallelSculpt = "تعدد الخيوط: نحت";
 debug.pathTrace = "تصيير: تتبع المسارات";
@@ -666,8 +721,13 @@ extract.polish.corners.help = "يبدّل بين استرخاء، الذي يح�
 extract.polish.sharp = "حافة حادة";
 // Preview extract
 extract.preview = "معاينة";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "الزوايا";
+extract.profile.corners.help = "يحافظ على زوايا المخطط حادة بدل تدويرها. الأفضل مع مخطط نظيف: الحافة المسننة تصبح خشنة.";
 extract.profile.width = "عرض";
 extract.relax.help = "ينعّم اتجاه البثق (نورمال السطح) كي لا تُحدث التفاصيل المنحوتة نتوءات حادة في الشبكة المستخرجة. تبقى التفاصيل نفسها كما هي.";
+extract.separate = "فصل";
+extract.separate.help = "ينشئ كائنًا منفصلًا لكل مجموعة وجوه محددة. عند إيقافه، تبقى مجموعات الوجوه المحددة مدمجة في كائن واحد.";
 extract.side.bevel = "شطف";
 extract.side.bevel.help = "عرض الحافة الأمامية المائلة. عمقها محدود بنصف الارتفاع.";
 extract.side.divisions = "تقسيمات الجدار";
@@ -686,7 +746,6 @@ extract.wall = "الجدار";
 
 // Auto save section
 file.autoSave = "حفظ تلقائي";
-file.autoSave.confirm = "تعطيل الحفظ التلقائي؟";
 // Delete the current autoSave data
 file.autoSave.delete = "التخلص من الحفظ التلقائي";
 file.autoSave.help = "احفظ المشروع الخاص بك في ملف منفصل على فترات منتظمة.
@@ -708,6 +767,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "استكشاف";
 // Export scene file
 file.export = "تصدير";
+file.export.3mf.color = "";
+file.export.3mf.color.filament = "";
+file.export.3mf.color.help = "";
+file.export.3mf.color.none = "";
+file.export.3mf.color.vertex = "";
+file.export.3mf.filaments = "";
+file.export.3mf.filaments.help = "";
+file.export.3mf.join = "";
+file.export.3mf.join.help = "";
+file.export.3mf.unit = "";
+file.export.3mf.unit.help = "";
+file.export.3mf.warning = "";
 file.export.color0 = "ألوان القمة";
 file.export.color1 = "طلاء PBR";
 file.export.color1.help = "يصدّر طلاء الخشونة والمعدنية والقناع. قد تتجاهل البرامج الأخرى هذه البيانات.";
@@ -816,6 +887,8 @@ file.import.skipTextures = "تخطى القوام";
 file.import.skipTextures.help = "لا تقم بتحميل الخامات المضمنة من الملف.";
 // Import file section
 file.import.title = "استيراد";
+file.import.zbrush.dynamicSubdivision = "التقسيم الديناميكي";
+file.import.zbrush.dynamicSubdivision.help = "يحوّل Dynamic Subdivision في ZBrush إلى مستويات متعددة الدقة. عطّله لاستيراد الشبكات منخفضة الدقة فقط وتوفير الذاكرة.";
 // Configure import options
 file.importSettings = "خيارات الاستيراد";
 // Export the current selected objects instead of the entire scene
@@ -828,6 +901,13 @@ file.project.add = "إضافة إلى المشهد";
 file.project.add.confirm = "إضافة $0 إلى المشهد؟";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "هل تنسخ $0؟";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "ملفات تم تحويلها إلى مشاريع: $0
+الملفات الأصلية موجودة في $1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "المشروع الحالي";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "هذا هو المشروع النشط الحالي!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "حذف $0؟";
 // Delete a project (corresponding to the currently opened one)
@@ -869,6 +949,12 @@ file.quarantine.deleteAll = "حذف الكل";
 file.quarantine.failedImport = "فشل الاستيراد";
 // $0 = number of days
 file.quarantine.help = "تُحفظ هنا لمدة $0 يومًا بيانات المشاريع التي خرجت من مجلد المشاريع والملفات التي استُبدلت باستيراد. تبقى عمليات الاستيراد الفاشلة حتى تحذفها.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "لا تسأل مرة أخرى";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "الملفات الأخيرة";
 // Render a screenshot of the scene
 file.render = "التصيير";
 // height of exported screenshot
@@ -896,14 +982,22 @@ file.render.warn = "دقة التصدير عالية ($0x$1)!
 تأكد من حفظ مشروعك في حال نفد استخدام ذاكرة الوصول العشوائي للرسومات وتوقف الجهاز عن العمل.";
 // width of exported screenshot
 file.render.width = "عرض";
-// Open file explorer
-file.scope = "نطاق";
-file.scope.external = "في الموقع";
-file.scope.external.help = "عند استيراد مشروع من الخارج، حفظ العمل سيقوم بالكتابة على الملف الأصلي.
-الحفظ التلقائي غير مدعوم للمشاريع الخارجية.";
-file.scope.internal = "داخلي";
-file.scope.internal.help = "سلوك افتراضي، نفس الشيء كما في الجوال. 
-يتم حفظ المشاريع فقط داخل المجلد الرئيسي لنوماد.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "المشاريع الجديدة";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "أين تريد حفظ المشاريع؟";
+// Last line of that popup
+file.scope.ask.help = "يمكنك تغيير هذا لاحقًا من قائمة الملفات.";
+file.scope.external = "على حاسوبي";
+file.scope.external.help = "مثل تطبيقات سطح المكتب الأخرى.
+الحفظ يفتح مستعرض الملفات. المشروع المفتوح من حاسوبك يُحفظ فوق ملفه.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "الحاسوب";
+file.scope.internal = "داخل نوماد";
+file.scope.internal.help = "مثل iPad و Android.
+تُحفظ المشاريع في مجلد نوماد وتظهر في قائمة الملفات.";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "نوماد";
 file.select.all = "الكل";
 // Filter nodes that we want to export
 file.select.include = "شمل";
@@ -981,24 +1075,31 @@ gesture.history.hold = "ضغط طويل";
 gesture.history.hold.help = "استمر في الضغط بإصبعين أو ثلاثة.";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "ضغط طويل";
-gesture.mask.holdIdle = "أداة";
-gesture.mask.holdIdle.help = "الضغط المطول والإفراج دون تحريك للتبديل بين قناع و SelMask.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "ضربة";
-gesture.mask.holdStroke.help = "سيتم التبديل بالضغط المطول بين قناع و SelMask وبدء ضربة جديدة.
+gesture.longPress.drag = "ضغط طويل + سحب";
+gesture.longPress.drag.help = "اضغط مطولًا ثم اسحب: تتبدّل الأداة بين الفرشاة واللاسو لضربة واحدة. مع التنعيم، يتم التبديل إلى أداة التحديد.
 
-عند انتهاء الضربة، يتم اختيار الأداة السابقة مرة أخرى.";
+في نهاية الضربة، تعود الأداة السابقة محددة.";
+gesture.longPress.release = "ضغط طويل + إفلات";
+gesture.longPress.release.help = "اضغط مطولًا ثم أفلت دون تحريك: تتبدّل الأداة بين الفرشاة واللاسو وتبقى عليه.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "ضغط مطوّل";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "اختصارات النقر الواحد";
-gesture.mask.oneTap.help = "السماح بتنشيط اختصار القناع بلمسة واحدة للشاشة، دون الحاجة لضغط زر اختصار القناع واستمراره.
-
-سيسمح بالإيماءات التالية:
-• اضغط على الخلفية لعكس القناع
-• اضغط على منطقة مقنعة لتغبيش القناع
-• اضغط على منطقة غير مقنعة لشحذ القناع";
 // Mouse/Trackpad
 gesture.mouse = "الماوس";
 gesture.node = "تحرير العقدة";
+gesture.onBackground = "على الخلفية";
+gesture.onBackground.help = "اضغط مطولًا على اختصار الأداة أو زرها واسحب من الخلفية لرسم لاسو. مع التنعيم، يُرسم بأداة التحديد.
+
+عند الإيقاف، يبدأ السحب ضربة في الفراغ إن كان ذلك مسموحًا، وإلا فإنه يحرّك الكاميرا.
+
+يمكن لكل ربط مفاتيح تجاوز هذا الإعداد.";
+gesture.oneTap.help = "يسمح باختصار الأداة بالنقر على الشاشة مرة واحدة، دون الحاجة إلى الضغط المطوّل على زر الاختصار.";
+gesture.oneTap.hide.help = "• الخلفية: عكس الأوجه المخفية
+• الشبكة: إخفاء الجزء الذي تم النقر عليه";
+gesture.oneTap.mask.help = "• الخلفية: عكس القناع
+• المنطقة المقنّعة: طمس القناع
+• المنطقة غير المقنّعة: شحذ القناع";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "رفض الكف";
 gesture.palmRejection.confirm = "تأكد من تعطيل هذا الخيار إذا واجهت مشكلة في التفاعل مع لوحة الرسم!";
@@ -1020,7 +1121,6 @@ gesture.sculpt = "نحت";
 gesture.select = "حدد الكائن";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "اختصار";
-gesture.smooth.holdSelect.help = "الضغط الطويل سيبدل إلى أداة التحديد أثناء فترة تحديد الضربة.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "التقاط الضربة";
 gesture.strokeSnap.delay = "مهلة الضغط المطوّل";
@@ -1045,6 +1145,13 @@ gesture.tool.select = "اختيار";
 gesture.tool.transform = "تحويل";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "لوحة التعقب";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "محرر المنحنى";
+gesture.trackpad.curve.help = "تنقّل في محرري المنحنى والشكل باستخدام لوحة التعقب. يؤدي ضم إصبعين دائمًا إلى التكبير أو التصغير.";
+gesture.trackpad.curve.pan = "تحريك";
+gesture.trackpad.curve.pan.help = "يُحرّك إصبعان المحرر. تبقى عجلة الماوس للتكبير والتصغير.";
+gesture.trackpad.curve.zoom = "تكبير";
+gesture.trackpad.curve.zoom.help = "يؤدي التمرير بإصبعين إلى التكبير أو التصغير مثل عجلة الماوس.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "إصبعان";
 gesture.trackpad.two.help = "تنقّل في العرض باستخدام لوحة التعقب. يؤدي ضم إصبعين دائمًا إلى التكبير أو التصغير، ويؤدي لفهما إلى التحكم في الدوران؛ ويؤدي رفع أحدهما إلى التبديل إلى الإجراء الآخر.";
@@ -1107,8 +1214,22 @@ history.replay.camera = "استعادة الكاميرا";
 history.replay.camera.help = "تتبع الكاميرا العمليات المعاد تشغيلها حتى عندما يكون خيار استعادة الكاميرا في السجل معطّلًا.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "إعادة تشغيل السجل؟";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "المقابض";
+history.replay.handles.help = "يعرض Gizmo والمقابض وتراكبات الأدوات في منفذ العرض.";
 history.replay.help = "يرجع إلى البداية، ثم يعيد العمليات واحدة تلو الأخرى بهذه السرعة (عمليات في الثانية).
 انقر على الزر مرة أخرى للإيقاف. التراجع أو الإعادة أو النقر على إدخال يوقف التشغيل أيضًا.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "تصغير واجهة المستخدم";
+history.replay.minify.help = "يخفي أيضًا عناصر التحكم في إعادة التشغيل. المس الشاشة لإيقاف إعادة التشغيل مؤقتًا.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "إعادة التشغيل متوقفة مؤقتًا";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "الانتقال إلى النهاية";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "متابعة";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "التوقف هنا";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "عكس";
 history.replay.reverse.help = "يتراجع عن العمليات من الحالة الحالية إلى البداية بدلًا من إعادة تشغيلها من البداية.";
@@ -1317,6 +1438,8 @@ item.edit = "تحرير";
 item.edit.help = "يضيف سطحًا مستويًا مشكّلًا بهذا الختم، مع طبقة نحت ورباعي أضلاع لكل بكسل.
 
 انحته، ثم اخبزه مجددًا عبر `طوبولوجيا -> خبز -> VDM`.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "تمكين";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "تصحيح";
 item.fix.help = "يصحّح الصورة نفسها: القيمة المتوسطة، والعكس، والتدوير.
@@ -1374,6 +1497,8 @@ item.searchFolder = "البحث في هذا المجلد فقط";
 item.select = "اختيار";
 // Show an item (object, layer, etc)
 item.show = "عرض";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "";
 // Show the name of every item under its preview image
 item.showName = "إظهار الأسماء";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1522,7 +1647,18 @@ light.type.point = "نقطة";
 light.type.spot = "بقعة";
 
 link.address = "هذا الجهاز";
-link.ai.request = "";
+link.ai.allow = "السماح لتطبيقات الذكاء الاصطناعي";
+link.ai.allow.help = "يسمح لتطبيقات الذكاء الاصطناعي على هذا الحاسوب بالتحكم في Nomad عبر MCP.
+
+انسخ العنوان وأضفه إلى تطبيق الذكاء الاصطناعي كخادم MCP عبر HTTP، أو انسخ موجّه الإعداد وأرسله إلى الذكاء الاصطناعي. لا يحتاج إلى تسجيل دخول أو مفتاح.
+
+يسأل Nomad مرة واحدة قبل أن يتحكم فيه تطبيق ما. أزل التطبيق من الأجهزة المقترنة ليُطرح السؤال مجددًا.";
+link.ai.copy = "نسخ عنوان MCP";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "نسخ موجّه الإعداد";
+link.ai.portBusy = "المنفذ $0 مستخدم من قبل تطبيق آخر";
+link.ai.prompt = "أضف Nomad كخادم MCP: الاسم nomad، النقل HTTP، العنوان $0، بدون مصادقة.";
+link.ai.request = "يريد $0 التحكم في Nomad";
 link.approve = "قبول";
 link.bridges = "برامج الجسر النصية (GitHub)";
 link.cameras = "الكاميرات";
@@ -1565,7 +1701,7 @@ link.mode.nomad.help = "اختر المضيف على جهاز واحد والا�
 link.nearby = "الأجهزة القريبة";
 link.objects = "الكائنات والهندسة";
 link.off = "إيقاف";
-link.pairings = "";
+link.pairings = "الأجهزة المقترنة";
 link.peer = "نظير";
 link.peerAddress = "عنوان العميل";
 link.port = "منفذ الشبكة";
@@ -1620,8 +1756,8 @@ material.displacement.apply = "تطبيق";
 material.displacement.apply.help = "يحرّك الرؤوس وفق الإزاحة، ثم يزيل الخريطة. تُوضع النتيجة في الطبقة الفعالة.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "الارتفاع";
-material.displacement.space.help = "محلي: يكبر الارتفاع ويصغر مع حجم الكائن.
-العالم: يبقى الارتفاع ثابتًا مهما كان حجم الكائن.";
+material.displacement.space.help = "• محلي: يكبر الارتفاع ويصغر مع حجم الكائن.
+• العالم: يبقى الارتفاع ثابتًا مهما كان حجم الكائن.";
 // Light that the surface can emit (glow)
 material.emissive = "الإضاءة الذاتية";
 // Invert which side of the object's triangles is culled
@@ -1659,13 +1795,15 @@ material.pbrRefraction.warning = "الانكسار يتطلب وضع التظل�
 // See glossary
 material.pbrRoughnessMetalness.warning = "الخشونة ودرجة المعدن تتطلب وضع التظليل PBR.";
 // See glossary
+material.pbrShadowCatcher.warning = "يتطلب مستقبل الظلال وضع التظليل PBR.";
+// See glossary
 material.pbrSubsurface.warning = "تحت السطح يتطلب وضع التظليل PBR.";
 // material (additive and blending) will write into depth
 material.preRefract = "تمرير ما قبل الانكسار";
 material.preRefract.help = "يفرض رسم المواد الشفافة قبل تمرير الانكسار.
 
 مفيد عندما يتم إظهار مادة انكسارية أمام أسطح شفافة أخرى.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "تطبيق مادة جاهزة";
 // Material preview in the viewport
 material.preview = "معاينة المادة في العرض";
@@ -1700,7 +1838,7 @@ material.texture.mipmap = "Mipmap";
 // Nearest Filtering (closest sample)
 material.texture.nearest = "الأقرب";
 // Help on the link buttons of the texture settings: a linked section is shared by every linked texture channel
-material.texture.sync = "";
+material.texture.sync = "مشترك بين كل الخامات المرتبطة";
 // Textures, basically images wrapped on models (synonym: Maps, Texture maps)
 material.textures = "الخامات";
 material.textures.help = "تتم مزامنة الصور المستوردة مع ملفها الأصلي عند العودة إلى Nomad.";
@@ -1878,6 +2016,8 @@ paint.gradient = "تدرج";
 paint.gradient.mirror.help = "اعكس المنحنى حول منتصف الخط: عدّل نصفًا واحدًا ويتبعه النصف الآخر.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "المادة النهائية";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "يستمر بعد المخطط: يحصل السطح المحيط بالشكل على المادة النهائية.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "انسخ مادة الطلاء إلى المادة النهائية.";
 // Factor/Opacity of paint tool
@@ -2119,11 +2259,16 @@ pressure.useGlobal.help = "بشكل افتراضي، تشترك الأدوات �
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "شكل أساسي";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "خط الأساس";
 primitive.box = "صندوق";
 // Box
 primitive.boxRegular = "نفس الحجم (مكعب)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "غطاء";
+primitive.cap.clamp = "منع التداخل";
+primitive.cap.clamp.help = "يوقف الشطف قبل أن تتصادم الحواف، مع الحفاظ على حلقات رباعية نظيفة وقمم مستوية. أوقفه لدفع الشطف كاملًا عبر الأجزاء الضيقة.";
+primitive.cap.clamp.short = "تقييد";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "ملء";
 primitive.cap.grid = "الشبكة";
@@ -2181,6 +2326,7 @@ primitive.planeSameSize = "نفس الحجم (مربع)";
 primitive.profile = "المقطع";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "نقطة";
+primitive.profile.sync.help = "تعديلات هذا المقطع تُحدِّث أيضًا الكائنات الأخرى التي تستخدمه مع تفعيل التزامن.";
 primitive.profile.viewport = "عرض في نافذة العرض";
 // project points onto a sphere
 primitive.projectSphere = "كرة";
@@ -2188,6 +2334,21 @@ primitive.projectSphere = "كرة";
 primitive.radius = "نصف القطر";
 primitive.radius.end = "نهاية نصف القطر";
 primitive.radius.start = "بدء نصف القطر";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "شكل";
+primitive.shape.edit = "تحرير";
+primitive.shape.empty = "لم يُعثر على شكل ممتلئ في هذا الملف.";
+primitive.shape.limit = "بلغت الحد الأقصى للوجوه. زِد الحد لإظهار الشكل كله.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "الترتيب";
+primitive.shape.order.help = "الأشكال من الأمام إلى الخلف. اضغط مطولًا على صف، ثم اسحبه لإعادة الترتيب. أفلت منحنى على النصف العلوي من صف لتجميعه مع ذلك الصف. انقر على مجموعة لتحريكها أو تدويرها أو تحجيمها ككل. الثقب يقطع كل شكل تحته، والشكل الممتلئ يملأ الثقوب التي تحته.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "التداخلات";
+primitive.shape.overlaps.help = "كيفية ملء منحنيات المجموعة في مواضع تداخلها. قص: المنحنى داخل منحنى آخر يقطعه دائمًا. ملء: تتراكم المنحنيات المتداخلة، ما لم يُرسم أحدها في الاتجاه المعاكس.";
 // Size (of cube x dimension)
 primitive.size = "الحجم";
 primitive.sizeX = "حجم X";
@@ -2203,8 +2364,11 @@ primitive.text.bend = "انحناء";
 primitive.text.bold = "غامق";
 primitive.text.boldItalic = "غامق مائل";
 primitive.text.center = "مركز";
+primitive.text.conform = "مطابقة";
+primitive.text.conform.help = "مدى التصاق الشبكة بالسطح. القيم المنخفضة تتجاهل النتوءات الصغيرة وتتسطح نحو الصلابة.";
 primitive.text.depth = "عمق";
 primitive.text.edit = "تحرير النص";
+primitive.text.fan = "مروحة";
 primitive.text.font = "خط";
 primitive.text.italic = "مائل";
 primitive.text.left = "يسار";
@@ -2251,6 +2415,8 @@ primitive.triplanar.title.help = "ثلاثي الطائرات يستخدم مع�
 
 يمكنك استخدام خيار `متصل طبوغرافيًا` في لوحة القناع لرسم طائرة تؤثر على الطائرات الأخرى.";
 primitive.tube = "أنبوب";
+primitive.tube.unfold = "تجنب الطيات";
+primitive.tube.unfold.help = "يضغط الجانب الداخلي للانحناءات الحادة حتى لا ينطوي الأنبوب على نفسه.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "اعتماد";
 
@@ -2310,9 +2476,9 @@ repeater.surface.scatter = "نثر";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "إعادة الخلط";
 repeater.surface.shuffle.help = "يختار مجموعة عشوائية أخرى.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "محاذاة للسطح";
-repeater.surface.snap.help = "يسقط محور دوران الأصل على أقرب نقطة سطح ويحاذي محوره العلوي مع العمودي. تتبعه النسخ.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "إعادة ضبط الطفل";
+repeater.surface.snap.help = "يعيد الطفل الأول إلى السطح: محوره على أقرب نقطة، ومحوره العلوي على امتداد العمود السطحي. يُحتفظ بحجمه، ويتبعه الأطفال الآخرون.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "التباعد";
 repeater.surface.spacing.help = "أقل مسافة بين نسختين. تعطي إعادة الخلط ترتيبًا آخر.";
@@ -2485,6 +2651,24 @@ settings.multires.lowResVertices.help = "يمكن عرض دقة أقل للشب�
 // Maximum number of vertices (points)
 settings.multires.maxVertices = "عدد الرؤوس الأقصى";
 settings.multires.maxVertices.help = "لا يقوم Nomad بفحص الذاكرة قبل التقسيم، يمكن أن يؤدي العدد الكبير من المضلع إلى الأعطال بسهولة.";
+// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
+settings.navigator = "أداة التنقل";
+// Alignment (can be auto/on/off)
+settings.navigator.align = "تقييد المحاذاة";
+settings.navigator.align.help = "قم بمحاذاة العروض مع المحور العالمي. إذا تم تفعيله، ستكون هناك 6 عروض سحب ممكنة فقط.
+
+في التلقائي، سيتم تفعيل التقييد فقط إذا كانت الكاميرا في وضع المدار.";
+// Extra snapping views on the edges and corners of the navigator
+settings.navigator.edgeCorner = "الحواف والزوايا";
+settings.navigator.edgeCorner.help = "إضافة طرق عرض للالتقاط على الحواف والزوايا (المناطق الكهرمانية).";
+// Flip the camera (rotate 180° to see the other side)
+settings.navigator.flip = "قلب 180°";
+settings.navigator.flip.help = "اقلب العرض إذا تم تثبيت العرض بالفعل.";
+// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
+settings.navigator.turntable = "سحب بنمط المنصة الدوارة";
+settings.navigator.turntable.help = "يؤدي سحب أداة التنقل إلى تدوير الكاميرا من دون إمالتها، مع التوقف عند كل عرض محاذاة.
+
+عطّل هذا الخيار لسحب أداة التنقل بدوران كرة التتبع بدلًا من ذلك. يبقى السحب أفقيًا أو عموديًا في كلتا الحالتين.";
 // These options will be reset when the app restarts
 settings.notSaved = "لم يتم حفظ هذه الخيارات في الإعدادات.";
 // Outline (contour highlight around the selected object)
@@ -2535,27 +2719,13 @@ settings.showMasking = "عرض القناع";
 settings.showPainting = "عرض الطلاء";
 // https://en.wikipedia.org/wiki/Shading
 settings.smoothShading = "تظليل سلس";
-// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
-settings.navigator = "أداة التنقل";
-// Alignment (can be auto/on/off)
-settings.navigator.align = "تقييد المحاذاة";
-settings.navigator.align.help = "قم بمحاذاة العروض مع المحور العالمي. إذا تم تفعيله، ستكون هناك 6 عروض سحب ممكنة فقط.
-
-في التلقائي، سيتم تفعيل التقييد فقط إذا كانت الكاميرا في وضع المدار.";
-// Extra snapping views on the edges and corners of the navigator
-settings.navigator.edgeCorner = "الحواف والزوايا";
-settings.navigator.edgeCorner.help = "إضافة طرق عرض للالتقاط على الحواف والزوايا (المناطق الكهرمانية).";
-// Flip the camera (rotate 180° to see the other side)
-settings.navigator.flip = "قلب 180°";
-settings.navigator.flip.help = "اقلب العرض إذا تم تثبيت العرض بالفعل.";
-// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
-settings.navigator.turntable = "سحب بنمط المنصة الدوارة";
-settings.navigator.turntable.help = "يؤدي سحب أداة التنقل إلى تدوير الكاميرا من دون إمالتها، مع التوقف عند كل عرض محاذاة.
-
-عطّل هذا الخيار لسحب أداة التنقل بدوران كرة التتبع بدلًا من ذلك. يبقى السحب أفقيًا أو عموديًا في كلتا الحالتين.";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "إحصائيات";
 settings.stats.all = "عرض المشهد الكامل";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "تفاصيل الذاكرة";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "النقر يفتح الذاكرة";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "ثنائي الجانب";
 settings.twoSided.help = "الأسطح ستكون مرئية من كل الجانبين.";
@@ -2610,13 +2780,13 @@ shading.textures.help = "في الوقت الحالي، لا يمكنك إنشا
 
 ولكن إذا قمت باستيراد ملف يحتوي على قوام، يجب أن يعمل.
 
-• القوام المدعوم
-العتامة: مصباح، ماتكاب، غير مضاء
-العادي: مصباح، ماتكاب
-اللون: مضاء، غير مضاء
-الإصدار: مضاء
-الخشونة: مضاء
-المعدنية: مضاء";
+القوام المدعوم:
+• العتامة: مصباح، ماتكاب، غير مضاء
+• العادي: مصباح، ماتكاب
+• اللون: مضاء، غير مضاء
+• الإصدار: مضاء
+• الخشونة: مضاء
+• المعدنية: مضاء";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "بدون إضاءة";
 shading.unlit.help = "وضع تظليل الألوان القوية، بدون إضاءة.";
@@ -2636,6 +2806,8 @@ space.local = "محلي";
 space.screen = "الشاشة";
 space.world = "العالم";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "الموارد";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "قرص السجل";
 // Polygon faces, not human faces
@@ -2654,11 +2826,15 @@ stat.ramOther = "آخر";
 // Memory taken by the scene
 stat.ramScene = "المشهد";
 stat.scene.vertex = "رؤوس المشهد";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "غير متتبعة";
 stat.used = "مستخدم: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "الذاكرة المستخدمة";
 stat.vertex = "رأس";
 stat.vertices = "رؤوس";
+// VRAM = video memory on the graphics card
+stat.vram = "VRAM";
 // VRAM = video memory on the graphics card
 stat.vramRender = "VRAM للتصيير";
 // VRAM = video memory on the graphics card
@@ -2839,20 +3015,19 @@ stroke.depth.min = "المنطقة السفلية";
 stroke.depth.offset = "إزاحة الارتفاع";
 stroke.falloffProject = "التأثير";
 stroke.falloffProject.circle = "دائرة";
-stroke.falloffProject.cylinder = "إسطوانة";
-stroke.falloffProject.help = "• كرة (3D)
-يتم حساب التأثير عن طريق أخذ المسافة من الرأس إلى مركز الفرشاة.
-
-• دائرة (2D)
-يتم عرض الرأس أولاً على مستوى المنطقة، ثم يتم تحديد مسافته إلى مركز الفرشاة.
+stroke.falloffProject.circle.help = "يتم عرض الرأس أولاً على مستوى المنطقة، ثم يتم تحديد مسافته إلى مركز الفرشاة.
 هذا مشابه للطريقة التي يتم بها أخذ عينات الألفا.";
+stroke.falloffProject.cylinder = "إسطوانة";
+stroke.falloffProject.cylinder.help = "تتجاهل الفرشاة العمق على طول محور الظل وتصل عبر الشبكة بالكامل.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "قمة";
+stroke.falloffProject.ridge.help = "يمتد الاضمحلال التدريجي عرضيًا عبر الضربة: يصبح المنحنى هو المقطع العرضي للضربة.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "يعكس المقطع على جانبي ضربة الفرشاة: عدّل جانبًا واحدًا، فيتبعه الجانب الآخر.
 
 عند الإيقاف، يمتد المنحنى من الجانب الأيسر لضربة الفرشاة إلى جانبها الأيمن.";
 stroke.falloffProject.sphere = "كرة";
+stroke.falloffProject.sphere.help = "يتم حساب التأثير عن طريق أخذ المسافة من الرأس إلى مركز الفرشاة.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "التخطيط العشوائي";
 stroke.jitter.period = "دورة (أبطأ)";
@@ -2905,6 +3080,17 @@ stroke.sculptOffset.help = "تطبيق انحراف ثابت على الضربة
 // Share the radius value across all tools
 stroke.shareRadius = "مشاركة النصف قطر";
 stroke.shareRadius.help = "مشاركة قيمة نصف القطر بين كل الأدوات.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "الشريط الجانبي";
+stroke.sideBar.all = "تطبيق على كل الأدوات";
+stroke.sideBar.all.confirm = "استخدام تخطيط الشريط الجانبي هذا لكل أداة؟";
+stroke.sideBar.button = "زر واحد";
+stroke.sideBar.button.help = "زر واحد يفتح قائمة الضربات.";
+stroke.sideBar.column = "كل الضربات";
+stroke.sideBar.column.help = "زر لكل ضربة. ينتقل نصف القطر والكثافة إلى النافذة المنبثقة لكل ضربة.";
+stroke.sideBar.help = "كيفية عرض الشريط الجانبي للضربات، لكل أداة.";
+stroke.sideBar.hidden = "مخفي";
+stroke.sideBar.hidden.help = "لا يوجد زر للضربة. اختر الضربة من هذه القائمة.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "الظل";
 stroke.silhouette.closest = "الأقرب";
@@ -2934,16 +3120,18 @@ stroke.trail.count.help = "إعادة تطبيق أحدث نقاط للفرشا�
 stroke.trail.enable = "أثر الفرشاة المتتالي";
 stroke.trail.intensity = "شدة الأثر المتتالي";
 stroke.trail.radius = "نصف قطر الأثر المتتالي";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "نقطة";
 // Sculpt continuously
 stroke.type.drag = "السحب";
 // Lock a region and move it around
 stroke.type.grab = "الإمساك";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "قفل + كثافة";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "قفل + نصف القطر";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "كثافة بالمرساة";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "نصف قطر بالمرساة";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "اللف";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3031,20 +3219,40 @@ symmetry.toolIgnore = "الأداة الحالية تتجاهل التماثل."
 toggle.auto = "تلقائي";
 toggle.no = "لا";
 toggle.off = "إيقاف";
+toggle.on = "تشغيل";
 toggle.yes = "نعم";
 
 // If an option is shared among the tools
 tool.all = "الكل";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "رتّب";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "انحناء";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "تفعيل";
+tool.bend.activate.help = "فعّله لثني الكائن بالمنحنى. عند إيقافه، يتحرك المنحنى دون ثني الكائن، لتتمكن من وضعه أولاً.";
+tool.bend.fit = "ملاءمة تلقائية";
+tool.bend.fit.help = "يضع المنحنى على طول منتصف الكائن.";
+tool.bend.fitSurface = "ملاءمة السطح";
+tool.bend.fitSurface.help = "يضع المنحنى على طول الكائن، متتبعًا سطحه.";
 // Ideally short strings
 tool.brush = "فرشاة";
+tool.brush.clampRadius = "البقاء داخل نصف القطر";
+tool.brush.clampRadius.help = "لا تتحرك الرؤوس أبدًا خارج نصف قطر الفرشاة، لذا لا يمكن للكثافة العالية أن تترك نتوءات حادة. أوقفه للحصول على تأثير أقوى.";
 // Ideally short strings
 tool.clay = "صلصال";
 // Ideally short strings (Subtract)
 tool.clay.sub = "طرح";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "حذف طبقة";
+tool.conform = "مطابقة";
+tool.conform.attract = "جذب";
+tool.conform.attract.help = "يسحب الأجزاء القريبة من الشبكة نحو الأسطح الأخرى أثناء السحب. عند 0%، تتصادم الشبكة فقط دون أن تلتصق.";
+tool.conform.nodes = "التفاصيل";
+tool.conform.selfCollide = "تصادم ذاتي";
+tool.conform.showNodes = "العقد";
+tool.conform.wrap = "التفاف";
+tool.conform.wrap.help = "يسحب الشبكة على الأسطح القريبة. انقر مرة أخرى لسحبها أقرب.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "أخدود";
 tool.crease.offsetFactor = "عامل الإزاحة";
@@ -3094,6 +3302,8 @@ tool.gizmo.autoHide = "إخفاء عند التفاعل";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "مضغوط";
 tool.gizmo.distribute = "توزيع";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "";
 // Ideally short strings
 tool.gizmo.editPivot = "محور دوران";
 // Angle threshold
@@ -3154,6 +3364,9 @@ tool.gizmo.tap.normal = "عادي";
 tool.gizmo.tap.normal.help = "حرك الجيزمو عند أول تقاطع وبمحاذاة وفقًا للعمود السطحي.";
 tool.gizmo.tap.pivot = "عند اللمس (وضع محور الدوران)";
 tool.gizmo.tap.pivot.help = "يعمل فقط عند تفعيل محور الدوران: يتحكم هذا الخيار في كيفية تحريك المحور عند النقر مرة واحدة على سطح الشبكة.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "";
+tool.gizmo.uniformRing.help = "";
 // Ideally short strings (Hide)
 tool.hide = "إخفاء";
 // Fill the object's hole
@@ -3167,6 +3380,8 @@ tool.hole.threshold = "حد العتبة إبسيلون";
 tool.hole.threshold.help = "قد يساعد تعديل هذه القيمة في تحسين خوارزمية ملء الثقوب.";
 // Ideally short strings
 tool.inflate = "انتفخ";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "بالون";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "أدرج";
 // Intensity of the tool (force)
@@ -3196,6 +3411,8 @@ tool.lattice.falloff = "التدرّج";
 tool.lattice.grid = "نقاط الشبكة";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "عكس التحديد";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "المحجوبة";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "النقاط";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3350,20 +3567,29 @@ tool.shape = "الشكل";
 tool.shape.band = "شريط";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "تمديد";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "تمديد: كلاهما";
+tool.shape.bandExtend.both.help = "يستمر الجانب القريب أيضًا، بالقيمة عند بداية المنحنى.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "تمديد: جانب واحد";
 tool.shape.bandExtend.help = "يستمر بعد الأدلة: يحصل الجانب البعيد على القيمة الكاملة بدل التوقف عند الشريط.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "تمديد: إيقاف";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "عكس";
+tool.shape.bandWidth = "";
+tool.shape.bandWidth.help = "";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "مغلق";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "منحنى";
 tool.shape.edit = "تحرير";
-tool.shape.edit.help = "إيقاف: تطبيق عند الإفلات.
-تشغيل: تحرير عند الإفلات.
-ضغط مطوّل: تطبيق عند الإفلات، أو استمر بالضغط للتحرير.";
 tool.shape.edit.longPress = "تحرير: ضغط مطوّل";
+tool.shape.edit.longPress.help = "تطبيق عند الإفلات، أو استمر بالضغط للتحرير.";
 tool.shape.edit.off = "تحرير: إيقاف";
+tool.shape.edit.off.help = "تطبيق عند الإفلات.";
 tool.shape.edit.on = "تحرير: تشغيل";
+tool.shape.edit.on.help = "تحرير عند الإفلات.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "بيضاوي";
 // The selection ellipse will be centered around the cursor
@@ -3372,10 +3598,14 @@ tool.shape.ellipseCentered = "متمركز";
 tool.shape.ellipseCircle = "دائرة";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "عاكس";
+tool.shape.join = "";
+tool.shape.join.help = "";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "لاسو";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "خط";
+tool.shape.offset = "";
+tool.shape.offset.help = "";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "مسار";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3396,21 +3626,23 @@ tool.smooth = "تنعيم";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "حفظ الزوايا";
 tool.smooth.corner.help = "تبقى حدود مجموعات الوجوه ثابتة حيث تنعطف بأكثر من هذه الزاوية، فتبقى الزوايا حادة بينما تنعم الجوانب. يعمل مع تنعيم واسترخاء مجموعة الوجوه.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "حدود حادة";
+tool.smooth.group.help = "تنزلق حدود مجموعات الوجوه على امتدادها فقط، فتحتفظ كل مجموعة بمخططها.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "حفظ الحدود";
 tool.smooth.keepBoundary.help = "ستبقى الرؤوس على حدود الشبكة ثابتة.";
+tool.smooth.keepBoundary.short = "حفظ الحدود";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "استرخاء";
 tool.smooth.screen = "تنعيم الشاشة";
 tool.smooth.screen.help = "استخدم هذا الخيار للحصول على تنعيم مستقل عن الطوبولوجيا، حتى في حالة وجود مجسمات متعددة الأضلاع.";
 tool.smooth.screen.samples = "عينات الشاشة";
-tool.smooth.stable = "تنعيم ثابت";
-tool.smooth.stable.help = "يحاول جعل التنعيم مستقلاً عن الطوبولوجيا.
-
-يعمل هذا الوضع بشكل أفضل مع كثافة الطوبولوجيا المتغيرة ومع قيمة عالية لشدة التنعيم.";
 tool.smooth.taubin = "حفظ الحجم";
-tool.smooth.taubin.inflate = "انتفخ";
-tool.smooth.taubin.shrink = "تقليص";
+tool.smooth.taubin.short = "حفظ الحجم";
+tool.smooth.uniform = "تنعيم موحد";
+tool.smooth.uniform.help = "يضبط التنعيم حسب طول الحواف المحلي حتى لا تتنعم المناطق الخشنة أسرع من المناطق الكثيفة.";
+tool.smooth.uniform.short = "موحد";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "لطخ";
 tool.smudge.quality = "الجودة";
@@ -3549,9 +3781,9 @@ topology.bake.title.help = "سيتم إنشاء الخامات عن طريق ع�
 بعد العملية، سيتم نقل ألوان الرأس إلى طبقة جديدة معطلة، بحيث تُتجاهل بدلاً من تضاعفها بالنسيج الملون.
 
 لاختيار الكائنات المستخدمة للتفريغ، سيتم اتباع المنطق التالي:
-- سيتم استخدام جميع الكائنات المختارة والكائن الرئيسي المختار للتفريغ (أبرز تمييز في قائمة المشهد)
-- إذا كان هناك كائن واحد مختار فقط، سيعتبر نوماد جميع الكائنات المرئية بدلاً من ذلك
-- خلاف ذلك، إذا كانت جميع الكائنات مخفية (على سبيل المثال باستخدام سولو)، سيتم أخذ المشهد بالكامل في الحسبان";
+• سيتم استخدام جميع الكائنات المختارة والكائن الرئيسي المختار للتفريغ (أبرز تمييز في قائمة المشهد)
+• إذا كان هناك كائن واحد مختار فقط، سيعتبر نوماد جميع الكائنات المرئية بدلاً من ذلك
+• خلاف ذلك، إذا كانت جميع الكائنات مخفية (على سبيل المثال باستخدام سولو)، سيتم أخذ المشهد بالكامل في الحسبان";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "يصل النحت إلى حافة السطح المستوي، وسيُظهر VDM حافة حادة عند استخدامه كختم.";
 // Error shown when a VDM bake fails
@@ -3607,22 +3839,17 @@ topology.dynamic.detail = "التفاصيل";
 topology.dynamic.global = "تشغيل/إيقاف شامل";
 topology.dynamic.method = "التفاصيل تستند إلى...";
 topology.dynamic.method.constant = "ثابت";
-topology.dynamic.method.help = "• تكبير
-مستوى التفاصيل يعتمد على مدى بعدك عن السطح.
-
-• نصف القطر
-يُحدد نصف قطر الأداة كمية التفاصيل.
-
-• ثابت
-التفاصيل ثابتة، وتُشارك قيمة التفاصيل مع شريط التمرير العالمي أيضًا.";
+topology.dynamic.method.constant.help = "التفاصيل ثابتة، وتُشارك قيمة التفاصيل مع شريط التمرير العالمي أيضًا.";
 topology.dynamic.method.radius = "نصف القطر";
+topology.dynamic.method.radius.help = "يُحدد نصف قطر الأداة كمية التفاصيل.";
 topology.dynamic.method.screen = "الشاشة";
+topology.dynamic.method.screen.help = "مستوى التفاصيل يعتمد على مدى بعدك عن السطح.";
 topology.dynamic.quality = "يفضل...";
-topology.dynamic.quality.help = "إذا اخترت جودة، فإن الاختلافين الرئيسيين هما:
-• يتم تطبيق التكرير قبل أداة النحت، وستحصل على تشوهات أقل عند الرسم أو النحت لتفاصيل صغيرة جداً.
-• لا يتم تطبيق التكرير تدريجياً؛ إذا كنت تنحت تفاصيل صغيرة جداً أو تقوم بخطوط سريعة، فستكون الطوبولوجيا دائماً مصقولة بشكل صحيح";
 topology.dynamic.quality.quality = "الجودة";
+topology.dynamic.quality.quality.help = "يتم تطبيق التكرير قبل أداة النحت، وستحصل على تشوهات أقل عند الرسم أو النحت لتفاصيل صغيرة جداً.
+لا يتم تطبيق التكرير تدريجياً؛ إذا كنت تنحت تفاصيل صغيرة جداً أو تقوم بخطوط سريعة، فستكون الطوبولوجيا دائماً مصقولة بشكل صحيح.";
 topology.dynamic.quality.speed = "السرعة";
+topology.dynamic.quality.speed.help = "يصقل عددًا أقل من نقاط الضربة، في تمريرة واحدة. أسرع، لكن الضربات السريعة والتفاصيل الصغيرة جدًا قد تصبح أقل صقلًا.";
 topology.dynamic.useFalloff = "استخدام تخفيف السكتة";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "استخدام الضغط على نصف القطر";
@@ -3717,14 +3944,13 @@ topology.surface.extrapolate = "استقراء القمم";
 topology.surface.method = "طريقة";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "تقليل";
-topology.surface.method.help = "سلوك السطح الديناميكي:
-• توحيد: إضافة وإزالة التفاصيل
-• التقسيم: إضافة التفاصيل
-• التخفيض: إزالة التفاصيل";
+topology.surface.method.decimation.help = "إزالة التفاصيل.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "تقسيم";
+topology.surface.method.subdivision.help = "إضافة التفاصيل.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "توحيد";
+topology.surface.method.uniformisation.help = "إضافة وإزالة التفاصيل.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "إعادة تشكيل الشبكة";
 topology.surface.useMasking = "حماية المنطقة المغطاة";

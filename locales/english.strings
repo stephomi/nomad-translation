@@ -94,8 +94,14 @@ access.window = "Assistive window";
 alert.aborted = "Operation aborted!";
 // Autosave popup
 alert.autoSave.auto = "Auto Save in... $0s";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "File not found, Auto Save opened:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "Auto Save, waiting for input...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "Simple tap to exit transform mode.";
+alert.bend.desync = "Bend is out of sync!";
 alert.colorPicker = "Drag on the object to pick a color.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "Dynamic topology OFF";
@@ -115,23 +121,21 @@ alert.gizmo.editObject = "Edit object mode.";
 alert.gizmo.editPivot = "Edit pivot mode.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "Tap or drag on the object to toggle face groups.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "Hide heightmap";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "Heightmap is on!";
 // The user decided to display hidden faces
 alert.hideIgnored = "Hide is ignored!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "Part of the history could not be loaded.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "Some history data is missing or damaged, this operation can't be undone or redone.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "The object has no holes!";
-// Button that turns the inspector off
-alert.inspect.hide = "Hide inspector";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "Inspector is on!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "Lattice is out of sync!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "Update lattice";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "Damaged objects, loaded as empty groups: $0";
 // No operation occurred because the mesh is already manifold
@@ -162,6 +166,8 @@ alert.paintingHidden = "Painting is hidden!";
 alert.quickSave = "Saving...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "The detail value is high and might require a lot of memory!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "Some repeater copies are missing!";
 // Hide the objects that are not selected
 alert.selection.isolate = "Isolate selection";
 // Show the objects that are hidden
@@ -268,6 +274,10 @@ binding.gamepad = "Gamepad";
 // Inverse direction zooming
 binding.invertZoomY = "Flip zoom Y";
 binding.joystick = "Joystick";
+binding.onBackground = "On Background";
+binding.onBackground.help = "Hold the key and drag from the background to draw a lasso.
+
+By default, it follows the tool setting in the Gesture menu.";
 binding.pan.backward = "Pan Backward";
 binding.pan.down = "Pan Downward";
 binding.pan.forward = "Pan Forward";
@@ -444,6 +454,7 @@ camera.view = "View";
 clipboard = "Clipboard";
 clipboard.copied = "Copied to clipboard";
 clipboard.copy = "Copy";
+clipboard.cut = "Cut";
 clipboard.paste = "Paste";
 
 color = "Color";
@@ -476,10 +487,29 @@ cube.right = "Right";
 cube.top = "Top";
 
 curve.bevel = "Bevel";
+// Curve type: Bézier points with two handles
+curve.bezier = "Bézier";
 curve.bspline = "B-spline";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "Scale from center";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "Snap the center";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "2 fingers";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "Dome";
+curve.dome.help = "Round the tip of the falloff into a dome instead of a point.";
 curve.editor = "Curve editor";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "Expand";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "Hold delay";
+curve.holdDelay.help = "When this button is on, long press a curve point or handle, then drag:
+• Point: change its sharpness. Keep holding before you drag to change all points.
+• Bézier handle: move it without the opposite handle, so the point turns sharp.
+• Radius, rotate, intensity, hole, etc: change all values together (2 and N modes).
+
+With IK, long press a point to lock or unlock all points.";
 curve.ik = "IK";
 curve.ik.help = "Inverse kinematics (IK): drag a point to pose the curve, and connected points follow. Tap a point to lock or unlock it. Long press a point to lock or unlock all points. Locked points stay in place; drag a lock to move the whole curve.";
 curve.ik.stretch = "Stretch";
@@ -503,6 +533,8 @@ curve.radius = "Radius";
 curve.sharpness = "Sharpness";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "Shift";
+curve.shift.help = "Push the falloff toward the center or the edge of the brush.";
+curve.simplify = "Simplify";
 // snap
 curve.snap = "Snap";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -531,6 +563,7 @@ Moves neighboring points so the tube endpoints align with the surface normal.
 
 The distance to the neighboring point is preserved.";
 curve.snap.offset = "Offset";
+curve.snap.offset.bottom = "Profile";
 curve.snap.offset.help = "A value of 100% is equal to the tube's radius, or to half the size of the repeated objects toward the surface.";
 curve.snap.surface = "Surface";
 curve.snap.vertex = "Vertex";
@@ -591,6 +624,28 @@ debug.logInputs ="Log events";
 debug.logs = "Logs";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "Word Wrap";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "Memory";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "$0 s ago";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "Breakdown";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "Show FPS";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "Hover a block to see its details";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "$0 others";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "Pause";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "Scene sizes paused while a job runs";
+// Memory window: total memory the system charges the app
+debug.memory.process = "Process";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "Show details in stats";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "Timeline";
 debug.parallel = "Multithread: general";
 debug.parallelSculpt = "Multithread: sculpting";
 debug.pathTrace = "Render: Path Trace";
@@ -666,8 +721,13 @@ extract.polish.corners.help = "Switch between Relax, which keeps the hard corner
 extract.polish.sharp = "Sharp border";
 // Preview extract
 extract.preview = "Preview";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "Corners";
+extract.profile.corners.help = "Keep the corners of the outline sharp instead of rounding them. Best on a clean outline: a jagged border gets rough.";
 extract.profile.width = "Width";
 extract.relax.help = "Smooth the extrusion direction (the surface normals) so sculpted details stop creating spikes on the extracted mesh. The details themselves are kept.";
+extract.separate = "Separate";
+extract.separate.help = "Create a separate object for each selected face group. When off, selected face groups stay merged into one object.";
 extract.side.bevel = "Bevel";
 extract.side.bevel.help = "Width of the sloped front rim. Its depth is limited to half the height.";
 extract.side.divisions = "Wall divisions";
@@ -686,7 +746,6 @@ extract.wall = "Wall";
 
 // Auto save section
 file.autoSave = "Auto Save";
-file.autoSave.confirm = "Disable Auto Save?";
 // Delete the current autoSave data
 file.autoSave.delete = "Discard Auto Save";
 file.autoSave.help = "Save your project in a separate file at regular intervals.
@@ -708,6 +767,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "Explore";
 // Export scene file
 file.export = "Export";
+file.export.3mf.color = "Colors";
+file.export.3mf.color.filament = "Filaments";
+file.export.3mf.color.help = "Vertex keeps the painting. Bambu Studio reads it and picks the filaments itself. Filaments reduces the painting to a few flat colors, for OrcaSlicer, PrusaSlicer and Bambu Studio.";
+file.export.3mf.color.none = "None";
+file.export.3mf.color.vertex = "Vertex";
+file.export.3mf.filaments = "Count";
+file.export.3mf.filaments.help = "Maximum number of colors to keep. Soft edges and gradients between two colors do not get a color of their own. The most used color becomes filament 1.";
+file.export.3mf.join = "Join all";
+file.export.3mf.join.help = "Everything becomes a single object. A slicer then keeps the parts in place instead of dropping each one on the bed.";
+file.export.3mf.unit = "Unit";
+file.export.3mf.unit.help = "Real size of one Nomad unit. Slicers use it to scale the model.";
+file.export.3mf.warning = "Layers and painting will be lost.";
 file.export.color0 = "Vertex colors";
 file.export.color1 = "PBR paint";
 file.export.color1.help = "Export roughness, metalness and mask painting. Other software may ignore this data.";
@@ -816,6 +887,8 @@ file.import.skipTextures = "Skip textures";
 file.import.skipTextures.help = "Do not load embedded textures from the file.";
 // Import file section
 file.import.title = "Import";
+file.import.zbrush.dynamicSubdivision = "Dynamic subdivision";
+file.import.zbrush.dynamicSubdivision.help = "Turn ZBrush's Dynamic Subdivision into multires levels. Disable to only import the low-poly meshes and save memory.";
 // Configure import options
 file.importSettings = "Import options";
 // Export the current selected objects instead of the entire scene
@@ -828,6 +901,13 @@ file.project.add = "Add to scene";
 file.project.add.confirm = "Add $0 to the scene?";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "Clone $0?";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "Files converted to projects: $0
+The original files are in $1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "Current project";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "This is the current active project!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "Delete $0?";
 // Delete a project (corresponding to the currently opened one)
@@ -869,6 +949,12 @@ file.quarantine.deleteAll = "Delete all";
 file.quarantine.failedImport = "Failed import";
 // $0 = number of days
 file.quarantine.help = "Data of projects that left the projects folder and files replaced by an import are kept here for $0 days. Failed imports stay until you delete them.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "Load preview";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "Do not ask again";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "Recent files";
 // Render a screenshot of the scene
 file.render = "Render";
 // height of exported screenshot
@@ -896,14 +982,22 @@ file.render.warn = "The export resolution is high ($0x$1)!
 Make sure to save your project in case your device runs out of VRAM and crashes.";
 // width of exported screenshot
 file.render.width = "Width";
-// Open file explorer
-file.scope = "Scope";
-file.scope.external = "In Place";
-file.scope.external.help = "When importing a project from outside, saving will overwrite the original file.
-Auto Save is not supported for external projects.";
-file.scope.internal = "Internal";
-file.scope.internal.help = "Default behavior, same as mobile.
-Projects are saved only inside the main Nomad folder.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "New projects";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "Where do you want to save projects?";
+// Last line of that popup
+file.scope.ask.help = "You can change this later in the Files menu.";
+file.scope.external = "On my computer";
+file.scope.external.help = "Same as other desktop apps.
+Save opens the file explorer. A project opened from your computer is saved over its file.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "Computer";
+file.scope.internal = "Inside Nomad";
+file.scope.internal.help = "Same as iPad and Android.
+Projects are saved in the Nomad folder and listed in the Files menu.";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "Nomad";
 file.select.all = "All";
 // Filter nodes that we want to export
 file.select.include = "Include";
@@ -982,24 +1076,31 @@ gesture.history.hold = "Long press";
 gesture.history.hold.help = "Hold 2/3 fingers down.";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "Long press";
-gesture.mask.holdIdle = "Tool";
-gesture.mask.holdIdle.help = "Long press and release without moving to switch between Mask and SelMask.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "Stroke";
-gesture.mask.holdStroke.help = "Long press toggles between Mask and SelMask and starts a new stroke.
+gesture.longPress.drag = "Long press + drag";
+gesture.longPress.drag.help = "Long press, then drag: the tool switches between brush and lasso for one stroke. Smooth switches to the Select tool.
 
-At the end of the stroke, the previous tool is selected back.";
+At the end of the stroke, the previous one is selected back.";
+gesture.longPress.release = "Long press + release";
+gesture.longPress.release.help = "Long press and release without moving: the tool switches between brush and lasso, and stays there.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "Hold";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "One tap shortcuts";
-gesture.mask.oneTap.help = "Allow the Mask shortcut by tapping the screen once, without having to hold the mask button shortcut.
-
-It will allow the following gesture:
-• tap on the background to invert the mask
-• tap on a masked area to blur the mask
-• tap on an unmasked area to sharpen the mask";
 // Mouse/Trackpad
 gesture.mouse = "Mouse";
 gesture.node = "Node editing";
+gesture.onBackground = "On Background";
+gesture.onBackground.help = "Hold the tool shortcut or button and drag from the background to draw a lasso. Smooth draws it with the Select tool.
+
+When off, the drag starts an air stroke if allowed, otherwise it moves the camera.
+
+Each key binding can override this setting.";
+gesture.oneTap.help = "Allow the tool shortcut by tapping the screen once, without having to hold the button shortcut.";
+gesture.oneTap.hide.help = "• Background: invert the hidden faces
+• Mesh: hide the tapped part";
+gesture.oneTap.mask.help = "• Background: invert the mask
+• Masked area: blur the mask
+• Unmasked area: sharpen the mask";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "Palm rejection";
 gesture.palmRejection.confirm = "Make sure to disable this option if you have trouble interacting with the canvas!";
@@ -1021,7 +1122,6 @@ gesture.sculpt = "Sculpt";
 gesture.select = "Select object";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "Shortcut";
-gesture.smooth.holdSelect.help = "Long press switches to the Select tool for the duration of the selection stroke.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "Stroke snap";
 gesture.strokeSnap.delay = "Hold delay";
@@ -1046,6 +1146,13 @@ gesture.tool.select = "Select";
 gesture.tool.transform = "Transform";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "Trackpad";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "Curve editor";
+gesture.trackpad.curve.help = "Navigate the curve and shape editors with the trackpad. Two fingers always pinch to zoom.";
+gesture.trackpad.curve.pan = "Pan";
+gesture.trackpad.curve.pan.help = "Two fingers pan the editor. The mouse wheel still zooms.";
+gesture.trackpad.curve.zoom = "Zoom";
+gesture.trackpad.curve.zoom.help = "Two finger scrolling zooms, like the mouse wheel.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "Two fingers";
 gesture.trackpad.two.help = "Navigate the view with the trackpad. Two fingers always pinch to zoom and twist to roll, and lifting one of them switches to the other action.";
@@ -1108,8 +1215,22 @@ history.replay.camera = "Restore camera";
 history.replay.camera.help = "The camera follows the replayed operations, even when the Restore camera option of the history is off.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "Replay the history?";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "Handles";
+history.replay.handles.help = "Shows the gizmo, the handles and the tool overlays in the viewport.";
 history.replay.help = "Rewinds to the root, then redoes the operations one by one at this speed (operations per second).
 Tap the button again to stop, undo/redo or tapping an entry also stops it.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "Minify UI";
+history.replay.minify.help = "Hides the replay controls too. Tap the screen to pause the replay.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "Replay paused";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "Go to end";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "Resume";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "Stop here";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "Reverse";
 history.replay.reverse.help = "Undoes from the current state back to the root, instead of replaying from the root.";
@@ -1318,6 +1439,8 @@ item.edit = "Edit";
 item.edit.help = "Adds a plane already shaped by this stamp, with a sculpt layer and one quad per pixel.
 
 Sculpt it, then bake it back with `Topology -> Bake -> VDM`.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "Enable";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "Fix";
 item.fix.help = "Corrects the image itself: mid value, invert, rotation.
@@ -1375,6 +1498,8 @@ item.searchFolder = "Search this folder only";
 item.select = "Select";
 // Show an item (object, layer, etc)
 item.show = "Show";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "Show incompatible";
 // Show the name of every item under its preview image
 item.showName = "Show names";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1523,6 +1648,17 @@ light.type.point = "Point";
 light.type.spot = "Spot";
 
 link.address = "This device";
+link.ai.allow = "Allow AI apps";
+link.ai.allow.help = "Lets AI apps on this computer control Nomad through MCP.
+
+Copy the address and add it to your AI app as an HTTP MCP server, or copy the setup prompt and send it to your AI. It needs no sign-in or key.
+
+Nomad asks once before an app takes control. Remove it from Paired devices to be asked again.";
+link.ai.copy = "Copy MCP address";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "Copy setup prompt";
+link.ai.portBusy = "Port $0 is used by another app";
+link.ai.prompt = "Add Nomad as an MCP server: name nomad, HTTP transport, URL $0, no authentication.";
 link.ai.request = "$0 wants to control Nomad";
 link.approve = "Accept";
 link.bridges = "Bridge scripts (GitHub)";
@@ -1621,8 +1757,8 @@ material.displacement.apply = "Apply";
 material.displacement.apply.help = "Move the vertices by the displacement, then remove the map. The result goes into the active layer.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "Height";
-material.displacement.space.help = "Local: the height grows and shrinks with the object scale.
-World: the height stays the same whatever the object scale.";
+material.displacement.space.help = "• Local: the height grows and shrinks with the object scale.
+• World: the height stays the same whatever the object scale.";
 // Light that the surface can emit (glow)
 material.emissive = "Emissive";
 // Invert which side of the object's triangles is culled
@@ -1660,13 +1796,15 @@ material.pbrRefraction.warning = "Refraction requires PBR shading mode.";
 // See glossary
 material.pbrRoughnessMetalness.warning = "Roughness and Metalness require PBR shading mode.";
 // See glossary
+material.pbrShadowCatcher.warning = "Shadow Catcher requires PBR shading mode.";
+// See glossary
 material.pbrSubsurface.warning = "Subsurface requires PBR shading mode.";
 // material (additive and blending) will write into depth
 material.preRefract = "Pre-refract pass";
 material.preRefract.help = "Forces transparent materials to be drawn before the refraction pass.
 
 Useful when a refractive material is rendered in front of other transparent surfaces.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "Apply a material preset";
 // Material preview in the viewport
 material.preview = "Material viewport preview";
@@ -1881,6 +2019,8 @@ paint.gradient = "Gradient";
 paint.gradient.mirror.help = "Mirror the curve around the middle of the line: edit one half, the other half follows.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "End material";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "Keep going past the outline: the surface around the shape gets the end material.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "Copy the paint material into the end material.";
 // Factor/Opacity of paint tool
@@ -2124,11 +2264,16 @@ Uncheck this option if you want specific pressure settings for this tool.";
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "Primitive";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "Baseline";
 primitive.box = "Box";
 // Box
 primitive.boxRegular = "Same size (cube)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "Cap";
+primitive.cap.clamp = "Clamp overlap";
+primitive.cap.clamp.help = "Stop the bevel before edges collide, keeping clean quad loops and flush tops. Turn off to push the full bevel past narrow features.";
+primitive.cap.clamp.short = "Clamp";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "Fill";
 primitive.cap.grid = "Grid";
@@ -2188,6 +2333,7 @@ primitive.planeSameSize = "Same size (square)";
 primitive.profile = "Profile";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "Point";
+primitive.profile.sync.help = "Edits to this profile also update the other objects that use it with Sync on.";
 primitive.profile.viewport = "Show in viewport";
 // project points onto a sphere
 primitive.projectSphere = "Sphere";
@@ -2195,6 +2341,21 @@ primitive.projectSphere = "Sphere";
 primitive.radius = "Radius";
 primitive.radius.end = "Radius end";
 primitive.radius.start = "Radius start";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "Shape";
+primitive.shape.edit = "Edit";
+primitive.shape.empty = "No filled shape found in this file.";
+primitive.shape.limit = "Max faces reached. Increase the limit to show the whole shape.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "Multi";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "Open";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "Order";
+primitive.shape.order.help = "Shapes from front to back. Hold a row, then drag it to reorder. Drop a curve on the upper half of a row to group it with that row. Tap a group to move, rotate or scale it as a whole. A hole cuts every shape below it, a solid shape fills the holes below it.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "Overlaps";
+primitive.shape.overlaps.help = "How the curves of a group fill where they overlap. Cut: a curve inside another always cuts it. Fill: overlapping curves add up, unless one is drawn in the opposite direction.";
 // Size (of cube x dimension)
 primitive.size = "Size";
 primitive.sizeX = "Size X";
@@ -2210,8 +2371,11 @@ primitive.text.bend = "Bend";
 primitive.text.bold = "Bold";
 primitive.text.boldItalic = "Bold Italic";
 primitive.text.center = "Center";
+primitive.text.conform = "Conform";
+primitive.text.conform.help = "How closely the mesh follows the surface. Lower values ignore small bumps and flatten toward rigid.";
 primitive.text.depth = "Depth";
 primitive.text.edit = "Edit text";
+primitive.text.fan = "Fan";
 primitive.text.font = "Font";
 primitive.text.italic = "Italic";
 primitive.text.left = "Left";
@@ -2258,6 +2422,8 @@ You should probably disable symmetry as it might not function as you would expec
 
 You can use the `Topologically connected` option in the Mask panel to paint one plane while affecting the other planes.";
 primitive.tube = "Tube";
+primitive.tube.unfold = "Avoid folds";
+primitive.tube.unfold.help = "Squash the inner side of tight bends so the tube does not fold over itself.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "Validate";
 
@@ -2317,9 +2483,9 @@ repeater.surface.scatter = "Scatter";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "Shuffle";
 repeater.surface.shuffle.help = "Draw another random set.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "Snap";
-repeater.surface.snap.help = "Project the original's pivot onto the nearest surface point and align its up axis with the normal. The copies follow.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "Reset child";
+repeater.surface.snap.help = "Put the first child back on the surface: its pivot on the nearest point, its up axis along the normal. Its size is kept, the other children follow.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "Spacing";
 repeater.surface.spacing.help = "Minimum distance between two copies. Shuffle draws another arrangement.";
@@ -2563,6 +2729,10 @@ settings.smoothShading = "Smooth shading";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "Stats";
 settings.stats.all = "Show full scene";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "Memory details";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "Tap opens Memory";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "Two-sided";
 settings.twoSided.help = "Faces will be visible from both sides.";
@@ -2617,13 +2787,13 @@ shading.textures.help = "At the moment, you cannot create nor edit textures insi
 
 But if you import a file with textures in it, it should work.
 
-• Supported textures
-Opacity: Lit, MatCap, Unlit
-Normal: Lit, MatCap
-Color: Lit, Unlit
-Emissive: Lit
-Roughness: Lit
-Metalness: Lit";
+Supported textures:
+• Opacity: Lit, MatCap, Unlit
+• Normal: Lit, MatCap
+• Color: Lit, Unlit
+• Emissive: Lit
+• Roughness: Lit
+• Metalness: Lit";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "Unlit";
 shading.unlit.help = "Solid color shading mode, without lighting.";
@@ -2643,6 +2813,8 @@ space.local = "Local";
 space.screen = "Screen";
 space.world = "World";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "Assets";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "History disk";
 // Polygon faces, not human faces
@@ -2661,11 +2833,15 @@ stat.ramOther = "Other";
 // Memory taken by the scene
 stat.ramScene = "Scene";
 stat.scene.vertex = "Scene vertices";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "Untracked";
 stat.used = "Used: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "Used Memory";
 stat.vertex = "Vertex";
 stat.vertices = "Vertices";
+// VRAM = video memory on the graphics card
+stat.vram = "VRAM";
 // VRAM = video memory on the graphics card
 stat.vramRender = "Vram Render";
 // VRAM = video memory on the graphics card
@@ -2846,20 +3022,19 @@ stroke.depth.min = "Bottom area";
 stroke.depth.offset = "Height offset";
 stroke.falloffProject = "Influence";
 stroke.falloffProject.circle = "Circle";
-stroke.falloffProject.cylinder = "Cylinder";
-stroke.falloffProject.help = "• Sphere (3D)
-Influence is computed by taking the distance from the vertex to the brush's center.
-
-• Circle (2D)
-The vertex is first projected on the area plane, before taking its distance to the brush's center.
+stroke.falloffProject.circle.help = "The vertex is first projected on the area plane, before taking its distance to the brush's center.
 This is similar to how alphas are sampled.";
+stroke.falloffProject.cylinder = "Cylinder";
+stroke.falloffProject.cylinder.help = "The brush ignores the depth along the silhouette axis and reaches through the whole mesh.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "Ridge";
+stroke.falloffProject.ridge.help = "The falloff runs across the stroke: the curve becomes the cross-section of the stroke.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "Mirror the profile across the stroke: edit one side, the other side follows.
 
 When off, the curve goes from the left side of the stroke to its right side.";
 stroke.falloffProject.sphere = "Sphere";
+stroke.falloffProject.sphere.help = "Influence is computed by taking the distance from the vertex to the brush's center.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "Randomize";
 stroke.jitter.period = "Period (slower)";
@@ -2912,6 +3087,17 @@ This helps when using fingers on small screens, so that your finger doesn't cove
 // Share the radius value across all tools
 stroke.shareRadius = "Share radius";
 stroke.shareRadius.help = "Share the same radius value across all tools.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "Side bar";
+stroke.sideBar.all = "Apply to all tools";
+stroke.sideBar.all.confirm = "Use this side bar layout for every tool?";
+stroke.sideBar.button = "One button";
+stroke.sideBar.button.help = "A single button opens the list of strokes.";
+stroke.sideBar.column = "All strokes";
+stroke.sideBar.column.help = "One button per stroke. Radius and intensity move into each stroke's popup.";
+stroke.sideBar.help = "How the side bar shows the strokes, for each tool.";
+stroke.sideBar.hidden = "Hidden";
+stroke.sideBar.hidden.help = "No stroke button. Pick the stroke from this menu.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "Silhouette";
 stroke.silhouette.closest = "Closest";
@@ -2941,16 +3127,18 @@ stroke.trail.count.help = "Reapply the most recent stroke points.";
 stroke.trail.enable = "Trail";
 stroke.trail.intensity = "Trail intensity";
 stroke.trail.radius = "Trail radius";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "Anchor";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "Dot";
 // Sculpt continuously
 stroke.type.drag = "Drag";
 // Lock a region and move it around
 stroke.type.grab = "Grab";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "Lock + intensity";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "Lock + radius";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "Anchor intensity";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "Anchor radius";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "Roll";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3038,20 +3226,40 @@ symmetry.toolIgnore = "The current tool ignores symmetry.";
 toggle.auto = "Auto";
 toggle.no = "No";
 toggle.off = "Off";
+toggle.on = "On";
 toggle.yes = "Yes";
 
 // If an option is shared among the tools
 tool.all = "All";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "Arrange";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "Bend";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "Activate";
+tool.bend.activate.help = "Turn on to bend the object with the curve. While off, the curve moves without bending the object, so you can place it first.";
+tool.bend.fit = "Auto fit";
+tool.bend.fit.help = "Lay the curve along the middle of the object.";
+tool.bend.fitSurface = "Surface fit";
+tool.bend.fitSurface.help = "Lay the curve along the object, following its surface.";
 // Ideally short strings
 tool.brush = "Brush";
+tool.brush.clampRadius = "Stay inside radius";
+tool.brush.clampRadius.help = "Vertices never move past the brush radius, so a high intensity cannot leave spikes behind. Turn it off for a stronger effect.";
 // Ideally short strings
 tool.clay = "Clay";
 // Ideally short strings (Subtract)
 tool.clay.sub = "Sub";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "DelLayer";
+tool.conform = "Conform";
+tool.conform.attract = "Attract";
+tool.conform.attract.help = "Pull nearby parts of the mesh toward other surfaces while dragging. At 0%, the mesh only collides without sticking.";
+tool.conform.nodes = "Detail";
+tool.conform.selfCollide = "Self collide";
+tool.conform.showNodes = "Nodes";
+tool.conform.wrap = "Wrap";
+tool.conform.wrap.help = "Pull the mesh onto nearby surfaces. Tap again to pull closer.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "Crease";
 tool.crease.offsetFactor = "Offset factor";
@@ -3101,6 +3309,8 @@ tool.gizmo.autoHide = "Hide on interaction";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "Compact";
 tool.gizmo.distribute = "Distribute";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "Opacity while dragging";
 // Ideally short strings
 tool.gizmo.editPivot = "Pivot";
 // Angle threshold
@@ -3165,6 +3375,9 @@ tool.gizmo.tap.normal = "Normal";
 tool.gizmo.tap.normal.help = "Move the gizmo on the first intersection and align it according to the surface normal.";
 tool.gizmo.tap.pivot = "On tap (Pivot mode)";
 tool.gizmo.tap.pivot.help = "Only active while Pivot is on: this option controls how to move the pivot when tapping once on the mesh surface.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "Uniform scale ring";
+tool.gizmo.uniformRing.help = "Scales on every axis at once with a large ring around the gizmo, instead of the small white dot.";
 // Ideally short strings (Hide)
 tool.hide = "Hide";
 // Fill the object's hole
@@ -3178,6 +3391,8 @@ tool.hole.threshold = "Threshold epsilon";
 tool.hole.threshold.help = "Tweaking this value might help with the hole filling algorithm.";
 // Ideally short strings
 tool.inflate = "Inflate";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "Balloon";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "Insert";
 // Intensity of the tool (force)
@@ -3207,6 +3422,8 @@ tool.lattice.falloff = "Falloff";
 tool.lattice.grid = "Grid points";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "Invert selection";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "Occluded";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "Points";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3361,20 +3578,29 @@ tool.shape = "Shape";
 tool.shape.band = "Band";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "Extend";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "Extend: Both";
+tool.shape.bandExtend.both.help = "The near side also continues, with the value at the start of the curve.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "Extend: One side";
 tool.shape.bandExtend.help = "Keep going past the guides: the far side gets the full value instead of stopping at the band.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "Extend: Off";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "Flip";
+tool.shape.bandWidth = "Band";
+tool.shape.bandWidth.help = "Turn the outline into a strip of this width. At 0, the whole shape is filled.";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "Closed";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "Curve";
 tool.shape.edit = "Edit";
-tool.shape.edit.help = "Off: apply on release.
-On: edit on release.
-Hold: apply on release, or hold to edit.";
 tool.shape.edit.longPress = "Edit: Hold";
+tool.shape.edit.longPress.help = "Apply on release, or hold to edit.";
 tool.shape.edit.off = "Edit: Off";
+tool.shape.edit.off.help = "Apply on release.";
 tool.shape.edit.on = "Edit: On";
+tool.shape.edit.on.help = "Edit on release.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "Ellipse";
 // The selection ellipse will be centered around the cursor
@@ -3383,10 +3609,14 @@ tool.shape.ellipseCentered = "Centered";
 tool.shape.ellipseCircle = "Circle";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "Flip";
+tool.shape.join = "Join";
+tool.shape.join.help = "Shape of offset corners: negative bevels, 0 keeps sharp corners, positive rounds.";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "Lasso";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "Line";
+tool.shape.offset = "Offset";
+tool.shape.offset.help = "Expand or shrink the shape evenly along its outline.";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "Path";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3407,21 +3637,23 @@ tool.smooth = "Smooth";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "Keep corners";
 tool.smooth.corner.help = "Face group borders stay fixed where they turn more than this angle, so the corners stay sharp while the sides smooth. Works with the face group Smooth and Relax.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "Sharp border";
+tool.smooth.group.help = "Face group borders only slide along themselves, so each group keeps its outline.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "Preserve boundary";
 tool.smooth.keepBoundary.help = "Vertices on the boundary of the mesh will stay still.";
+tool.smooth.keepBoundary.short = "Keep boundary";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "Relax";
 tool.smooth.screen = "Screen smoothing";
 tool.smooth.screen.help = "Use this option for topology-independent smoothing, even on high-poly meshes.";
 tool.smooth.screen.samples = "Screen samples";
-tool.smooth.stable = "Stable smoothing";
-tool.smooth.stable.help = "Tries to make the smoothing topology independent.
-
-This mode works best with varying topology density and high smoothing intensity values.";
 tool.smooth.taubin = "Preserve volume";
-tool.smooth.taubin.inflate = "Inflate";
-tool.smooth.taubin.shrink = "Shrink";
+tool.smooth.taubin.short = "Keep volume";
+tool.smooth.uniform = "Uniform smoothing";
+tool.smooth.uniform.help = "Scales smoothing by local edge length so coarse areas do not smooth faster than dense areas.";
+tool.smooth.uniform.short = "Uniform";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "Smudge";
 tool.smudge.quality = "Quality";
@@ -3560,9 +3792,9 @@ You should now have a low-resolution mesh that retains most of the paint and det
 After the operation, vertex colors will be moved in a new disabled layer, so that it gets ignored instead of being multiplied against the colored texture.
 
 In order to choose which objects are used for baking, the following logic will apply:
-- all selected objects are used, and the main selected object is the bake target (strongest highlight in the Scene menu)
-- if there is only one selected object, then Nomad will consider all visible objects instead
-- otherwise, if every object is hidden (for example by using Solo), the entire scene will be taken into account";
+• all selected objects are used, and the main selected object is the bake target (strongest highlight in the Scene menu)
+• if there is only one selected object, then Nomad will consider all visible objects instead
+• otherwise, if every object is hidden (for example by using Solo), the entire scene will be taken into account";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "The sculpt reaches the border of the plane, the VDM will show a hard edge when stamped.";
 // Error shown when a VDM bake fails
@@ -3619,22 +3851,17 @@ topology.dynamic.detail = "Detail";
 topology.dynamic.global = "Global on/off";
 topology.dynamic.method = "Detail based on...";
 topology.dynamic.method.constant = "Constant";
-topology.dynamic.method.help = "• Zoom
-The level of detail is based on how far you are from the surface.
-
-• Radius
-The tool radius defines the amount of detail.
-
-• Constant
-The detail is fixed, the detail value is shared with the voxel slider as well.";
+topology.dynamic.method.constant.help = "The detail is fixed, the detail value is shared with the voxel slider as well.";
 topology.dynamic.method.radius = "Radius";
+topology.dynamic.method.radius.help = "The tool radius defines the amount of detail.";
 topology.dynamic.method.screen = "Screen";
+topology.dynamic.method.screen.help = "The level of detail is based on how far you are from the surface.";
 topology.dynamic.quality = "Prefer...";
-topology.dynamic.quality.help = "If you choose Quality, the two main differences are:
-• refinement is applied before the sculpting operation, reducing interpolation artifacts when painting or sculpting very small details
-• refinement is not applied incrementally, so the topology remains correctly refined for quick strokes and very small details";
 topology.dynamic.quality.quality = "Quality";
+topology.dynamic.quality.quality.help = "Refines before the sculpting operation, which reduces interpolation artifacts when you paint or sculpt very small details.
+Refines in full instead of incrementally, so quick strokes and very small details stay correctly refined.";
 topology.dynamic.quality.speed = "Speed";
+topology.dynamic.quality.speed.help = "Refines fewer points of the stroke, in a single pass. Faster, but quick strokes and very small details can end up less refined.";
 topology.dynamic.useFalloff = "Use stroke falloff";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "Use pressure on radius";
@@ -3729,14 +3956,13 @@ topology.surface.extrapolate = "Vertex extrapolation";
 topology.surface.method = "Method";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "Decimation";
-topology.surface.method.help = "Behavior of dynamic topology:
-• Uniformisation: add and remove detail
-• Subdivision: add detail
-• Decimation: remove detail";
+topology.surface.method.decimation.help = "Removes detail.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "Subdivision";
+topology.surface.method.subdivision.help = "Adds detail.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "Uniformisation";
+topology.surface.method.uniformisation.help = "Adds and removes detail.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "Remesh";
 topology.surface.useMasking = "Protect masked area";

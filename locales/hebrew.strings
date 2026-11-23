@@ -94,8 +94,14 @@ access.window = "חלון עזר";
 alert.aborted = "הפעלה בוטלה!";
 // Autosave popup
 alert.autoSave.auto = "שמירה אוטומטית ב... $0 שניות";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "הקובץ לא נמצא, נפתחה השמירה האוטומטית:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "שמירה אוטומטית, ממתין לקלט...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "הקש פשוט כדי לצאת ממצב טרנספורמציה.";
+alert.bend.desync = "הכיפוף אינו מסונכרן!";
 alert.colorPicker = "גרור על האובייקט כדי לבחור צבע.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "טופולוגיה דינמית כבויה";
@@ -115,23 +121,21 @@ alert.gizmo.editObject = "מצב עריכת אובייקט.";
 alert.gizmo.editPivot = "מצב עריכת ציר.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "מקישים או גוררים על האובייקט כדי להפעיל או לכבות קבוצות פאות.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "הסתר מפת גובה";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "מפת הגובה מופעלת!";
 // The user decided to display hidden faces
 alert.hideIgnored = "ההסתרה אינה פעילה!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "לא ניתן היה לטעון חלק מההיסטוריה.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "חלק מנתוני ההיסטוריה חסרים או פגומים, אי אפשר לבטל את הפעולה הזו או לבצע אותה שוב.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "ללא חורים!";
-// Button that turns the inspector off
-alert.inspect.hide = "הסתר מפקח";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "המפקח מופעל!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "הסריג אינו מסונכרן!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "עדכון הסריג";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "אובייקטים פגומים, נטענו כקבוצות ריקות: $0";
 // No operation occurred because the mesh is already manifold
@@ -162,6 +166,8 @@ alert.paintingHidden = "הציור מוסתר!";
 alert.quickSave = "שומר...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "ערך הפירוט גבוה ועלול לדרוש הרבה זיכרון!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "חלק מעותקי השכפולים חסרים!";
 // Hide the objects that are not selected
 alert.selection.isolate = "בודד בחירה";
 // Show the objects that are hidden
@@ -268,6 +274,10 @@ binding.gamepad = "בקר משחק";
 // Inverse direction zooming
 binding.invertZoomY = "הפוך זום Y";
 binding.joystick = "ג׳ויסטיק";
+binding.onBackground = "על הרקע";
+binding.onBackground.help = "החזיקו את המקש וגררו מהרקע כדי לצייר לאסו.
+
+כברירת מחדל, הוא פועל לפי הגדרת הכלי בתפריט המחווה.";
 binding.pan.backward = "תזוזה אחורה";
 binding.pan.down = "תזוזה למטה";
 binding.pan.forward = "תזוזה קדימה";
@@ -444,6 +454,7 @@ camera.view = "צפייה";
 clipboard = "לוח גזירים";
 clipboard.copied = "הועתק ללוח";
 clipboard.copy = "העתק";
+clipboard.cut = "";
 clipboard.paste = "הדבק";
 
 color = "צבע";
@@ -476,10 +487,29 @@ cube.right = "ימין";
 cube.top = "למעלה";
 
 curve.bevel = "פאזה";
+// Curve type: Bézier points with two handles
+curve.bezier = "Bézier";
 curve.bspline = "B-spline";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "שינוי גודל מהמרכז";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "הצמדת המרכז";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "2 אצבעות";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "כיפה";
+curve.dome.help = "מעגל את קצה הדעיכה לצורת כיפה במקום חוד.";
 curve.editor = "עורך עקומה";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "הרחבה";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "השהיית החזקה";
+curve.holdDelay.help = "כשהכפתור הזה פעיל, לוחצים לחיצה ארוכה על נקודה או ידית של העקומה, ואז גוררים:
+• נקודה: משנה את החדות שלה. ממשיכים להחזיק לפני הגרירה כדי לשנות את כל הנקודות.
+• ידית Bézier: מזיזה אותה בלי הידית הנגדית, כך שהנקודה נעשית חדה.
+• רדיוס, סיבוב, עוצמה, חור וכו׳: משנה את כל הערכים יחד (מצבי 2 ו־N).
+
+עם IK, לחיצה ארוכה על נקודה נועלת או משחררת את כל הנקודות.";
 curve.ik = "IK";
 curve.ik.help = "קינמטיקה הפוכה (IK): גוררים נקודה כדי לשנות את תנוחת העקומה, והנקודות המחוברות עוקבות אחריה. מקישים על נקודה כדי לנעול או לשחרר אותה. לחיצה ארוכה על נקודה נועלת או משחררת את כל הנקודות. נקודות נעולות נשארות במקומן; גוררים מנעול כדי להזיז את העקומה כולה.";
 curve.ik.stretch = "מתיחה";
@@ -503,6 +533,8 @@ curve.radius = "רדיוס";
 curve.sharpness = "חדות";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "הזזה אופקית";
+curve.shift.help = "דוחף את הדעיכה לכיוון המרכז או הקצה של המברשת.";
+curve.simplify = "פישוט";
 // snap
 curve.snap = "הצמדה";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -531,6 +563,7 @@ curve.snap.normal.help = "משפיע רק על נקודות הבקרה הראש�
 
 המרחק לנקודה השכנה נשמר.";
 curve.snap.offset = "שינוי מיקום";
+curve.snap.offset.bottom = "פרופיל";
 curve.snap.offset.help = "ערך של 100% שווה לרדיוס הצינור, או למחצית גודל האובייקטים החוזרים בכיוון פני השטח.";
 curve.snap.surface = "משטח";
 curve.snap.vertex = "קודקוד";
@@ -591,6 +624,28 @@ debug.logInputs ="רשום אירועים";
 debug.logs = "לוגים";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "גלישת מילים";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "זיכרון";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "לפני $0 שנ׳";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "פירוט";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "רחפו מעל בלוק כדי לראות את פרטיו";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "$0 אחרים";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "השהיה";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "גדלי הסצנה מושהים בזמן שמשימה רצה";
+// Memory window: total memory the system charges the app
+debug.memory.process = "תהליך";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "הצג פרטים בסטטיסטיקות";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "ציר זמן";
 debug.parallel = "ריבוי תהליכונים: כללי";
 debug.parallelSculpt = "ריבוי תהליכונים: פיסול";
 debug.pathTrace = "רינדור: מעקב נתיבים";
@@ -666,8 +721,13 @@ extract.polish.corners.help = "מחליף בין רוגע, ששומר על הפ�
 extract.polish.sharp = "קצה חד";
 // Preview extract
 extract.preview = "תצוגה מקדימה";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "פינות";
+extract.profile.corners.help = "שומר על הפינות של קו המתאר חדות במקום לעגל אותן. מתאים לקו מתאר נקי: קצה משונן נעשה מחוספס.";
 extract.profile.width = "רוחב";
 extract.relax.help = "מחליק את כיוון השליפה (הנורמלים של המשטח) כדי שפרטים מפוסלים לא ייצרו קוצים ברשת המחולצת. הפרטים עצמם נשמרים.";
+extract.separate = "הפרד";
+extract.separate.help = "יוצר אובייקט נפרד לכל קבוצת פאות שנבחרה. כשהאפשרות כבויה, קבוצות הפאות שנבחרו נשארות ממוזגות לאובייקט אחד.";
 extract.side.bevel = "פאזה";
 extract.side.bevel.help = "רוחב השפה הקדמית המשופעת. עומקה מוגבל למחצית הגובה.";
 extract.side.divisions = "חלוקות דופן";
@@ -686,7 +746,6 @@ extract.wall = "דופן";
 
 // Auto save section
 file.autoSave = "שמירה אוטומטית";
-file.autoSave.confirm = "לבטל שמירה אוטומטית?";
 // Delete the current autoSave data
 file.autoSave.delete = "דחה שמירה אוטומטית";
 file.autoSave.help = "שמור את הפרויקט שלך בקובץ נפרד במרווחי זמן קבועים.
@@ -708,6 +767,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "חקור";
 // Export scene file
 file.export = "ייצוא";
+file.export.3mf.color = "";
+file.export.3mf.color.filament = "";
+file.export.3mf.color.help = "";
+file.export.3mf.color.none = "";
+file.export.3mf.color.vertex = "";
+file.export.3mf.filaments = "";
+file.export.3mf.filaments.help = "";
+file.export.3mf.join = "";
+file.export.3mf.join.help = "";
+file.export.3mf.unit = "";
+file.export.3mf.unit.help = "";
+file.export.3mf.warning = "";
 file.export.color0 = "צבעי קודקוד";
 file.export.color1 = "צבע PBR";
 file.export.color1.help = "ייצא חספוס, מתכתיות וצביעת מסכה. תוכנות אחרות עשויות להתעלם מהנתונים האלה.";
@@ -816,6 +887,8 @@ file.import.skipTextures = "דלג על טקסטורות";
 file.import.skipTextures.help = "אל תטען טקסטורות מוטמעות מהקובץ.";
 // Import file section
 file.import.title = "ייבוא";
+file.import.zbrush.dynamicSubdivision = "חלוקה דינמית";
+file.import.zbrush.dynamicSubdivision.help = "ממיר את Dynamic Subdivision של ZBrush לרמות של ריבוי רזולוציות. השביתו כדי לייבא רק את הרשתות ברזולוציה נמוכה ולחסוך זיכרון.";
 // Configure import options
 file.importSettings = "אפשרויות ייבוא";
 // Export the current selected objects instead of the entire scene
@@ -828,6 +901,13 @@ file.project.add = "הוסף לתרחיש";
 file.project.add.confirm = "הוסף $0 לתרחיש?";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "לשכפל את $0?";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "קבצים שהומרו לפרויקטים: $0
+הקבצים המקוריים נמצאים ב־$1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "הפרויקט הנוכחי";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "זהו הפרויקט הנוכחי הפעיל!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "מחק $0?";
 // Delete a project (corresponding to the currently opened one)
@@ -869,6 +949,12 @@ file.quarantine.deleteAll = "מחיקת הכול";
 file.quarantine.failedImport = "הייבוא נכשל";
 // $0 = number of days
 file.quarantine.help = "נתוני פרויקטים שיצאו מתיקיית הפרויקטים וקבצים שהוחלפו בייבוא נשמרים כאן למשך $0 ימים. ייבואים שנכשלו נשארים עד שתמחק אותם.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "אל תשאל שוב";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "קבצים אחרונים";
 // Render a screenshot of the scene
 file.render = "עיבוד";
 // height of exported screenshot
@@ -896,12 +982,22 @@ file.render.warn = "רזולוציית הייצוא גבוהה ($0x$1)!
 ודא שהפרויקט שלך נשמר למקרה שהמכשיר שלך ייגמר זיכרון VRAM ויקרוס.";
 // width of exported screenshot
 file.render.width = "רוחב";
-// Open file explorer
-file.scope = "תחום";
-file.scope.external = "במקום";
-file.scope.external.help = "בעת ייבוא פרויקט מחוץ, שמירה תדרוס את הקובץ המקורי. שמירה אוטומטית אינה נתמכת לפרויקטים חיצוניים.";
-file.scope.internal = "פנימי";
-file.scope.internal.help = "ברירת מחדל, כמו במכשיר נייד. פרויקטים נשמרים רק בתיקיית Nomad הראשית.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "פרויקטים חדשים";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "היכן לשמור פרויקטים?";
+// Last line of that popup
+file.scope.ask.help = "אפשר לשנות זאת מאוחר יותר בתפריט קבצים.";
+file.scope.external = "במחשב שלי";
+file.scope.external.help = "כמו באפליקציות שולחניות אחרות.
+שמירה פותחת את סייר הקבצים. פרויקט שנפתח מהמחשב נשמר על גבי הקובץ שלו.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "מחשב";
+file.scope.internal = "בתוך Nomad";
+file.scope.internal.help = "כמו ב-iPad וב-Android.
+הפרויקטים נשמרים בתיקיית Nomad ומופיעים בתפריט קבצים.";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "Nomad";
 file.select.all = "הכל";
 // Filter nodes that we want to export
 file.select.include = "כלול";
@@ -979,24 +1075,31 @@ gesture.history.hold = "החזק לחיצה";
 gesture.history.hold.help = "החזק 2/3 אצבעות למטה.";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "החזק לחיצה";
-gesture.mask.holdIdle = "כלי";
-gesture.mask.holdIdle.help = "לחץ ארוך ושחרור ללא תזוזה למעבר בין Mask ל-SelMask.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "מכה";
-gesture.mask.holdStroke.help = "לחץ ארוך יחליף בין מסכה ו-SelMask ויתחיל משיכת עפרון חדשה.
+gesture.longPress.drag = "לחיצה ארוכה + גרירה";
+gesture.longPress.drag.help = "לחיצה ארוכה ואז גרירה: הכלי מתחלף בין מברשת ללאסו למשיכה אחת. החלקה מתחלפת לכלי הבחירה.
 
-בסוף המשיכה, הכלי הקודם ייבחר שוב.";
+בסוף המשיכה, הכלי הקודם נבחר שוב.";
+gesture.longPress.release = "לחיצה ארוכה + שחרור";
+gesture.longPress.release.help = "לחיצה ארוכה ושחרור בלי לזוז: הכלי מתחלף בין מברשת ללאסו ונשאר כך.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "החזק";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "קיצורי דרך בנגיעה אחת";
-gesture.mask.oneTap.help = "אפשר את קיצור המסכה על ידי הקשה על המסך פעם אחת, ללא צורך להחזיק את קיצור המסך של המסכה.
-
-זה יאפשר את המחוות הבאות:
-• הקש על הרקע כדי להפוך את המסכה
-• הקש על אזור ממוסך כדי לטשטש את המסכה
-• הקש על אזור לא ממוסך כדי לחדד את המסכה";
 // Mouse/Trackpad
 gesture.mouse = "עכבר";
 gesture.node = "עריכת צומת";
+gesture.onBackground = "על הרקע";
+gesture.onBackground.help = "החזיקו את קיצור הכלי או את הכפתור שלו וגררו מהרקע כדי לצייר לאסו. החלקה מציירת אותו עם כלי הבחירה.
+
+כשהאפשרות כבויה, הגרירה מתחילה מכת אוויר אם הדבר מותר, אחרת היא מזיזה את המצלמה.
+
+כל קיצור מקשים יכול לעקוף את ההגדרה הזו.";
+gesture.oneTap.help = "מאפשר את קיצור הכלי בהקשה אחת על המסך, בלי צורך להחזיק את כפתור הקיצור.";
+gesture.oneTap.hide.help = "• רקע: היפוך הפאות המוסתרות
+• רשת: הסתרת החלק שהוקש";
+gesture.oneTap.mask.help = "• רקע: היפוך המסכה
+• אזור ממוסך: טשטוש המסכה
+• אזור לא ממוסך: חידוד המסכה";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "דחיית כף היד";
 gesture.palmRejection.confirm = "ודא לבטל אפשרות זו אם יש לך בעיות באינטראקציה עם הקנבס!";
@@ -1018,7 +1121,6 @@ gesture.sculpt = "פסל";
 gesture.select = "בחר אובייקט";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "קיצור";
-gesture.smooth.holdSelect.help = "לחיצה ארוכה תעבור לכלי הבחירה במשך משך בחירת הקו.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "הצמדת משיכת מברשת";
 gesture.strokeSnap.delay = "השהיית החזקה";
@@ -1043,6 +1145,13 @@ gesture.tool.select = "בחר";
 gesture.tool.transform = "טרנספורמציה";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "משטח עקיבה";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "עורך עקומה";
+gesture.trackpad.curve.help = "נווטו בעורכי העקומה והצורה באמצעות משטח העקיבה. צביטה בשתי אצבעות תמיד משנה את המרחק.";
+gesture.trackpad.curve.pan = "הזזה";
+gesture.trackpad.curve.pan.help = "שתי אצבעות מזיזות את העורך. גלגלת העכבר עדיין משנה את המרחק.";
+gesture.trackpad.curve.zoom = "זום";
+gesture.trackpad.curve.zoom.help = "גלילה בשתי אצבעות משנה את המרחק, כמו גלגלת העכבר.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "שתי אצבעות";
 gesture.trackpad.two.help = "נווטו בתצוגה באמצעות משטח העקיבה. צביטה בשתי אצבעות תמיד משנה את המרחק וסיבוב שלהן שולט בגלגול; הרמת אחת מהן עוברת לפעולה האחרת.";
@@ -1105,8 +1214,22 @@ history.replay.camera = "שחזר מצלמה";
 history.replay.camera.help = "המצלמה עוקבת אחר הפעולות המופעלות מחדש, גם כשהאפשרות שחזר מצלמה בהיסטוריה כבויה.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "להפעיל מחדש את ההיסטוריה?";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "ידיות";
+history.replay.handles.help = "מציג את הגיזמו, הידיות ושכבות העזר של הכלים בחלון התצוגה.";
 history.replay.help = "חוזר להתחלה ואז מבצע מחדש את הפעולות בזו אחר זו במהירות זו (פעולות בשנייה).
 הקשה נוספת על הכפתור עוצרת את ההפעלה. גם ביטול, ביצוע חוזר או הקשה על רשומה עוצרים אותה.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "הקטנת ממשק המשתמש";
+history.replay.minify.help = "מסתיר גם את פקדי ההפעלה מחדש. הקישו על המסך כדי להשהות את ההפעלה מחדש.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "ההפעלה מחדש מושהית";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "מעבר לסוף";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "המשך";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "עצירה כאן";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "הפוך";
 history.replay.reverse.help = "מבטל פעולות מהמצב הנוכחי עד ההתחלה, במקום להפעיל אותן מחדש מההתחלה.";
@@ -1315,6 +1438,8 @@ item.edit = "עריכה";
 item.edit.help = "מוסיף מישור שכבר עוצב באמצעות חותם זה, עם שכבת פיסול ומרובע אחד לכל פיקסל.
 
 פסלו אותו ואז אפו אותו שוב דרך `טופולוגיה -> אפייה -> VDM`.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "הפעל";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "תקן";
 item.fix.help = "מתקן את התמונה עצמה: ערך אמצעי, היפוך, סיבוב.
@@ -1372,6 +1497,8 @@ item.searchFolder = "חיפוש בתיקייה זו בלבד";
 item.select = "בחר";
 // Show an item (object, layer, etc)
 item.show = "הראה";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "";
 // Show the name of every item under its preview image
 item.showName = "הצגת שמות";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1513,7 +1640,18 @@ light.type.point = "נקודה";
 light.type.spot = "מוקד";
 
 link.address = "המכשיר הזה";
-link.ai.request = "";
+link.ai.allow = "אפשר אפליקציות AI";
+link.ai.allow.help = "מאפשר לאפליקציות AI במחשב הזה לשלוט ב־Nomad דרך MCP.
+
+העתיקו את הכתובת והוסיפו אותה לאפליקציית ה־AI כשרת MCP מסוג HTTP, או העתיקו את הנחיית ההגדרה ושלחו אותה ל־AI. לא נדרשים התחברות או מפתח.
+
+Nomad שואל פעם אחת לפני שאפליקציה מקבלת שליטה. הסירו אותה מהמכשירים המותאמים כדי שהשאלה תוצג שוב.";
+link.ai.copy = "העתק כתובת MCP";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "העתק הנחיית הגדרה";
+link.ai.portBusy = "יציאה $0 תפוסה על ידי אפליקציה אחרת";
+link.ai.prompt = "הוסף את Nomad כשרת MCP: שם nomad, תעבורת HTTP, כתובת URL $0, ללא אימות.";
+link.ai.request = "$0 רוצה לשלוט ב־Nomad";
 link.approve = "אישור";
 link.bridges = "סקריפטים לגישור (GitHub)";
 link.cameras = "מצלמות";
@@ -1556,7 +1694,7 @@ link.mode.nomad.help = "יש לבחור מארח במכשיר אחד והצטר�
 link.nearby = "מכשירים בקרבת מקום";
 link.objects = "אובייקטים וגאומטריה";
 link.off = "כבוי";
-link.pairings = "";
+link.pairings = "מכשירים מותאמים";
 link.peer = "עמית";
 link.peerAddress = "כתובת לקוח";
 link.port = "יציאת רשת";
@@ -1611,8 +1749,8 @@ material.displacement.apply = "החל";
 material.displacement.apply.help = "מזיז את הקודקודים לפי התזוזה, ואז מסיר את המפה. התוצאה נכנסת לשכבה הפעילה.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "גובה";
-material.displacement.space.help = "מקומי: הגובה גדל וקטן עם קנה המידה של האובייקט.
-עולם: הגובה נשאר זהה בכל קנה מידה של האובייקט.";
+material.displacement.space.help = "• מקומי: הגובה גדל וקטן עם קנה המידה של האובייקט.
+• עולם: הגובה נשאר זהה בכל קנה מידה של האובייקט.";
 // Light that the surface can emit (glow)
 material.emissive = "פולט אור";
 // Invert which side of the object's triangles is culled
@@ -1650,13 +1788,15 @@ material.pbrRefraction.warning = "שבירה נדרשת במצב הצללה PBR.
 // See glossary
 material.pbrRoughnessMetalness.warning = "מרקם וציפוי מתכת מצריכים מצב הצללת PBR.";
 // See glossary
+material.pbrShadowCatcher.warning = "קולט צל דורש מצב הצללה PBR.";
+// See glossary
 material.pbrSubsurface.warning = "תת-שטח מצריך מצב הצללת PBR.";
 // material (additive and blending) will write into depth
 material.preRefract = "מעבר קדם־שבירה";
 material.preRefract.help = "מאלץ חומרים שקופים להיצייר לפני מעבר השבירה.
 
 שימושי כאשר חומר נשבר מוצג לפני משטחים שקופים אחרים.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "החל חומר מוכן";
 // Material preview in the viewport
 material.preview = "תצוגה מקדימה של חומר בתצוגה";
@@ -1693,7 +1833,7 @@ material.texture.mipmap = "מיפמאפ";
 // Nearest Filtering (closest sample)
 material.texture.nearest = "הקרוב ביותר";
 // Help on the link buttons of the texture settings: a linked section is shared by every linked texture channel
-material.texture.sync = "";
+material.texture.sync = "משותף לכל הטקסטורות המקושרות";
 // Textures, basically images wrapped on models (synonym: Maps, Texture maps)
 material.textures = "טקסטורות";
 material.textures.help = "תמונות מיובאות מסתנכרנות עם הקובץ המקורי שלהן כשחוזרים ל-Nomad.";
@@ -1871,6 +2011,8 @@ paint.gradient = "מעבר הדרגתי";
 paint.gradient.mirror.help = "משקף את העקומה סביב אמצע הקו: ערוך חצי אחד, והחצי השני עוקב.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "חומר סיום";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "ממשיך מעבר לקו המתאר: המשטח סביב הצורה מקבל את חומר הסיום.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "מעתיק את חומר הצביעה לחומר הסיום.";
 // Factor/Opacity of paint tool
@@ -2112,11 +2254,16 @@ pressure.useGlobal.help = "כברירת מחדל, הכלים חולקים את �
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "פרימיטיבה";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "קו בסיס";
 primitive.box = "קופסה";
 // Box
 primitive.boxRegular = "באותו גודל (קובייה)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "כיסוי";
+primitive.cap.clamp = "הגבלת חפיפה";
+primitive.cap.clamp.help = "עוצר את הפאזה לפני שקצוות מתנגשים, לשמירה על לולאות מרובעים נקיות וחלקים עליונים ישרים. כבו כדי לדחוף את הפאזה המלאה מעבר לאזורים צרים.";
+primitive.cap.clamp.short = "הגבלה";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "מילוי";
 primitive.cap.grid = "רשת";
@@ -2176,6 +2323,7 @@ primitive.planeSameSize = "באותו גודל (ריבוע)";
 primitive.profile = "פרופיל";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "נקודה";
+primitive.profile.sync.help = "עריכות בפרופיל זה מעדכנות גם את שאר האובייקטים שמשתמשים בו כשסנכרון מופעל.";
 primitive.profile.viewport = "הצג בתצוגה";
 // project points onto a sphere
 primitive.projectSphere = "כדור";
@@ -2183,6 +2331,21 @@ primitive.projectSphere = "כדור";
 primitive.radius = "רדיוס";
 primitive.radius.end = "סיום רדיוס";
 primitive.radius.start = "התחלת רדיוס";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "צורה";
+primitive.shape.edit = "עריכה";
+primitive.shape.empty = "לא נמצאה צורה מלאה בקובץ הזה.";
+primitive.shape.limit = "הגעתם למגבלת הפאות. הגדילו אותה כדי להציג את כל הצורה.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "סדר";
+primitive.shape.order.help = "הצורות מהקדמית לאחורית. החזיקו שורה ואז גררו אותה כדי לשנות את הסדר. שחררו עקומה על החצי העליון של שורה כדי לקבץ אותה עם השורה הזו. הקישו על קבוצה כדי להזיז, לסובב או לשנות את גודלה כיחידה אחת. חור חותך כל צורה שמתחתיו, וצורה מלאה ממלאת את החורים שמתחתיה.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "חפיפות";
+primitive.shape.overlaps.help = "איך העקומות של קבוצה ממלאות במקומות שבהם הן חופפות. חיתוך: עקומה בתוך עקומה אחרת תמיד חותכת אותה. מילוי: עקומות חופפות מצטברות, אלא אם אחת מהן מצוירת בכיוון ההפוך.";
 // Size (of cube x dimension)
 primitive.size = "גודל";
 primitive.sizeX = "גודל X";
@@ -2198,8 +2361,11 @@ primitive.text.bend = "כיפוף";
 primitive.text.bold = "מודגש";
 primitive.text.boldItalic = "מודגש נטוי";
 primitive.text.center = "מרכז";
+primitive.text.conform = "התאמה";
+primitive.text.conform.help = "עד כמה הרשת עוקבת אחר המשטח. ערכים נמוכים מתעלמים מבליטות קטנות ומשתטחים לכיוון קשיח.";
 primitive.text.depth = "עומק";
 primitive.text.edit = "ערוך טקסט";
+primitive.text.fan = "מניפה";
 primitive.text.font = "גופן";
 primitive.text.italic = "נטוי";
 primitive.text.left = "שמאל";
@@ -2246,6 +2412,8 @@ primitive.triplanar.title.help = "תלת מישורי משתמש במידע המ
 
 תוכל להשתמש באופציה `מחובר טופולוגית` בלוח המסכה לצבוע מישור שמשפיע על מישורים אחרים.";
 primitive.tube = "צינור";
+primitive.tube.unfold = "מניעת קיפולים";
+primitive.tube.unfold.help = "מכווץ את הצד הפנימי של כיפופים חדים כדי שהצינור לא יתקפל על עצמו.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "אישור";
 
@@ -2305,9 +2473,9 @@ repeater.surface.scatter = "פיזור";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "ערבב";
 repeater.surface.shuffle.help = "בוחר קבוצה אקראית אחרת.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "הצמד";
-repeater.surface.snap.help = "מקרין את נקודת הציר של המקור אל נקודת המשטח הקרובה ומיישר את הציר העליון שלו לנורמל. העותקים עוקבים.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "איפוס ילד";
+repeater.surface.snap.help = "מחזיר את הילד הראשון אל פני השטח: נקודת הציר שלו על הנקודה הקרובה ביותר, וציר המעלה שלו לאורך הנורמל. גודלו נשמר, ושאר הילדים עוקבים אחריו.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "מרווח";
 repeater.surface.spacing.help = "מרחק מזערי בין שני עותקים. ערבב יוצר סידור אחר.";
@@ -2481,6 +2649,24 @@ settings.multires.lowResVertices.help = "ניתן להציג רזולוציה נ
 // Maximum number of vertices (points)
 settings.multires.maxVertices = "מספר מקסימלי של נקודות";
 settings.multires.maxVertices.help = "נומאד אינו מבצע בדיקת זיכרון לפני חלוקה, מספר גבוה של פוליגונים עלול לגרום לקריסות בקלות.";
+// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
+settings.navigator = "נווט";
+// Alignment (can be auto/on/off)
+settings.navigator.align = "הגבלת יישור";
+settings.navigator.align.help = "יש ליישר את הנופים לציר העולמי. אם האפשרות פעילה, אפשריים רק 6 תצוגות הצמדה.
+
+באופן אוטומטי, ההגבלה תתרחש רק אם המצלמה במצב מסלול.";
+// Extra snapping views on the edges and corners of the navigator
+settings.navigator.edgeCorner = "קצוות ופינות";
+settings.navigator.edgeCorner.help = "הוספת תצוגות הצמדה בקצוות ובפינות (אזורים בצבע ענבר).";
+// Flip the camera (rotate 180° to see the other side)
+settings.navigator.flip = "היפוך 180°";
+settings.navigator.flip.help = "הפוך את הנוף אם הנוף כבר מוצמד.";
+// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
+settings.navigator.turntable = "גרירה במצב פלטה מסתובבת";
+settings.navigator.turntable.help = "גרירת הנווט מסובבת את המצלמה ללא גלגול, ועוצרת בכל תצוגת הצמדה.
+
+השבת אפשרות זו כדי לגרור את הנווט באמצעות סיבוב כדור תנועה במקום זאת. הגרירה נשארת אופקית או אנכית בשני המקרים.";
 // These options will be reset when the app restarts
 settings.notSaved = "אפשרויות אלו אינן נשמרות בהגדרות.";
 // Outline (contour highlight around the selected object)
@@ -2531,27 +2717,13 @@ settings.showMasking = "הצג מסכה";
 settings.showPainting = "הצג צבע";
 // https://en.wikipedia.org/wiki/Shading
 settings.smoothShading = "צללית חלקה";
-// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
-settings.navigator = "נווט";
-// Alignment (can be auto/on/off)
-settings.navigator.align = "הגבלת יישור";
-settings.navigator.align.help = "יש ליישר את הנופים לציר העולמי. אם האפשרות פעילה, אפשריים רק 6 תצוגות הצמדה.
-
-באופן אוטומטי, ההגבלה תתרחש רק אם המצלמה במצב מסלול.";
-// Extra snapping views on the edges and corners of the navigator
-settings.navigator.edgeCorner = "קצוות ופינות";
-settings.navigator.edgeCorner.help = "הוספת תצוגות הצמדה בקצוות ובפינות (אזורים בצבע ענבר).";
-// Flip the camera (rotate 180° to see the other side)
-settings.navigator.flip = "היפוך 180°";
-settings.navigator.flip.help = "הפוך את הנוף אם הנוף כבר מוצמד.";
-// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
-settings.navigator.turntable = "גרירה במצב פלטה מסתובבת";
-settings.navigator.turntable.help = "גרירת הנווט מסובבת את המצלמה ללא גלגול, ועוצרת בכל תצוגת הצמדה.
-
-השבת אפשרות זו כדי לגרור את הנווט באמצעות סיבוב כדור תנועה במקום זאת. הגרירה נשארת אופקית או אנכית בשני המקרים.";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "סטטיסטיקות";
 settings.stats.all = "הצג את כל הסצנה";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "פרטי זיכרון";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "הקשה פותחת את הזיכרון";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "דו צדדי";
 settings.twoSided.help = "המשטחים יהיו גלויים משני הצדדים.";
@@ -2606,13 +2778,13 @@ shading.textures.help = "כרגע אינכם יכולים ליצור או לער
 
 אבל אם תייבאו קובץ עם טקסטורות, זה אמור לעבוד.
 
-• טקסטורות נתמכות
-אטימות: מוארת, MatCap, רינדור ללא תאורה
-נורמל: מוארת, MatCap
-צבע: מוארת, רינדור ללא תאורה
-פולט: מוארת
-חספוס: מוארת
-מטאליות: מוארת";
+טקסטורות נתמכות:
+• אטימות: מוארת, MatCap, רינדור ללא תאורה
+• נורמל: מוארת, MatCap
+• צבע: מוארת, רינדור ללא תאורה
+• פולט: מוארת
+• חספוס: מוארת
+• מטאליות: מוארת";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "ללא תאורה";
 shading.unlit.help = "מצב הצללה בצבע אחיד, ללא תאורה.";
@@ -2632,6 +2804,8 @@ space.local = "מקומי";
 space.screen = "מסך";
 space.world = "עולם";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "משאבים";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "דיסק היסטוריה";
 // Polygon faces, not human faces
@@ -2650,11 +2824,15 @@ stat.ramOther = "אחר";
 // Memory taken by the scene
 stat.ramScene = "סצנה";
 stat.scene.vertex = "קודקודי הסצנה";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "לא במעקב";
 stat.used = "בשימוש: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "זיכרון בשימוש";
 stat.vertex = "ורטקס";
 stat.vertices = "קודקודים";
+// VRAM = video memory on the graphics card
+stat.vram = "VRAM";
 // VRAM = video memory on the graphics card
 stat.vramRender = "עיבוד Vram";
 // VRAM = video memory on the graphics card
@@ -2834,20 +3012,19 @@ stroke.depth.min = "אזור תחתון";
 stroke.depth.offset = "הסטת גובה";
 stroke.falloffProject = "השפעה";
 stroke.falloffProject.circle = "מעגל";
-stroke.falloffProject.cylinder = "גליל";
-stroke.falloffProject.help = "• כדור (3D)
-ההשפעה מחושבת על ידי מדידת המרחק מהקודקוד למרכז המברשת.
-
-• מעגל (2D)
-הקודקוד מוקר על פני מישור האזור לפני לקיחת מרחקו ממרכז המברשת.
+stroke.falloffProject.circle.help = "הקודקוד מוקר על פני מישור האזור לפני לקיחת מרחקו ממרכז המברשת.
 זוהי פעולה דומה לאופן בו דוגמים 'אלפה'.";
+stroke.falloffProject.cylinder = "גליל";
+stroke.falloffProject.cylinder.help = "המברשת מתעלמת מהעומק לאורך ציר הסילואט ומגיעה דרך הרשת כולה.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "רכס";
+stroke.falloffProject.ridge.help = "הדעיכה עוברת לרוחב המשיכה: העקומה הופכת לחתך הרוחב של המשיכה.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "משקף את הפרופיל לרוחב משיכת המברשת: ערוך צד אחד, והצד השני עוקב אחריו.
 
 כשהאפשרות כבויה, העקומה עוברת מהצד השמאלי של המשיכה לצד הימני שלה.";
 stroke.falloffProject.sphere = "כדור";
+stroke.falloffProject.sphere.help = "ההשפעה מחושבת על ידי מדידת המרחק מהקודקוד למרכז המברשת.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "ביזור";
 stroke.jitter.period = "מחזור (איטי יותר)";
@@ -2898,6 +3075,17 @@ stroke.sculptOffset.help = "החל היסט קבוע על המשיכה.
 // Share the radius value across all tools
 stroke.shareRadius = "שתף רדיוס";
 stroke.shareRadius.help = "שתף את ערך הרדיוס בין כל הכלים.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "סרגל צד";
+stroke.sideBar.all = "החל על כל הכלים";
+stroke.sideBar.all.confirm = "להשתמש בפריסת סרגל הצד הזו לכל כלי?";
+stroke.sideBar.button = "כפתור אחד";
+stroke.sideBar.button.help = "כפתור יחיד פותח את רשימת משיכות המברשת.";
+stroke.sideBar.column = "כל המשיכות";
+stroke.sideBar.column.help = "כפתור לכל משיכה. הרדיוס והעוצמה עוברים לחלון הקופץ של כל משיכה.";
+stroke.sideBar.help = "איך סרגל הצד מציג את משיכות המברשת, לכל כלי.";
+stroke.sideBar.hidden = "מוסתר";
+stroke.sideBar.hidden.help = "אין כפתור משיכה. בחרו את המשיכה מהתפריט הזה.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "סילואט";
 stroke.silhouette.closest = "הקרוב ביותר";
@@ -2927,16 +3115,18 @@ stroke.trail.count.help = "החל את נקודות המשיכה האחרונו�
 stroke.trail.enable = "שביל מברשת";
 stroke.trail.intensity = "עוצמת השביל";
 stroke.trail.radius = "רדיוס השביל";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "נקודה";
 // Sculpt continuously
 stroke.type.drag = "גרור";
 // Lock a region and move it around
 stroke.type.grab = "תפוס";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "נעילה + עוצמה";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "נעילה + רדיוס";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "עוצמה מעוגנת";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "רדיוס מעוגן";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "גלגול";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3024,20 +3214,40 @@ symmetry.toolIgnore = "הכלי הנוכחי מתעלם מסימטריה.";
 toggle.auto = "אוטו";
 toggle.no = "לא";
 toggle.off = "כבוי";
+toggle.on = "מופעל";
 toggle.yes = "כן";
 
 // If an option is shared among the tools
 tool.all = "הכל";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "סדר";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "כיפוף";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "הפעלה";
+tool.bend.activate.help = "הפעל כדי לכופף את האובייקט עם העקומה. כשהאפשרות כבויה, העקומה זזה בלי לכופף את האובייקט, כך שאפשר למקם אותה קודם.";
+tool.bend.fit = "התאמה אוטומטית";
+tool.bend.fit.help = "מניח את העקומה לאורך מרכז האובייקט.";
+tool.bend.fitSurface = "התאמה למשטח";
+tool.bend.fitSurface.help = "מניח את העקומה לאורך האובייקט, בעקבות המשטח שלו.";
 // Ideally short strings
 tool.brush = "מברשת";
+tool.brush.clampRadius = "הישאר בתוך הרדיוס";
+tool.brush.clampRadius.help = "קודקודים לעולם לא זזים מעבר לרדיוס המברשת, כך שעוצמה גבוהה לא משאירה קוצים. כבו את האפשרות לאפקט חזק יותר.";
 // Ideally short strings
 tool.clay = "חימר";
 // Ideally short strings (Subtract)
 tool.clay.sub = "חסר";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "מחק שכבה";
+tool.conform = "התאמה";
+tool.conform.attract = "כוח משיכה";
+tool.conform.attract.help = "מושך חלקים קרובים של הרשת לעבר משטחים אחרים בזמן הגרירה. ב־0%, הרשת רק מתנגשת בלי להיצמד.";
+tool.conform.nodes = "פירוט";
+tool.conform.selfCollide = "התנגשות עצמית";
+tool.conform.showNodes = "צמתים";
+tool.conform.wrap = "עטיפה";
+tool.conform.wrap.help = "מושך את הרשת אל המשטחים הקרובים. הקישו שוב כדי למשוך קרוב יותר.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "חריץ";
 tool.crease.offsetFactor = "גורם היסטה";
@@ -3087,6 +3297,8 @@ tool.gizmo.autoHide = "להסתיר בעת אינטראקציה";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "קומפקטי";
 tool.gizmo.distribute = "פזר";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "";
 // Ideally short strings
 tool.gizmo.editPivot = "נקודת ציר";
 // Angle threshold
@@ -3151,6 +3363,9 @@ tool.gizmo.tap.normal = "נורמל";
 tool.gizmo.tap.normal.help = "הזז את הגיזמו על הצומת הראשון והתאם אותו בהתאם לנורמל השטח.";
 tool.gizmo.tap.pivot = "בלחיצה אחת (מצב נקודת ציר)";
 tool.gizmo.tap.pivot.help = "פעיל רק כשנקודת ציר מופעלת: האפשרות הזו שולטת כיצד להזיז את הציר כאשר לוחצים פעם אחת על משטח הרשת.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "";
+tool.gizmo.uniformRing.help = "";
 // Ideally short strings (Hide)
 tool.hide = "לְהַסתִיר";
 // Fill the object's hole
@@ -3164,6 +3379,8 @@ tool.hole.threshold = "סף אפסילון";
 tool.hole.threshold.help = "התאמת ערך זה עשויה לעזור לאלגוריתם המילוי.";
 // Ideally short strings
 tool.inflate = "ניפוח";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "בלון";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "הַכְנָסָה";
 // Intensity of the tool (force)
@@ -3193,6 +3410,8 @@ tool.lattice.falloff = "דעיכה";
 tool.lattice.grid = "נקודות סריג";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "הפוך בחירה";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "מוסתרים";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "נקודות";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3347,20 +3566,29 @@ tool.shape = "צורה";
 tool.shape.band = "רצועה";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "הרחב";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "הרחב: שני הצדדים";
+tool.shape.bandExtend.both.help = "גם הצד הקרוב ממשיך, עם הערך שבתחילת העקומה.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "הרחב: צד אחד";
 tool.shape.bandExtend.help = "ממשיך מעבר לקווי העזר: הצד הרחוק מקבל את הערך המלא במקום לעצור ברצועה.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "הרחב: כבוי";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "הפוך";
+tool.shape.bandWidth = "";
+tool.shape.bandWidth.help = "";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "סָגוּר";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "עקומה";
 tool.shape.edit = "עריכה";
-tool.shape.edit.help = "כבוי: החל בשחרור.
-פעיל: ערוך בשחרור.
-החזק: החל בשחרור, או החזק כדי לערוך.";
 tool.shape.edit.longPress = "עריכה: החזק";
+tool.shape.edit.longPress.help = "החל בשחרור, או החזק כדי לערוך.";
 tool.shape.edit.off = "עריכה: כבויה";
+tool.shape.edit.off.help = "החל בשחרור.";
 tool.shape.edit.on = "עריכה: פעילה";
+tool.shape.edit.on.help = "ערוך בשחרור.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "אליפסה";
 // The selection ellipse will be centered around the cursor
@@ -3369,10 +3597,14 @@ tool.shape.ellipseCentered = "מרוכז";
 tool.shape.ellipseCircle = "מעגל";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "הפוך";
+tool.shape.join = "";
+tool.shape.join.help = "";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "לַאסו";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "קו";
+tool.shape.offset = "";
+tool.shape.offset.help = "";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "שביל";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3393,21 +3625,23 @@ tool.smooth = "החלקה";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "שמור על פינות";
 tool.smooth.corner.help = "גבולות קבוצות הפאות נשארים קבועים במקומות שבהם הם פונים ביותר מזווית זו, כך שהפינות נשארות חדות בזמן שהצדדים מוחלקים. עובד עם החלקה ורוגע של קבוצת הפאות.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "גבול חד";
+tool.smooth.group.help = "גבולות קבוצות הפאות רק מחליקים לאורך עצמם, כך שכל קבוצה שומרת על קו המתאר שלה.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "שמור על הקצוות";
 tool.smooth.keepBoundary.help = "קודקודים על גבול הרשת יישארו במקומם.";
+tool.smooth.keepBoundary.short = "שמור קצוות";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "רוגע";
 tool.smooth.screen = "חלקות מסך";
 tool.smooth.screen.help = "השתמש באפשרות זו כדי לקבל חלקות שאינה תלויה בטופולוגיה, גם בפוליגרף גבוה.";
 tool.smooth.screen.samples = "דוגמאות מסך";
-tool.smooth.stable = "החלקה יציבה";
-tool.smooth.stable.help = "מנסה להפוך את ההחלקה בלתי תלויה בטופולוגיה.
-
-מצבים זה עובד טוב ביותר עם צפיפות טופולוגיה משתנה ועם ערך עוצמת החלקה גבוהה.";
 tool.smooth.taubin = "שמור על נפח";
-tool.smooth.taubin.inflate = "ניפוח";
-tool.smooth.taubin.shrink = "כווץ";
+tool.smooth.taubin.short = "שמור נפח";
+tool.smooth.uniform = "החלקה אחידה";
+tool.smooth.uniform.help = "מתאים את ההחלקה לאורך הצלעות המקומי, כך שאזורים דלילים לא מוחלקים מהר יותר מאזורים צפופים.";
+tool.smooth.uniform.short = "אחיד";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "מריחה";
 tool.smudge.quality = "איכות";
@@ -3546,9 +3780,9 @@ topology.bake.title.help = "אפיית טקסטורות תיצור טקסטור�
 לאחר הפעולה, צבעי הקודקוד יועברו לשכבה חדשה בטלה, כך שיזנחו במקום להכפיל נגד הטקסטורה הצבעונית.
 
 כדי לבחור אילו אובייקטים ישמשו לאפייה, יחול ההיגיון הבא:
-- כל האובייקטים שנבחרו והאובייקט הנבחר הראשי יאפו (הדגשה חזקה ביותר בתפריט הסצנה)
-- אם יש אובייקט אחד בלבד שנבחר, Nomad יחשב את כל האובייקטים הגלויים
-- אם כל האובייקטים מוסתרים (למשל על ידי שימוש ב-Solo), הסצנה כולה תילקח בחשבון";
+• כל האובייקטים שנבחרו והאובייקט הנבחר הראשי יאפו (הדגשה חזקה ביותר בתפריט הסצנה)
+• אם יש אובייקט אחד בלבד שנבחר, Nomad יחשב את כל האובייקטים הגלויים
+• אם כל האובייקטים מוסתרים (למשל על ידי שימוש ב-Solo), הסצנה כולה תילקח בחשבון";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "הפיסול מגיע לגבול המישור, ולכן ה-VDM יציג קצה חד בעת החתמה.";
 // Error shown when a VDM bake fails
@@ -3605,22 +3839,17 @@ topology.dynamic.detail = "פרטים";
 topology.dynamic.global = "גלובלי פועל/כבוי";
 topology.dynamic.method = "פרטים מבוססים על...";
 topology.dynamic.method.constant = "קבוע";
-topology.dynamic.method.help = "• זום
-רמת הפרטים מבוססת על המרחק שלך מהמשטח.
-
-• רדיוס
-רדיוס הכלי קובע את כמות הפרטים.
-
-• קבוע
-הפרטים קבועים, הערך משתף גם עם מחוון ווקסל.";
+topology.dynamic.method.constant.help = "הפרטים קבועים, הערך משתף גם עם מחוון ווקסל.";
 topology.dynamic.method.radius = "רדיוס";
+topology.dynamic.method.radius.help = "רדיוס הכלי קובע את כמות הפרטים.";
 topology.dynamic.method.screen = "מסך";
+topology.dynamic.method.screen.help = "רמת הפרטים מבוססת על המרחק שלך מהמשטח.";
 topology.dynamic.quality = "העדפה...";
-topology.dynamic.quality.help = "אם תבחר באיכות, ההבדלים העיקריים הם:
-• שיפור מוחל לפני האופרציית הפיסול, תקבל פחות חפצים שגורמים להפרעה בזמן ציור או פיסול פרטים קטנטנים.
-• השיפור אינו מוחל בהדרגה, אם תפסל פרטים קטנים מאוד או תעשה משיכות מהירות, הטופולוגיה תמיד תעדכן כהלכה.";
 topology.dynamic.quality.quality = "איכות";
+topology.dynamic.quality.quality.help = "שיפור מוחל לפני האופרציית הפיסול, תקבל פחות חפצים שגורמים להפרעה בזמן ציור או פיסול פרטים קטנטנים.
+השיפור אינו מוחל בהדרגה, אם תפסל פרטים קטנים מאוד או תעשה משיכות מהירות, הטופולוגיה תמיד תעדכן כהלכה.";
 topology.dynamic.quality.speed = "מהירות";
+topology.dynamic.quality.speed.help = "משפר פחות נקודות של המשיכה, במעבר יחיד. מהיר יותר, אבל משיכות מהירות ופרטים קטנים מאוד עלולים להיות משופרים פחות.";
 topology.dynamic.useFalloff = "השתמש בדעיכת המשיכה";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "השימוש בלחץ על הרדיוס";
@@ -3715,14 +3944,13 @@ topology.surface.extrapolate = "האקסטרפולציה של קודקודים";
 topology.surface.method = "שיטה";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "צמצום";
-topology.surface.method.help = "התנהגות של טופולוגיה דינמית:
-• אחידות: הוספה והסרה של פרטים
-• תת-חלוקה: הוספת פרטים
-• הפחתה: הסרת פרטים";
+topology.surface.method.decimation.help = "הסרת פרטים.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "חלוקה";
+topology.surface.method.subdivision.help = "הוספת פרטים.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "אחידות";
+topology.surface.method.uniformisation.help = "הוספה והסרה של פרטים.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "רימש";
 topology.surface.useMasking = "הגנת אזור המסכה";

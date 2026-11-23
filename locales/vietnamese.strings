@@ -94,8 +94,14 @@ access.window = "Cửa sổ trợ giúp";
 alert.aborted = "Hoạt động bị hủy!";
 // Autosave popup
 alert.autoSave.auto = "Tự động lưu trong... $0s";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "Không tìm thấy tệp, đã mở bản tự động lưu:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "Tự động lưu, đang chờ thao tác...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "Chạm nhẹ để thoát chế độ biến đổi.";
+alert.bend.desync = "Uốn chưa được đồng bộ!";
 alert.colorPicker = "Kéo trên đối tượng để chọn màu.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "Tắt tô pô động";
@@ -115,23 +121,21 @@ alert.gizmo.editObject = "Chỉnh sửa chế độ đối tượng.";
 alert.gizmo.editPivot = "Chỉnh sửa chế độ trục.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "Chạm hoặc kéo trên đối tượng để bật hoặc tắt nhóm mặt.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "Ẩn bản đồ chiều cao";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "Bản đồ chiều cao đang bật!";
 // The user decided to display hidden faces
 alert.hideIgnored = "Ẩn bị bỏ qua!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "Không thể tải một phần lịch sử.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "Một số dữ liệu lịch sử bị thiếu hoặc hỏng, không thể hoàn tác hoặc làm lại thao tác này.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "Đối tượng không có lỗ!";
-// Button that turns the inspector off
-alert.inspect.hide = "Ẩn trình kiểm tra";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "Trình kiểm tra đang bật!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "Lattice chưa được đồng bộ!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "Cập nhật lattice";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "Đối tượng bị hỏng, đã tải dưới dạng nhóm trống: $0";
 // No operation occurred because the mesh is already manifold
@@ -162,6 +166,8 @@ alert.paintingHidden = "Vẽ đang bị ẩn!";
 alert.quickSave = "Đang lưu...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "Giá trị chi tiết cao và có thể yêu cầu nhiều bộ nhớ!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "Thiếu một số bản sao của bộ lặp!";
 // Hide the objects that are not selected
 alert.selection.isolate = "Cô lập phần đã chọn";
 // Show the objects that are hidden
@@ -268,6 +274,10 @@ binding.gamepad = "Tay cầm chơi game";
 // Inverse direction zooming
 binding.invertZoomY = "Lật thu phóng Y";
 binding.joystick = "Joystick";
+binding.onBackground = "Trên nền";
+binding.onBackground.help = "Giữ phím và kéo từ nền để vẽ lasso.
+
+Theo mặc định, tùy chọn này theo cài đặt công cụ trong menu Cử chỉ.";
 binding.pan.backward = "Di chuyển Lùi lại";
 binding.pan.down = "Pan Xuống";
 binding.pan.forward = "Di chuyển Về phía trước";
@@ -444,6 +454,7 @@ camera.view = "Xem";
 clipboard = "Bảng nhớ tạm";
 clipboard.copied = "Đã sao chép vào bảng nhớ tạm";
 clipboard.copy = "Sao chép";
+clipboard.cut = "";
 clipboard.paste = "Dán";
 
 color = "Màu sắc";
@@ -476,10 +487,29 @@ cube.right = "Phải";
 cube.top = "Đỉnh";
 
 curve.bevel = "Vát";
+// Curve type: Bézier points with two handles
+curve.bezier = "Bézier";
 curve.bspline = "B-spline";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "Co giãn từ tâm";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "Bắt dính tâm";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "2 ngón tay";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "Vòm";
+curve.dome.help = "Bo tròn đầu của độ suy giảm thành hình vòm thay vì một đầu nhọn.";
 curve.editor = "Trình sửa đường cong";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "Mở rộng";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "Thời gian giữ";
+curve.holdDelay.help = "Khi bật nút này, nhấn lâu vào một điểm hoặc tay cầm của đường cong rồi kéo:
+• Điểm: thay đổi độ nét của nó. Giữ thêm trước khi kéo để thay đổi tất cả các điểm.
+• Tay cầm Bézier: di chuyển mà không kéo theo tay cầm đối diện, nên điểm trở thành góc nhọn.
+• Bán kính, xoay, cường độ, lỗ, v.v.: thay đổi tất cả giá trị cùng lúc (chế độ 2 và N).
+
+Với IK, nhấn lâu một điểm để khóa hoặc mở khóa tất cả các điểm.";
 curve.ik = "IK";
 curve.ik.help = "Động học nghịch đảo (IK): kéo một điểm để tạo dáng đường cong; các điểm nối với nó sẽ đi theo. Chạm vào một điểm để khóa hoặc mở khóa. Nhấn lâu một điểm để khóa hoặc mở khóa tất cả các điểm. Các điểm bị khóa giữ nguyên vị trí; kéo một khóa để di chuyển cả đường cong.";
 curve.ik.stretch = "Kéo giãn";
@@ -503,6 +533,8 @@ curve.radius = "Bán kính";
 curve.sharpness = "Độ nét";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "Dịch ngang";
+curve.shift.help = "Đẩy độ suy giảm về phía tâm hoặc mép của cọ.";
+curve.simplify = "Đơn giản hóa";
 // snap
 curve.snap = "Snap";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -531,6 +563,7 @@ Di chuyển các điểm lân cận để các đầu ống thẳng hàng với 
 
 Khoảng cách đến điểm lân cận được giữ nguyên.";
 curve.snap.offset = "Độ dịch chuyển";
+curve.snap.offset.bottom = "Biên dạng";
 curve.snap.offset.help = "Giá trị 100% bằng bán kính của ống, hoặc một nửa kích thước của các đối tượng lặp theo hướng về bề mặt.";
 curve.snap.surface = "Bề mặt";
 curve.snap.vertex = "Đỉnh";
@@ -591,6 +624,28 @@ debug.logInputs ="Ghi nhật ký sự kiện";
 debug.logs = "Nhật ký";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "Ngắt dòng";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "Bộ nhớ";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "$0 giây trước";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "Phân bổ";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "Di chuột lên một khối để xem chi tiết";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "$0 mục khác";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "Tạm dừng";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "Kích thước cảnh tạm dừng cập nhật khi một tác vụ đang chạy";
+// Memory window: total memory the system charges the app
+debug.memory.process = "Tiến trình";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "Hiện chi tiết trong thống kê";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "Dòng thời gian";
 debug.parallel = "Đa luồng: chung";
 debug.parallelSculpt = "Đa luồng: điêu khắc";
 debug.pathTrace = "Kết xuất: dò đường đi";
@@ -666,8 +721,13 @@ extract.polish.corners.help = "Chuyển giữa Thư giãn, giữ các góc sắc
 extract.polish.sharp = "Biên sắc nét";
 // Preview extract
 extract.preview = "Xem trước";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "Góc";
+extract.profile.corners.help = "Giữ các góc của đường viền sắc nét thay vì bo tròn. Phù hợp nhất với đường viền gọn gàng: biên răng cưa sẽ bị thô.";
 extract.profile.width = "Chiều rộng";
 extract.relax.help = "Làm mượt hướng đùn (pháp tuyến bề mặt) để chi tiết điêu khắc không tạo gai trên lưới được trích xuất. Bản thân các chi tiết vẫn được giữ.";
+extract.separate = "Tách";
+extract.separate.help = "Tạo một đối tượng riêng cho mỗi nhóm mặt được chọn. Khi tắt, các nhóm mặt được chọn vẫn được gộp thành một đối tượng.";
 extract.side.bevel = "Vát";
 extract.side.bevel.help = "Chiều rộng mép trước nghiêng. Độ sâu giới hạn ở nửa chiều cao.";
 extract.side.divisions = "Phân đoạn thành";
@@ -686,7 +746,6 @@ extract.wall = "Thành";
 
 // Auto save section
 file.autoSave = "Tự động lưu";
-file.autoSave.confirm = "Tắt tự động lưu?";
 // Delete the current autoSave data
 file.autoSave.delete = "Bỏ qua tự động lưu";
 file.autoSave.help = "Lưu dự án của bạn vào tệp riêng sau khoảng thời gian quy định.
@@ -708,6 +767,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "Khám phá";
 // Export scene file
 file.export = "Xuất";
+file.export.3mf.color = "";
+file.export.3mf.color.filament = "";
+file.export.3mf.color.help = "";
+file.export.3mf.color.none = "";
+file.export.3mf.color.vertex = "";
+file.export.3mf.filaments = "";
+file.export.3mf.filaments.help = "";
+file.export.3mf.join = "";
+file.export.3mf.join.help = "";
+file.export.3mf.unit = "";
+file.export.3mf.unit.help = "";
+file.export.3mf.warning = "";
 file.export.color0 = "Màu sắc đỉnh";
 file.export.color1 = "Sơn PBR";
 file.export.color1.help = "Xuất độ nhám, độ kim loại và sơn mặt nạ. Điều này sẽ bị bỏ qua bởi các phần mềm khác.";
@@ -816,6 +887,8 @@ file.import.skipTextures = "Bỏ qua kết cấu";
 file.import.skipTextures.help = "Không tải các texture được nhúng từ tệp.";
 // Import file section
 file.import.title = "Nhập";
+file.import.zbrush.dynamicSubdivision = "Chia nhỏ động";
+file.import.zbrush.dynamicSubdivision.help = "Chuyển Dynamic Subdivision của ZBrush thành các cấp độ Multires. Tắt để chỉ nhập các lưới low-poly và tiết kiệm bộ nhớ.";
 // Configure import options
 file.importSettings = "Tùy chọn nhập";
 // Export the current selected objects instead of the entire scene
@@ -828,6 +901,13 @@ file.project.add = "Thêm vào cảnh";
 file.project.add.confirm = "Thêm $0 vào cảnh?";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "Nhân bản $0?";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "Tệp đã chuyển thành dự án: $0
+Tệp gốc nằm trong $1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "Dự án hiện tại";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "Đây là dự án đang mở hiện tại!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "Xóa $0?";
 // Delete a project (corresponding to the currently opened one)
@@ -869,6 +949,12 @@ file.quarantine.deleteAll = "Xóa tất cả";
 file.quarantine.failedImport = "Nhập thất bại";
 // $0 = number of days
 file.quarantine.help = "Dữ liệu của các dự án đã rời khỏi thư mục dự án và các tệp bị thay thế khi nhập được giữ ở đây trong $0 ngày. Các tệp nhập thất bại sẽ ở lại cho đến khi bạn xóa chúng.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "Không hỏi lại";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "Tệp gần đây";
 // Render a screenshot of the scene
 file.render = "Kết xuất";
 // height of exported screenshot
@@ -896,14 +982,22 @@ file.render.warn = "Độ phân giải xuất cao ($0x$1)!
 Hãy chắc chắn lưu dự án của bạn trong trường hợp thiết bị hết VRAM và gặp sự cố.";
 // width of exported screenshot
 file.render.width = "Chiều rộng";
-// Open file explorer
-file.scope = "Phạm vi";
-file.scope.external = "Tại chỗ";
-file.scope.external.help = "Khi nhập một dự án từ bên ngoài, việc lưu sẽ ghi đè lên tệp gốc.
-Tính năng tự động lưu không được hỗ trợ cho các dự án ngoài.";
-file.scope.internal = "Nội bộ";
-file.scope.internal.help = "Hành vi mặc định, giống như điện thoại di động.
-Dự án chỉ được lưu bên trong thư mục Nomad chính.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "Dự án mới";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "Bạn muốn lưu dự án ở đâu?";
+// Last line of that popup
+file.scope.ask.help = "Bạn có thể thay đổi sau trong menu Tệp tin.";
+file.scope.external = "Trên máy tính của tôi";
+file.scope.external.help = "Giống các ứng dụng máy tính khác.
+Lưu sẽ mở trình duyệt tệp. Dự án mở từ máy tính được lưu đè lên tệp của nó.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "Máy tính";
+file.scope.internal = "Trong Nomad";
+file.scope.internal.help = "Giống iPad và Android.
+Dự án được lưu trong thư mục Nomad và hiển thị trong menu Tệp tin.";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "Nomad";
 file.select.all = "Tất cả";
 // Filter nodes that we want to export
 file.select.include = "Bao gồm";
@@ -981,24 +1075,31 @@ gesture.history.hold = "Nhấn lâu";
 gesture.history.hold.help = "Giữ 2/3 ngón tay.";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "Nhấn lâu";
-gesture.mask.holdIdle = "Công cụ";
-gesture.mask.holdIdle.help = "Nhấn lâu và nhả không di chuyển để chuyển đổi giữa Mask và SelMask.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "Nét vẽ";
-gesture.mask.holdStroke.help = "Nhấn lâu sẽ chuyển đổi giữa Mask và SelMask và bắt đầu một nét vẽ mới.
+gesture.longPress.drag = "Nhấn lâu + kéo";
+gesture.longPress.drag.help = "Nhấn lâu rồi kéo: công cụ chuyển giữa cọ và lasso trong một nét vẽ. Làm mịn chuyển sang công cụ Chọn.
 
-Khi hết nét vẽ, công cụ trước đó sẽ được chọn lại.";
+Khi kết thúc nét vẽ, công cụ trước đó được chọn lại.";
+gesture.longPress.release = "Nhấn lâu + thả";
+gesture.longPress.release.help = "Nhấn lâu rồi thả mà không di chuyển: công cụ chuyển giữa cọ và lasso, và giữ nguyên ở đó.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "Giữ";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "Phím tắt một lần chạm";
-gesture.mask.oneTap.help = "Cho phép phím tắt Mặt Nạ bằng cách chạm vào màn hình một lần, mà không cần giữ phím tắt nút mặt nạ.
-
-Nó cho phép các cử chỉ sau:
-• chạm vào nền để đảo ngược mặt nạ
-• chạm vào khu vực đã mặt nạ để làm mờ mặt nạ
-• chạm vào khu vực chưa bị mặt nạ để làm sắc nét mặt nạ";
 // Mouse/Trackpad
 gesture.mouse = "Chuột";
 gesture.node = "Chỉnh sửa nút";
+gesture.onBackground = "Trên nền";
+gesture.onBackground.help = "Giữ phím tắt hoặc nút của công cụ và kéo từ nền để vẽ lasso. Làm mịn vẽ lasso bằng công cụ Chọn.
+
+Khi tắt, thao tác kéo sẽ bắt đầu nét vẽ ngoài bề mặt nếu được cho phép, nếu không sẽ di chuyển camera.
+
+Mỗi ràng buộc phím có thể ghi đè cài đặt này.";
+gesture.oneTap.help = "Cho phép dùng phím tắt công cụ bằng cách chạm màn hình một lần, không cần giữ nút phím tắt.";
+gesture.oneTap.hide.help = "• Nền: đảo ngược các mặt bị ẩn
+• Lưới: ẩn phần được chạm";
+gesture.oneTap.mask.help = "• Nền: đảo ngược mặt nạ
+• Vùng có mặt nạ: làm mờ mặt nạ
+• Vùng không có mặt nạ: làm sắc mặt nạ";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "Từ chối lòng bàn tay";
 gesture.palmRejection.confirm = "Hãy chắc chắn tắt tùy chọn này nếu bạn gặp khó khăn khi tương tác với canvas!";
@@ -1020,7 +1121,6 @@ gesture.sculpt = "Điêu khắc";
 gesture.select = "Chọn đối tượng";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "Phím tắt";
-gesture.smooth.holdSelect.help = "Nhấn lâu sẽ chuyển sang công cụ chọn trong thời gian thực hiện lựa chọn nét vẽ.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "Bắt dính nét vẽ";
 gesture.strokeSnap.delay = "Thời gian giữ";
@@ -1045,6 +1145,13 @@ gesture.tool.select = "Chọn";
 gesture.tool.transform = "Biến đổi";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "Bàn di chuột";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "Trình sửa đường cong";
+gesture.trackpad.curve.help = "Điều hướng trình sửa đường cong và hình dạng bằng bàn di chuột. Chụm hai ngón tay luôn thu phóng.";
+gesture.trackpad.curve.pan = "Di chuyển";
+gesture.trackpad.curve.pan.help = "Hai ngón tay di chuyển trình sửa. Bánh xe chuột vẫn thu phóng.";
+gesture.trackpad.curve.zoom = "Thu phóng";
+gesture.trackpad.curve.zoom.help = "Cuộn bằng hai ngón tay để thu phóng, giống như bánh xe chuột.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "Hai ngón tay";
 gesture.trackpad.two.help = "Điều hướng khung nhìn bằng bàn di chuột. Chụm hai ngón tay luôn thu phóng và xoay hai ngón tay điều khiển độ nghiêng; nhấc một ngón tay sẽ chuyển sang thao tác còn lại.";
@@ -1107,8 +1214,22 @@ history.replay.camera = "Khôi phục camera";
 history.replay.camera.help = "Camera đi theo các thao tác được phát lại, ngay cả khi tùy chọn Khôi phục camera trong lịch sử bị tắt.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "Phát lại lịch sử?";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "Tay cầm";
+history.replay.handles.help = "Hiển thị Gizmo, tay cầm và lớp phủ của công cụ trong viewport.";
 history.replay.help = "Quay về đầu, rồi thực hiện lại từng thao tác ở tốc độ này (thao tác mỗi giây).
 Chạm lại vào nút để dừng. Hoàn tác, làm lại hoặc chạm vào một mục cũng dừng phát lại.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "Thu nhỏ UI";
+history.replay.minify.help = "Cũng ẩn các nút điều khiển phát lại. Chạm màn hình để tạm dừng phát lại.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "Đã tạm dừng phát lại";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "Đến cuối";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "Tiếp tục";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "Dừng tại đây";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "Đảo ngược";
 history.replay.reverse.help = "Hoàn tác từ trạng thái hiện tại về đầu, thay vì phát lại từ đầu.";
@@ -1317,6 +1438,8 @@ item.edit = "Chỉnh sửa";
 item.edit.help = "Thêm một mặt phẳng đã được tạo hình bằng dấu triện này, với một lớp điêu khắc và một tứ giác cho mỗi điểm ảnh.
 
 Điêu khắc rồi bake lại bằng `Tô pô -> Bake -> VDM`.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "Bật";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "Sửa";
 item.fix.help = "Sửa chính hình ảnh: giá trị trung bình, đảo ngược, xoay.
@@ -1374,6 +1497,8 @@ item.searchFolder = "Chỉ tìm trong thư mục này";
 item.select = "Chọn";
 // Show an item (object, layer, etc)
 item.show = "Hiển thị";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "";
 // Show the name of every item under its preview image
 item.showName = "Hiển thị tên";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1522,7 +1647,18 @@ light.type.point = "Điểm";
 light.type.spot = "Đèn rọi";
 
 link.address = "Thiết bị này";
-link.ai.request = "";
+link.ai.allow = "Cho phép ứng dụng AI";
+link.ai.allow.help = "Cho phép các ứng dụng AI trên máy tính này điều khiển Nomad qua MCP.
+
+Sao chép địa chỉ và thêm vào ứng dụng AI của bạn dưới dạng máy chủ HTTP MCP, hoặc sao chép lời nhắc thiết lập và gửi cho AI của bạn. Không cần đăng nhập hay khóa.
+
+Nomad hỏi một lần trước khi một ứng dụng nắm quyền điều khiển. Xóa ứng dụng khỏi Thiết bị đã ghép để được hỏi lại.";
+link.ai.copy = "Sao chép địa chỉ MCP";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "Sao chép lời nhắc thiết lập";
+link.ai.portBusy = "Cổng $0 đang được ứng dụng khác sử dụng";
+link.ai.prompt = "Thêm Nomad làm máy chủ MCP: tên nomad, giao thức truyền HTTP, URL $0, không cần xác thực.";
+link.ai.request = "$0 muốn điều khiển Nomad";
 link.approve = "Chấp nhận";
 link.bridges = "Tập lệnh cầu nối (GitHub)";
 link.cameras = "Camera";
@@ -1565,7 +1701,7 @@ link.mode.nomad.help = "Chọn Máy chủ trên một thiết bị và Tham gia 
 link.nearby = "Thiết bị ở gần";
 link.objects = "Đối tượng và hình học";
 link.off = "Tắt";
-link.pairings = "";
+link.pairings = "Thiết bị đã ghép";
 link.peer = "Thiết bị ngang hàng";
 link.peerAddress = "Địa chỉ máy khách";
 link.port = "Cổng mạng";
@@ -1620,8 +1756,8 @@ material.displacement.apply = "Áp dụng";
 material.displacement.apply.help = "Di chuyển các đỉnh theo độ dịch chuyển, rồi xóa map. Kết quả được đưa vào lớp đang hoạt động.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "Chiều cao";
-material.displacement.space.help = "Cục bộ: chiều cao tăng và giảm theo tỷ lệ của đối tượng.
-Thế giới: chiều cao giữ nguyên bất kể tỷ lệ của đối tượng.";
+material.displacement.space.help = "• Cục bộ: chiều cao tăng và giảm theo tỷ lệ của đối tượng.
+• Thế giới: chiều cao giữ nguyên bất kể tỷ lệ của đối tượng.";
 // Light that the surface can emit (glow)
 material.emissive = "Phát sáng";
 // Invert which side of the object's triangles is culled
@@ -1659,13 +1795,15 @@ material.pbrRefraction.warning = "Khúc xạ yêu cầu chế độ tạo bóng 
 // See glossary
 material.pbrRoughnessMetalness.warning = "Độ nhám và Kim loại yêu cầu chế độ tạo bóng PBR.";
 // See glossary
+material.pbrShadowCatcher.warning = "Bộ bắt bóng yêu cầu chế độ tô bóng PBR.";
+// See glossary
 material.pbrSubsurface.warning = "Bề mặt phụ đòi hỏi chế độ tạo bóng PBR.";
 // material (additive and blending) will write into depth
 material.preRefract = "Bước tiền khúc xạ";
 material.preRefract.help = "Buộc các vật liệu trong suốt được vẽ trước bước xử lý khúc xạ.
 
 Hữu ích khi một vật liệu khúc xạ được kết xuất phía trước các bề mặt trong suốt khác.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "Áp dụng vật liệu thiết lập sẵn";
 // Material preview in the viewport
 material.preview = "Xem trước hiển thị vật liệu";
@@ -1702,7 +1840,7 @@ material.texture.mipmap = "Mipmap";
 // Nearest Filtering (closest sample)
 material.texture.nearest = "Gần nhất";
 // Help on the link buttons of the texture settings: a linked section is shared by every linked texture channel
-material.texture.sync = "";
+material.texture.sync = "Dùng chung cho mọi kết cấu được liên kết";
 // Textures, basically images wrapped on models (synonym: Maps, Texture maps)
 material.textures = "Kết cấu";
 material.textures.help = "Ảnh đã nhập sẽ đồng bộ với tệp gốc khi bạn quay lại Nomad.";
@@ -1880,6 +2018,8 @@ paint.gradient = "Chuyển màu";
 paint.gradient.mirror.help = "Đối xứng đường cong quanh điểm giữa của đường thẳng: chỉnh một nửa, nửa còn lại sẽ theo.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "Vật liệu cuối";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "Tiếp tục vượt qua đường viền: bề mặt xung quanh hình nhận vật liệu cuối.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "Sao chép vật liệu vẽ vào vật liệu cuối.";
 // Factor/Opacity of paint tool
@@ -2123,11 +2263,16 @@ Bỏ chọn tùy chọn này nếu bạn muốn cài đặt áp lực cụ thể
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "Hình cơ bản";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "Đường cơ sở";
 primitive.box = "Hộp";
 // Box
 primitive.boxRegular = "Cùng cỡ (lập phương)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "Nắp";
+primitive.cap.clamp = "Giới hạn chồng lấn";
+primitive.cap.clamp.help = "Dừng vát trước khi các cạnh va nhau, giữ vòng lặp tứ giác gọn và mặt trên phẳng. Tắt để đẩy toàn bộ vát qua các phần hẹp.";
+primitive.cap.clamp.short = "Giới hạn";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "Lấp đầy";
 primitive.cap.grid = "Lưới";
@@ -2187,6 +2332,7 @@ primitive.planeSameSize = "Kích thước giống nhau (vuông)";
 primitive.profile = "Biên dạng";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "Điểm";
+primitive.profile.sync.help = "Chỉnh sửa hồ sơ này cũng cập nhật các đối tượng khác đang dùng nó khi bật Đồng bộ.";
 primitive.profile.viewport = "Hiển thị trong viewport";
 // project points onto a sphere
 primitive.projectSphere = "Quả cầu";
@@ -2194,6 +2340,21 @@ primitive.projectSphere = "Quả cầu";
 primitive.radius = "Bán kính";
 primitive.radius.end = "Bán kính kết thúc";
 primitive.radius.start = "Bán kính bắt đầu";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "Hình";
+primitive.shape.edit = "Chỉnh sửa";
+primitive.shape.empty = "Không tìm thấy hình được tô trong tệp này.";
+primitive.shape.limit = "Đã đạt giới hạn số mặt. Tăng giới hạn để hiện toàn bộ hình.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "Thứ tự";
+primitive.shape.order.help = "Các hình từ trước ra sau. Giữ một hàng rồi kéo để sắp xếp lại. Thả một đường cong lên nửa trên của một hàng để nhóm nó với hàng đó. Chạm vào một nhóm để di chuyển, xoay hoặc co giãn cả nhóm. Một lỗ cắt mọi hình bên dưới nó, một hình đặc lấp đầy các lỗ bên dưới nó.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "Chồng lấn";
+primitive.shape.overlaps.help = "Cách các đường cong trong một nhóm lấp đầy chỗ chồng lấn. Cắt: một đường cong nằm trong đường cong khác luôn cắt đường cong đó. Lấp đầy: các đường cong chồng lấn được cộng dồn, trừ khi một đường được vẽ theo chiều ngược lại.";
 // Size (of cube x dimension)
 primitive.size = "Kích thước";
 primitive.sizeX = "Kích thước X";
@@ -2209,8 +2370,11 @@ primitive.text.bend = "Uốn";
 primitive.text.bold = "Đậm";
 primitive.text.boldItalic = "Đậm nghiêng";
 primitive.text.center = "Giữa";
+primitive.text.conform = "Bám bề mặt";
+primitive.text.conform.help = "Mức độ lưới bám theo bề mặt. Giá trị thấp bỏ qua các chỗ lồi nhỏ và làm phẳng dần về dạng cứng.";
 primitive.text.depth = "Độ sâu";
 primitive.text.edit = "Sửa văn bản";
+primitive.text.fan = "Quạt";
 primitive.text.font = "Phông chữ";
 primitive.text.italic = "Nghiêng";
 primitive.text.left = "Trái";
@@ -2257,6 +2421,8 @@ Bạn nên vô hiệu hóa đối xứng vì có thể không hoạt động nh�
 
 Bạn có thể sử dụng tùy chọn `Kết nối tô-pô` trong bảng mặt nạ để vẽ một mặt làm ảnh hưởng đến các mặt khác.";
 primitive.tube = "Ống";
+primitive.tube.unfold = "Tránh gấp";
+primitive.tube.unfold.help = "Ép phía trong của các khúc uốn gắt để ống không gấp chồng lên chính nó.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "Hoàn tất";
 
@@ -2316,9 +2482,9 @@ repeater.surface.scatter = "Rải";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "Xáo trộn";
 repeater.surface.shuffle.help = "Chọn một tập ngẫu nhiên khác.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "Bám";
-repeater.surface.snap.help = "Chiếu trục của bản gốc lên điểm bề mặt gần nhất và căn trục hướng lên theo pháp tuyến. Các bản sao đi theo.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "Đặt lại mục con";
+repeater.surface.snap.help = "Đặt mục con đầu tiên trở lại bề mặt: điểm xoay tại điểm gần nhất, trục hướng lên dọc theo pháp tuyến. Kích thước được giữ nguyên, các mục con khác đi theo.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "Khoảng cách";
 repeater.surface.spacing.help = "Khoảng cách tối thiểu giữa hai bản sao. Xáo trộn tạo cách bố trí khác.";
@@ -2491,6 +2657,24 @@ Bạn có thể tăng giá trị này nếu bạn muốn hiển thị độ phâ
 // Maximum number of vertices (points)
 settings.multires.maxVertices = "Số lượng điểm đỉnh tối đa";
 settings.multires.maxVertices.help = "Nomad không kiểm tra bộ nhớ trước khi phân chia nhỏ, số lượng đa giác cao có thể dễ dàng dẫn đến sự cố.";
+// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
+settings.navigator = "Bộ điều hướng";
+// Alignment (can be auto/on/off)
+settings.navigator.align = "Giới hạn căn chỉnh";
+settings.navigator.align.help = "Căn góc nhìn theo trục thế giới. Khi bật, chỉ có 6 góc nhìn snap.
+
+Ở chế độ Tự động, giới hạn này chỉ áp dụng khi camera ở chế độ Quỹ đạo.";
+// Extra snapping views on the edges and corners of the navigator
+settings.navigator.edgeCorner = "Cạnh và góc";
+settings.navigator.edgeCorner.help = "Thêm các góc nhìn bắt dính trên cạnh và góc (vùng màu hổ phách).";
+// Flip the camera (rotate 180° to see the other side)
+settings.navigator.flip = "Lật 180°";
+settings.navigator.flip.help = "Lật góc nhìn nếu góc nhìn đã được snap.";
+// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
+settings.navigator.turntable = "Kéo kiểu bàn xoay";
+settings.navigator.turntable.help = "Kéo Bộ điều hướng sẽ xoay camera mà không làm camera nghiêng quanh trục nhìn và dừng ở từng góc nhìn snap.
+
+Tắt tùy chọn này để kéo Bộ điều hướng bằng kiểu xoay Bi lăn. Trong cả hai trường hợp, thao tác kéo vẫn theo chiều ngang hoặc dọc.";
 // These options will be reset when the app restarts
 settings.notSaved = "Các tùy chọn này không được lưu trong cài đặt.";
 // Outline (contour highlight around the selected object)
@@ -2541,27 +2725,13 @@ settings.showMasking = "Hiển thị mặt nạ";
 settings.showPainting = "Hiển thị vẽ";
 // https://en.wikipedia.org/wiki/Shading
 settings.smoothShading = "Tô bóng mượt";
-// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
-settings.navigator = "Bộ điều hướng";
-// Alignment (can be auto/on/off)
-settings.navigator.align = "Giới hạn căn chỉnh";
-settings.navigator.align.help = "Căn góc nhìn theo trục thế giới. Khi bật, chỉ có 6 góc nhìn snap.
-
-Ở chế độ Tự động, giới hạn này chỉ áp dụng khi camera ở chế độ Quỹ đạo.";
-// Extra snapping views on the edges and corners of the navigator
-settings.navigator.edgeCorner = "Cạnh và góc";
-settings.navigator.edgeCorner.help = "Thêm các góc nhìn bắt dính trên cạnh và góc (vùng màu hổ phách).";
-// Flip the camera (rotate 180° to see the other side)
-settings.navigator.flip = "Lật 180°";
-settings.navigator.flip.help = "Lật góc nhìn nếu góc nhìn đã được snap.";
-// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
-settings.navigator.turntable = "Kéo kiểu bàn xoay";
-settings.navigator.turntable.help = "Kéo Bộ điều hướng sẽ xoay camera mà không làm camera nghiêng quanh trục nhìn và dừng ở từng góc nhìn snap.
-
-Tắt tùy chọn này để kéo Bộ điều hướng bằng kiểu xoay Bi lăn. Trong cả hai trường hợp, thao tác kéo vẫn theo chiều ngang hoặc dọc.";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "Thống kê";
 settings.stats.all = "Hiển thị toàn cảnh";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "Chi tiết bộ nhớ";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "Chạm để mở Bộ nhớ";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "Hai mặt";
 settings.twoSided.help = "Các mặt sẽ hiển thị từ cả hai phía.";
@@ -2616,13 +2786,13 @@ shading.textures.help = "Hiện tại, bạn không thể tạo hoặc chỉnh s
 
 Nhưng nếu bạn nhập một tệp có chứa kết cấu, nó sẽ hoạt động.
 
-• Kết cấu hỗ trợ
-Độ mờ: Lit, MatCap, Unlit
-Pháp tuyến: Lit, MatCap
-Màu sắc: Lit, Unlit
-Phát sáng: Lit
-Độ thô ráp: Lit
-Kim loại: Lit";
+Kết cấu hỗ trợ:
+• Độ mờ: Lit, MatCap, Unlit
+• Pháp tuyến: Lit, MatCap
+• Màu sắc: Lit, Unlit
+• Phát sáng: Lit
+• Độ thô ráp: Lit
+• Kim loại: Lit";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "Không sáng";
 shading.unlit.help = "Chế độ đổ bóng màu đơn, không bật đèn.";
@@ -2642,6 +2812,8 @@ space.local = "Cục bộ";
 space.screen = "Màn hình";
 space.world = "Thế giới";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "Tài nguyên";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "Ổ đĩa lịch sử";
 // Polygon faces, not human faces
@@ -2660,11 +2832,15 @@ stat.ramOther = "Khác";
 // Memory taken by the scene
 stat.ramScene = "Cảnh";
 stat.scene.vertex = "Đỉnh của cảnh";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "Không theo dõi";
 stat.used = "Đã dùng: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "Bộ nhớ đã dùng";
 stat.vertex = "Đỉnh";
 stat.vertices = "Điểm đỉnh";
+// VRAM = video memory on the graphics card
+stat.vram = "VRAM";
 // VRAM = video memory on the graphics card
 stat.vramRender = "Kết xuất Vram";
 // VRAM = video memory on the graphics card
@@ -2845,20 +3021,19 @@ stroke.depth.min = "Khu vực dưới";
 stroke.depth.offset = "Độ lệch chiều cao";
 stroke.falloffProject = "Ảnh hưởng";
 stroke.falloffProject.circle = "Hình tròn";
-stroke.falloffProject.cylinder = "Hình trụ";
-stroke.falloffProject.help = "• Hình cầu (3D)
-Ảnh hưởng được tính bằng cách lấy khoảng cách từ đỉnh đến trung tâm của cọ.
-
-• Hình tròn (2D)
-Đỉnh được chiếu lên mặt phẳng khu vực trước khi lấy khoảng cách đến trung tâm của cọ.
+stroke.falloffProject.circle.help = "Đỉnh được chiếu lên mặt phẳng khu vực trước khi lấy khoảng cách đến trung tâm của cọ.
 Điều này tương tự như cách lấy mẫu Alpha.";
+stroke.falloffProject.cylinder = "Hình trụ";
+stroke.falloffProject.cylinder.help = "Cọ bỏ qua độ sâu dọc theo trục hình bóng và tác động xuyên qua toàn bộ lưới.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "Gờ";
+stroke.falloffProject.ridge.help = "Độ suy giảm chạy ngang nét vẽ: đường cong trở thành mặt cắt ngang của nét vẽ.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "Đối xứng biên dạng qua nét vẽ: chỉnh một bên, bên kia sẽ theo.
 
 Khi tắt, đường cong đi từ bên trái của nét vẽ sang bên phải.";
 stroke.falloffProject.sphere = "Hình cầu";
+stroke.falloffProject.sphere.help = "Ảnh hưởng được tính bằng cách lấy khoảng cách từ đỉnh đến trung tâm của cọ.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "Ngẫu nhiên";
 stroke.jitter.period = "Chu kỳ (chậm hơn)";
@@ -2911,6 +3086,17 @@ Tùy chọn này có để giúp cho màn hình nhỏ khi sử dụng ngón tay,
 // Share the radius value across all tools
 stroke.shareRadius = "Chia sẻ bán kính";
 stroke.shareRadius.help = "Chia sẻ giá trị bán kính giữa mọi công cụ.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "Thanh bên";
+stroke.sideBar.all = "Áp dụng cho mọi công cụ";
+stroke.sideBar.all.confirm = "Dùng bố cục thanh bên này cho mọi công cụ?";
+stroke.sideBar.button = "Một nút";
+stroke.sideBar.button.help = "Một nút duy nhất mở danh sách nét vẽ.";
+stroke.sideBar.column = "Tất cả nét vẽ";
+stroke.sideBar.column.help = "Mỗi nét vẽ một nút. Bán kính và cường độ chuyển vào cửa sổ bật lên của từng nét vẽ.";
+stroke.sideBar.help = "Cách thanh bên hiển thị các nét vẽ, cho từng công cụ.";
+stroke.sideBar.hidden = "Ẩn";
+stroke.sideBar.hidden.help = "Không có nút nét vẽ. Chọn nét vẽ từ menu này.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "Hình bóng";
 stroke.silhouette.closest = "Gần nhất";
@@ -2940,16 +3126,18 @@ stroke.trail.count.help = "Áp dụng lại các điểm của nét vẽ gần �
 stroke.trail.enable = "Vệt kéo bút";
 stroke.trail.intensity = "Cường độ vệt kéo bút";
 stroke.trail.radius = "Bán kính vệt kéo bút";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "Điểm";
 // Sculpt continuously
 stroke.type.drag = "Kéo";
 // Lock a region and move it around
 stroke.type.grab = "Chụp nắm";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "Khóa + cường độ";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "Khóa + bán kính";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "Cường độ neo";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "Bán kính neo";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "Lăn alpha";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3037,20 +3225,40 @@ symmetry.toolIgnore = "Công cụ hiện tại bỏ qua đối xứng.";
 toggle.auto = "Tự động";
 toggle.no = "Không";
 toggle.off = "Tắt";
+toggle.on = "Bật";
 toggle.yes = "Có";
 
 // If an option is shared among the tools
 tool.all = "Tất cả";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "Sắp xếp";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "Uốn";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "Kích hoạt";
+tool.bend.activate.help = "Bật để uốn đối tượng theo đường cong. Khi tắt, đường cong di chuyển mà không uốn đối tượng, nên bạn có thể đặt nó trước.";
+tool.bend.fit = "Tự khớp";
+tool.bend.fit.help = "Đặt đường cong dọc theo phần giữa của đối tượng.";
+tool.bend.fitSurface = "Khớp bề mặt";
+tool.bend.fitSurface.help = "Đặt đường cong dọc theo đối tượng, bám theo bề mặt của nó.";
 // Ideally short strings
 tool.brush = "Cọ";
+tool.brush.clampRadius = "Giữ trong bán kính";
+tool.brush.clampRadius.help = "Các đỉnh không bao giờ di chuyển ra ngoài bán kính cọ, nên cường độ cao không để lại gai nhọn. Tắt đi để có hiệu ứng mạnh hơn.";
 // Ideally short strings
 tool.clay = "Đất sét";
 // Ideally short strings (Subtract)
 tool.clay.sub = "Trừ";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "Xóa Lớp";
+tool.conform = "Bám bề mặt";
+tool.conform.attract = "Hút";
+tool.conform.attract.help = "Kéo các phần lân cận của lưới về phía các bề mặt khác khi kéo. Ở 0%, lưới chỉ va chạm mà không dính.";
+tool.conform.nodes = "Chi tiết";
+tool.conform.selfCollide = "Tự va chạm";
+tool.conform.showNodes = "Nút";
+tool.conform.wrap = "Quấn";
+tool.conform.wrap.help = "Kéo lưới lên các bề mặt lân cận. Chạm lại để kéo sát hơn.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "Rãnh sắc";
 tool.crease.offsetFactor = "Hệ số độ lệch";
@@ -3100,6 +3308,8 @@ tool.gizmo.autoHide = "Ẩn khi tương tác";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "Gọn gàng";
 tool.gizmo.distribute = "Phân bố";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "";
 // Ideally short strings
 tool.gizmo.editPivot = "Trục";
 // Angle threshold
@@ -3164,6 +3374,9 @@ tool.gizmo.tap.normal = "Pháp tuyến";
 tool.gizmo.tap.normal.help = "Di chuyển gizmo đến điểm giao đầu tiên và căn chỉnh theo pháp tuyến bề mặt.";
 tool.gizmo.tap.pivot = "Chạm một lần (chế độ Trục)";
 tool.gizmo.tap.pivot.help = "Chỉ hoạt động khi bật Trục: tùy chọn này kiểm soát cách di chuyển trục xoay khi nhấn một lần vào bề mặt mesh.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "";
+tool.gizmo.uniformRing.help = "";
 // Ideally short strings (Hide)
 tool.hide = "Ẩn";
 // Fill the object's hole
@@ -3177,6 +3390,8 @@ tool.hole.threshold = "Ngưỡng epsilon";
 tool.hole.threshold.help = "Thay đổi giá trị này có thể giúp với thuật toán lấp lỗ.";
 // Ideally short strings
 tool.inflate = "Bơm phồng";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "Bóng bay";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "Chèn";
 // Intensity of the tool (force)
@@ -3206,6 +3421,8 @@ tool.lattice.falloff = "Độ suy giảm";
 tool.lattice.grid = "Điểm lưới";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "Đảo ngược lựa chọn";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "Bị che";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "Điểm";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3360,20 +3577,29 @@ tool.shape = "Hình dạng";
 tool.shape.band = "Dải";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "Kéo dài";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "Kéo dài: Hai phía";
+tool.shape.bandExtend.both.help = "Phía gần cũng tiếp tục, với giá trị tại điểm bắt đầu của đường cong.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "Kéo dài: Một phía";
 tool.shape.bandExtend.help = "Tiếp tục vượt qua các đường dẫn: phía xa nhận toàn bộ giá trị thay vì dừng ở dải.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "Kéo dài: Tắt";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "Đảo";
+tool.shape.bandWidth = "";
+tool.shape.bandWidth.help = "";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "Đóng";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "Đường Cong";
 tool.shape.edit = "Chỉnh sửa";
-tool.shape.edit.help = "Tắt: áp dụng khi thả.
-Bật: sửa khi thả.
-Giữ: áp dụng khi thả hoặc giữ để sửa.";
 tool.shape.edit.longPress = "Sửa: giữ";
+tool.shape.edit.longPress.help = "Áp dụng khi thả hoặc giữ để sửa.";
 tool.shape.edit.off = "Sửa: tắt";
+tool.shape.edit.off.help = "Áp dụng khi thả.";
 tool.shape.edit.on = "Sửa: bật";
+tool.shape.edit.on.help = "Sửa khi thả.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "Hình elip";
 // The selection ellipse will be centered around the cursor
@@ -3382,10 +3608,14 @@ tool.shape.ellipseCentered = "Căn giữa";
 tool.shape.ellipseCircle = "Hình tròn";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "Lật";
+tool.shape.join = "";
+tool.shape.join.help = "";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "Dây thòng lọng";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "Đường thẳng";
+tool.shape.offset = "";
+tool.shape.offset.help = "";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "Đường dẫn";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3406,21 +3636,23 @@ tool.smooth = "Làm mịn";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "Giữ góc";
 tool.smooth.corner.help = "Đường viền nhóm mặt đứng yên ở những chỗ chúng gấp khúc nhiều hơn góc này, nên các góc vẫn sắc trong khi các cạnh được làm mịn. Hoạt động với “Làm mịn” và “Thư giãn” của nhóm mặt.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "Biên sắc nét";
+tool.smooth.group.help = "Đường viền nhóm mặt chỉ trượt dọc theo chính nó, nên mỗi nhóm giữ nguyên đường viền của mình.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "Bảo vệ đường viền";
 tool.smooth.keepBoundary.help = "Các đỉnh trên đường viền của mesh sẽ đứng yên.";
+tool.smooth.keepBoundary.short = "Giữ đường viền";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "Thư giãn";
 tool.smooth.screen = "Làm mịn màn hình";
 tool.smooth.screen.help = "Sử dụng tùy chọn này để làm mịn độc lập với địa hình, ngay cả ở lưới đa giác cao.";
 tool.smooth.screen.samples = "Mẫu màn hình";
-tool.smooth.stable = "Làm mịn ổn định";
-tool.smooth.stable.help = "Cố làm cho việc làm mịn độc lập với tô pô.
-
-Chế độ này hiệu quả nhất khi mật độ tô pô thay đổi và cường độ làm mịn cao.";
 tool.smooth.taubin = "Bảo toàn thể tích";
-tool.smooth.taubin.inflate = "Bơm phồng";
-tool.smooth.taubin.shrink = "Thu nhỏ";
+tool.smooth.taubin.short = "Giữ thể tích";
+tool.smooth.uniform = "Làm mịn đồng nhất";
+tool.smooth.uniform.help = "Điều chỉnh mức làm mịn theo độ dài cạnh cục bộ để vùng thưa không được làm mịn nhanh hơn vùng dày.";
+tool.smooth.uniform.short = "Đồng nhất";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "Bôi nhòe";
 tool.smudge.quality = "Chất lượng";
@@ -3559,9 +3791,9 @@ Bạn sẽ có một lưới độ phân giải thấp giữ lại phần lớn 
 Sau thao tác, màu đỉnh được chuyển vào một lớp mới bị tắt để bị bỏ qua, thay vì nhân với texture màu.
 
 Để chọn đối tượng dùng cho bake, áp dụng quy tắc sau:
-- dùng mọi đối tượng đã chọn, đối tượng chọn chính là đích bake (được tô sáng nhất trong menu Cảnh)
-- nếu chỉ chọn một đối tượng, Nomad sẽ dùng mọi đối tượng hiển thị
-- nếu mọi đối tượng đều bị ẩn (ví dụ khi dùng Solo), Nomad sẽ dùng toàn bộ cảnh";
+• dùng mọi đối tượng đã chọn, đối tượng chọn chính là đích bake (được tô sáng nhất trong menu Cảnh)
+• nếu chỉ chọn một đối tượng, Nomad sẽ dùng mọi đối tượng hiển thị
+• nếu mọi đối tượng đều bị ẩn (ví dụ khi dùng Solo), Nomad sẽ dùng toàn bộ cảnh";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "Phần điêu khắc chạm đến đường biên của mặt phẳng, vì vậy VDM sẽ hiện cạnh cứng khi được đóng dấu.";
 // Error shown when a VDM bake fails
@@ -3618,22 +3850,17 @@ topology.dynamic.detail = "Chi tiết";
 topology.dynamic.global = "Bật/tắt toàn cục";
 topology.dynamic.method = "Chi tiết dựa trên...";
 topology.dynamic.method.constant = "Hằng số";
-topology.dynamic.method.help = "• Thu phóng
-Mức độ chi tiết dựa trên khoảng cách của bạn với bề mặt.
-
-• Bán kính
-Bán kính công cụ xác định lượng chi tiết.
-
-• Không đổi
-Chi tiết được cố định, giá trị chi tiết cũng được chia sẻ với thanh trượt voxel.";
+topology.dynamic.method.constant.help = "Chi tiết được cố định, giá trị chi tiết cũng được chia sẻ với thanh trượt voxel.";
 topology.dynamic.method.radius = "Bán kính";
+topology.dynamic.method.radius.help = "Bán kính công cụ xác định lượng chi tiết.";
 topology.dynamic.method.screen = "Màn hình";
+topology.dynamic.method.screen.help = "Mức độ chi tiết dựa trên khoảng cách của bạn với bề mặt.";
 topology.dynamic.quality = "Ưu tiên...";
-topology.dynamic.quality.help = "Nếu bạn chọn Chất lượng, 2 điểm khác biệt chính là:
-• sự cải thiện được áp dụng trước khi thực hiện khắc, bạn sẽ gặp ít hiện tượng ngoại suy hơn khi vẽ hoặc điêu khắc chi tiết rất nhỏ
-• sự cải thiện không được áp dụng dần dần, nếu bạn điêu khắc chi tiết rất nhỏ hoặc thực hiện nét vẽ nhanh, hình thái học sẽ luôn được cải thiện chính xác";
 topology.dynamic.quality.quality = "Chất lượng";
+topology.dynamic.quality.quality.help = "Sự cải thiện được áp dụng trước khi thực hiện khắc, bạn sẽ gặp ít hiện tượng ngoại suy hơn khi vẽ hoặc điêu khắc chi tiết rất nhỏ.
+Sự cải thiện không được áp dụng dần dần, nếu bạn điêu khắc chi tiết rất nhỏ hoặc thực hiện nét vẽ nhanh, hình thái học sẽ luôn được cải thiện chính xác.";
 topology.dynamic.quality.speed = "Tốc độ";
+topology.dynamic.quality.speed.help = "Tinh chỉnh ít điểm hơn của nét vẽ, trong một lượt duy nhất. Nhanh hơn, nhưng nét vẽ nhanh và chi tiết rất nhỏ có thể được tinh chỉnh kém hơn.";
 topology.dynamic.useFalloff = "Sử dụng sự suy giảm nét";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "Sử dụng áp lực trên bán kính";
@@ -3728,14 +3955,13 @@ topology.surface.extrapolate = "Ngoại suy đỉnh";
 topology.surface.method = "Phương pháp";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "Tinh giảm";
-topology.surface.method.help = "Cách tô pô động hoạt động:
-• Uniformisation: thêm và xóa chi tiết
-• Subdivision: thêm chi tiết
-• Decimation: xóa chi tiết";
+topology.surface.method.decimation.help = "Xóa chi tiết.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "Chia tách";
+topology.surface.method.subdivision.help = "Thêm chi tiết.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "Đồng nhất hóa";
+topology.surface.method.uniformisation.help = "Thêm và xóa chi tiết.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "Tái tạo lưới";
 topology.surface.useMasking = "Bảo vệ khu vực đã che";

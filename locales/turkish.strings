@@ -96,8 +96,14 @@ access.window = "Yardımcı pencere";
 alert.aborted = "İşlem iptal edildi!";
 // Autosave popup
 alert.autoSave.auto = "$0s içinde otomatik kaydedilecek...";
+// Warning at startup: the file opened last time was moved, renamed or deleted, Nomad opened its Auto Save instead. $0 = path of the file
+alert.autoSave.missingFile = "Dosya bulunamadı, otomatik kayıt açıldı:
+$0";
+// Autosave popup shown while the app is idle: the countdown starts when the user touches the screen again
+alert.autoSave.wait = "Otomatik kayıt, giriş bekleniyor...";
 // Transform mode lets the user move the reference image with two fingers
 alert.backgroundTransform = "Dönüştürme modundan çıkmak için basitçe dokun.";
+alert.bend.desync = "Bük senkronize değil!";
 alert.colorPicker = "Bir renk seçmek için parmağınızı nesnenin üzerinde sürükleyin.";
 // See Glossary (DynTopo)
 alert.dynamic.disable = "Dinamik topoloji devre dışı";
@@ -117,23 +123,21 @@ alert.gizmo.editObject = "Nesne modunu düzenle.";
 alert.gizmo.editPivot = "Eksen modunu düzenle.";
 // Surface repeater: the face group popup is open, tapping the object switches a group on or off
 alert.groupPicker = "Yüz gruplarını açıp kapatmak için nesneye dokunun veya üzerinde sürükleyin.";
-// Button that turns the heightmap render off
-alert.heightmap.hide = "Yükseklik haritasını gizle";
 // The viewport renders the depth of the scene instead of the shaded objects
 alert.heightmapOn = "Yükseklik haritası açık!";
 // The user decided to display hidden faces
 alert.hideIgnored = "Gizleme yok sayıldı!";
+// A project opens with fewer undo steps than it was saved with: some history data is missing, damaged or from another version
+alert.history.lost = "Geçmişin bir bölümü yüklenemedi.";
+// Undo, redo or replay stopped: the data of this operation is missing or damaged on the disk
+alert.history.unreadable = "Bazı geçmiş verileri eksik veya hasarlı, bu işlem geri alınamaz veya yinelenemez.";
 // Error when an algorithm needs the object to have a hole (usually to fill it)
 alert.hole.nothing = "Nesnenin hiç deliği yok!";
-// Button that turns the inspector off
-alert.inspect.hide = "Denetleyiciyi gizle";
 // The viewport renders a material channel instead of the shaded objects
 alert.inspectOn = "Denetleyici açık!";
 // The lattice deformation was applied with a different mask or visibility state
 // (the gui appends the icon of the changed states)
 alert.lattice.desync = "Kafes senkronize değil!";
-// Button that re-applies the lattice deformation with the current mask/visibility
-alert.lattice.sync = "Kafesi güncelle";
 // A project was saved without the geometry of some objects: they open as empty groups ($0 = object names)
 alert.load.damaged = "Hasarlı nesneler, boş gruplar olarak yüklendi: $0";
 // No operation occurred because the mesh is already manifold
@@ -164,6 +168,8 @@ alert.paintingHidden = "Boyama gizli!";
 alert.quickSave = "Kaydediliyor...";
 // The user is starting an operation that can lead to a crash
 alert.range.warning = "Detay değeri yüksek ve çok bellek gerektirebilir!";
+// The limits removed some copies of the repeaters (a button next to it opens the settings that increase the limits)
+alert.repeater.limit = "Bazı tekrarlayıcı kopyaları eksik!";
 // Hide the objects that are not selected
 alert.selection.isolate = "Seçimi soyutla";
 // Show the objects that are hidden
@@ -270,6 +276,10 @@ binding.gamepad = "Gamepad";
 // Inverse direction zooming
 binding.invertZoomY = "Zoom Y’yi Ters Çevir";
 binding.joystick = "Joystick";
+binding.onBackground = "Arka Planda";
+binding.onBackground.help = "Tuşu basılı tutun ve lasso çizmek için arka plandan sürükleyin.
+
+Varsayılan olarak, Hareket menüsündeki araç ayarını izler.";
 binding.pan.backward = "Arkaya Kaydırmak";
 binding.pan.down = "Aşağı Kaydırmak";
 binding.pan.forward = "Öne Kaydırmak";
@@ -446,6 +456,7 @@ camera.view = "Görüntüle";
 clipboard = "Pano";
 clipboard.copied = "Panoya kopyalandı";
 clipboard.copy = "Kopyala";
+clipboard.cut = "";
 clipboard.paste = "Yapıştır";
 
 color = "Renk";
@@ -478,10 +489,29 @@ cube.right = "Sağ";
 cube.top = "Üst";
 
 curve.bevel = "Pah";
+// Curve type: Bézier points with two handles
+curve.bezier = "Bézier";
 curve.bspline = "B-spline";
+// Hint at the top of the shape and curve editors while dragging a scale handle, followed by the keys that do it
+curve.cage.scaleCenter = "Merkezden ölçekle";
+// Hint at the top of the shape and curve editors while moving a shape with grid snap on, followed by the keys that do it
+curve.cage.snapCenter = "Merkezi yasla";
+// Follows the keys in the editor hints: a second finger held or tapped on the screen does the same
+curve.cage.twoFingers = "2 parmak";
+// Small toggle next to the Shift slider: the brush falloff gets a round tip, like a dome, instead of a pointed one
+curve.dome = "Kubbe";
+curve.dome.help = "Düşüşün ucunu sivri yerine kubbe gibi yuvarlar.";
 curve.editor = "Eğri düzenleyici";
+// Button of the shape and profile editors: show the editor full screen
+curve.editor.maximize = "Genişlet";
 // Time to hold a curve point or handle still before the long press edit starts
 curve.holdDelay = "Basılı tutma süresi";
+curve.holdDelay.help = "Bu düğme açıkken bir eğri noktasına veya tutamağına uzun basın, ardından sürükleyin:
+• Nokta: keskinliğini değiştirir. Tüm noktaları değiştirmek için sürüklemeden önce basılı tutmaya devam edin.
+• Bézier tutamağı: karşı tutamak olmadan taşır, böylece nokta keskinleşir.
+• Yarıçap, döndürme, yoğunluk, delik vb.: tüm değerleri birlikte değiştirir (2 ve N modları).
+
+IK ile, tüm noktaları kilitlemek veya kilitlerini açmak için bir noktaya uzun basın.";
 curve.ik = "IK";
 curve.ik.help = "Ters kinematik (IK): eğriye poz vermek için bir noktayı sürükleyin; bağlı noktalar onu izler. Bir noktayı kilitlemek veya kilidini açmak için ona dokunun. Tüm noktaları kilitlemek veya kilitlerini açmak için bir noktaya uzun basın. Kilitli noktalar yerinde kalır; tüm eğriyi taşımak için bir kilidi sürükleyin.";
 curve.ik.stretch = "Esneme";
@@ -505,6 +535,8 @@ curve.radius = "Yarıçap";
 curve.sharpness = "Keskinlik";
 // Shift the curve sideways on the X axis; this is not the keyboard Shift key
 curve.shift = "Kaydırma";
+curve.shift.help = "Düşüşü fırçanın merkezine veya kenarına doğru iter.";
+curve.simplify = "Basitleştir";
 // snap
 curve.snap = "Yasla";
 // whether the curve body (tube or repeated objects) stays on the surface between its control points, and along which direction
@@ -533,6 +565,7 @@ Komşu noktaları hareket ettirerek, tüp uçlarının yüzey normaliyle hizalan
 
 Komşu noktaya olan mesafe korunur.";
 curve.snap.offset = "Kaydırma";
+curve.snap.offset.bottom = "Profil";
 curve.snap.offset.help = "100% değeri, tüpün yarıçapına veya tekrarlanan nesnelerin yüzeye doğru boyutunun yarısına eşittir.";
 curve.snap.surface = "Yüzey";
 curve.snap.vertex = "Verteks";
@@ -593,6 +626,28 @@ debug.logInputs ="Olayları kaydet";
 debug.logs = "Kayıtları";
 // Logs window option: break long lines to fit the panel width
 debug.logs.wrap = "Sözcük kaydırma";
+// Debug option: display a window with the memory usage of the app
+debug.memory = "Bellek";
+// Memory window: how old the selected moment of the graph is, $0 is a number of seconds
+debug.memory.ago = "$0 sn önce";
+// Memory window: toggles the colored blocks sized by memory, one per mesh, texture...
+debug.memory.breakdown = "Döküm";
+// Memory window: checkbox that shows the frame rate and frame time with its graph in the corner stats
+debug.memory.fps = "";
+// Memory window: shown under the colored blocks until the pointer is over one, which then shows its name and size there
+debug.memory.hoverTip = "Ayrıntılarını görmek için bir bloğun üzerine gelin";
+// Memory window: a block grouping the items too small to show alone, $0 is their count
+debug.memory.others = "$0 diğer";
+// Memory window: stops recording, the graph and numbers stay frozen until it is turned off
+debug.memory.pause = "Duraklat";
+// Memory window: the sizes of the scene stop updating while a long operation (remesh, bake...) runs
+debug.memory.paused = "Bir iş çalışırken sahne boyutları duraklatıldı";
+// Memory window: total memory the system charges the app
+debug.memory.process = "İşlem";
+// Memory window: checkbox that adds the memory split (meshes, history, textures...) under the memory bar of the corner stats
+debug.memory.stats = "Ayrıntıları istatistiklerde göster";
+// Memory window: toggles the graph of the memory over the last minutes
+debug.memory.timeline = "Zaman çizelgesi";
 debug.parallel = "Çoklu iş parçacığı: genel";
 debug.parallelSculpt = "Çoklu iş parçacığı: heykel";
 debug.pathTrace = "İşleme: yol izleme";
@@ -666,8 +721,13 @@ extract.polish.corners.help = "Keskin köşeleri koruyan Rahatlat ile köşeleri
 extract.polish.sharp = "Keskin kenar";
 // Preview extract
 extract.preview = "Önizleme";
+// Side profile and side bevel: the side keeps the outline corners sharp (mitered) instead of rounding them
+extract.profile.corners = "Köşeler";
+extract.profile.corners.help = "Dış hattın köşelerini yuvarlamak yerine keskin tutar. En iyi sonucu temiz bir dış hatta verir: pürüzlü bir kenar kabalaşır.";
 extract.profile.width = "Genişlik";
 extract.relax.help = "Şekillendirilmiş detayların çıkarılan ağ örgüsünde sivri uçlar oluşturmaması için ekstrüzyon yönünü (yüzey normallerini) yumuşatır. Detayların kendisi korunur.";
+extract.separate = "Ayır";
+extract.separate.help = "Seçili her yüz grubu için ayrı bir nesne oluşturur. Kapalıyken seçili yüz grupları tek bir nesnede birleşik kalır.";
 extract.side.bevel = "Pah";
 extract.side.bevel.help = "Eğimli ön kenarın genişliği. Derinliği, yüksekliğin yarısıyla sınırlıdır.";
 extract.side.divisions = "Duvar bölümleri";
@@ -686,7 +746,6 @@ extract.wall = "Duvar";
 
 // Auto save section
 file.autoSave = "Otomatik Kaydet";
-file.autoSave.confirm = "Otomatik kayıt kapatılsın mı?";
 // Delete the current autoSave data
 file.autoSave.delete = "Otomatik kaydı sil";
 file.autoSave.help = "Projenizi belirli aralıklarla ayrı bir dosyaya kaydedin.
@@ -708,6 +767,18 @@ file.colorSpace.srgb = "sRGB";
 file.explore = "Keşfet";
 // Export scene file
 file.export = "Dışa Aktar";
+file.export.3mf.color = "";
+file.export.3mf.color.filament = "";
+file.export.3mf.color.help = "";
+file.export.3mf.color.none = "";
+file.export.3mf.color.vertex = "";
+file.export.3mf.filaments = "";
+file.export.3mf.filaments.help = "";
+file.export.3mf.join = "";
+file.export.3mf.join.help = "";
+file.export.3mf.unit = "";
+file.export.3mf.unit.help = "";
+file.export.3mf.warning = "";
 file.export.color0 = "Verteks renklerini";
 file.export.color1 = "pbr boyamasını";
 file.export.color1.help = "Pürüzlük, metaliklik seviyesi ve maske boyamayı dışa aktarır. Bu diğer yazılımlar tarafından göz ardı edilir.";
@@ -816,6 +887,8 @@ file.import.skipTextures = "Dokuları atla";
 file.import.skipTextures.help = "Dosyadan gömülü dokuları yükleme.";
 // Import file section
 file.import.title = "İçe aktar";
+file.import.zbrush.dynamicSubdivision = "Dinamik altbölümleme";
+file.import.zbrush.dynamicSubdivision.help = "ZBrush'ın Dynamic Subdivision özelliğini çoklu çözünürlük seviyelerine dönüştürür. Yalnızca düşük poligonlu mesh'leri içe aktarmak ve bellekten tasarruf etmek için devre dışı bırakın.";
 // Configure import options
 file.importSettings = "İçe aktarma seçenekleri";
 // Export the current selected objects instead of the entire scene
@@ -828,6 +901,13 @@ file.project.add = "Sahneye ekle";
 file.project.add.confirm = "$0 sahneye eklensin mi?";
 // E.g: Clone "my_project"?
 file.project.clone.confirm = "$0 klonlansın mı?";
+// Message at startup: files of another format found in the projects folder became projects. $0 = number of files, $1 = name of the "Recently deleted" popup
+file.project.converted = "Projeye dönüştürülen dosyalar: $0
+Orijinal dosyalar şurada: $1";
+// Files menu: title above the preview of the project open in the scene
+file.project.current = "Geçerli proje";
+// Warning in the delete confirmation popup, when the project is the currently opened one
+file.project.delete.active = "Bu geçerli etkin projedir!";
 // Delete a project (not corresponding to the currently opened one)
 file.project.delete.confirm = "$0 silinsin mi?";
 // Delete a project (corresponding to the currently opened one)
@@ -869,6 +949,12 @@ file.quarantine.deleteAll = "Tümünü sil";
 file.quarantine.failedImport = "İçe aktarma başarısız";
 // $0 = number of days
 file.quarantine.help = "Projeler klasöründen çıkan projelerin verileri ve bir içe aktarmayla değiştirilen dosyalar burada $0 gün saklanır. Başarısız içe aktarmalar siz silene kadar kalır.";
+// Try to load a thumbnail preview for a recently deleted file
+file.quarantine.preview = "";
+// Checkbox in the delete confirmation of a recently deleted entry: the next entries are deleted without asking until Nomad closes
+file.quarantine.silent = "Bir daha sorma";
+// Title of the popup listing the last files opened or saved on the computer (desktop, "On my computer" mode)
+file.recent = "Son dosyalar";
 // Render a screenshot of the scene
 file.render = "İşle";
 // height of exported screenshot
@@ -896,14 +982,22 @@ file.render.warn = "Dışa aktarma çözünürlüğü yüksek ($0x$1)!
 Cihazınızın VRAM'inin yetmemesi ve çökmesi durumuna karşı projenizi kaydettiğinizden emin olun.";
 // width of exported screenshot
 file.render.width = "Genişlik";
-// Open file explorer
-file.scope = "Alan";
-file.scope.external = "Yerinde";
-file.scope.external.help = "Dışarıdan bir projeyi içe aktarırken, kaydetmek asıl dosyanın üzerine yazacaktır.
-Otomatik Kurtarma, dış projeler için desteklenmez.";
-file.scope.internal = "Dahili";
-file.scope.internal.help = "Varsayılan davranış, mobil ile aynıdır.  
-Projeler yalnızca ana Nomad klasörüne kaydedilir.";
+// Desktop only: where Save puts a new project, followed by the two choices; a file already open always saves where it came from
+file.scope = "Yeni projeler";
+// Title of the popup that asks this once, at the first save
+file.scope.ask = "Projeleri nereye kaydetmek istiyorsunuz?";
+// Last line of that popup
+file.scope.ask.help = "Bunu daha sonra Dosyalar menüsünden değiştirebilirsiniz.";
+file.scope.external = "Bilgisayarımda";
+file.scope.external.help = "Diğer masaüstü uygulamaları gibi.
+Kaydet, dosya gezginini açar. Bilgisayarınızdan açılan bir proje kendi dosyasının üzerine kaydedilir.";
+// Beside the preview of the current project: it is saved on the computer, as a file
+file.scope.external.short = "Bilgisayar";
+file.scope.internal = "Nomad içinde";
+file.scope.internal.help = "iPad ve Android ile aynı.
+Projeler Nomad klasörüne kaydedilir ve Dosyalar menüsünde listelenir.";
+// Beside the preview of the current project: it is saved inside Nomad
+file.scope.internal.short = "Nomad";
 file.select.all = "Tümü";
 // Filter nodes that we want to export
 file.select.include = "Dâhil et";
@@ -981,24 +1075,31 @@ gesture.history.hold = "Uzun basılı tut";
 gesture.history.hold.help = "2/3 parmağı basılı tutun (sürekli).";
 // Idle long press with pencil, mouse, finger, etc
 gesture.longPress = "Uzun basılı tut";
-gesture.mask.holdIdle = "Araç";
-gesture.mask.holdIdle.help = "Mask ve SelMask arasında geçiş yapmak için hareket ettirmeden uzun basın ve bırakın.";
-// Hold the finger on screen to toggle between two tools: Mask and SelMask
-gesture.mask.holdStroke = "Darbe";
-gesture.mask.holdStroke.help = "Uzun basma Mask ve SelMask arasında geçiş yapacak ve yeni bir çizgi başlatacaktır.
+gesture.longPress.drag = "Uzun bas + sürükle";
+gesture.longPress.drag.help = "Uzun basın, ardından sürükleyin: araç tek bir darbe için fırça ile lasso arasında geçiş yapar. Pürüzsüzleştir, Seç aracına geçer.
 
-Çizginin sonunda, önceki alet tekrar seçilir.";
+Darbenin sonunda önceki araç yeniden seçilir.";
+gesture.longPress.release = "Uzun bas + bırak";
+gesture.longPress.release.help = "Hareket etmeden uzun basıp bırakın: araç fırça ile lasso arasında geçiş yapar ve öyle kalır.";
+// Label of a small toggle button: turns the long press gestures of curve points and handles on or off
+gesture.longPress.short = "Basılı tut";
 // Enable Mask gesture by tapping once on the screen
 gesture.mask.oneTap = "Tek dokunmalı";
-gesture.mask.oneTap.help = "Ekrana bir kez dokunduğunuzda, Maske düğmesi kısayolunu basılı tutmaya gerek kalmadan maske kısayoluna izin verir.
-
-Aşağıdaki hareketlere olanak sağlar:
-• maskeyi ters çevirmek için arka plana dokunun
-• maskeyi bulanıklaştırmak için maskelenmiş alana dokunun
-• maskeyi netleştirmek için maskelenmemiş alana dokunun";
 // Mouse/Trackpad
 gesture.mouse = "Fare";
 gesture.node = "Düğüm düzenleme";
+gesture.onBackground = "Arka Planda";
+gesture.onBackground.help = "Araç kısayolunu veya düğmesini basılı tutun ve lasso çizmek için arka plandan sürükleyin. Pürüzsüzleştir, onu Seç aracıyla çizer.
+
+Kapalıyken, izin veriliyorsa sürükleme yüzey dışı bir darbe başlatır, aksi halde kamerayı hareket ettirir.
+
+Her tuş ataması bu ayarı geçersiz kılabilir.";
+gesture.oneTap.help = "Kısayol düğmesini basılı tutmak zorunda kalmadan, ekrana bir kez dokunarak araç kısayolunu kullanmaya izin verir.";
+gesture.oneTap.hide.help = "• Arka plan: gizli yüzleri tersine çevir
+• Mesh: dokunulan parçayı gizle";
+gesture.oneTap.mask.help = "• Arka plan: maskeyi tersine çevir
+• Maskeli alan: maskeyi bulanıklaştır
+• Maskesiz alan: maskeyi keskinleştir";
 // Size rejection is when we try to ignore the palm of the hand when we interact with a tablet
 gesture.palmRejection = "Avuç içi reddi";
 gesture.palmRejection.confirm = "Kanvasla etkileşime geçmekte sorun yaşıyorsanız, bu seçeneği devre dışı bıraktığınızdan emin olun!";
@@ -1020,7 +1121,6 @@ gesture.sculpt = "Şekillendir";
 gesture.select = "Nesne seç";
 // Shortcut customization: choose the action performed by the shortcut (select tool, etc.)
 gesture.shortcut = "Kısayol";
-gesture.smooth.holdSelect.help = "Uzun basılı tut, vuruş seçim süresi boyunca seçim aracına geçecektir.";
 // Hold the pointer at the end of a stroke to snap it into a line or a curve
 gesture.strokeSnap = "Kontur yakalama";
 gesture.strokeSnap.delay = "Basılı tutma süresi";
@@ -1045,6 +1145,13 @@ gesture.tool.select = "Seç";
 gesture.tool.transform = "Dönüştür";
 // Multi touch navigation with the macbook trackpad or the Magic Trackpad
 gesture.trackpad = "İzleme dörtgeni";
+// What two fingers on the trackpad do in the curve and shape editors
+gesture.trackpad.curve = "Eğri düzenleyici";
+gesture.trackpad.curve.help = "Eğri ve şekil düzenleyicilerinde izleme dörtgeniyle gezinin. İki parmakla kıstırma her zaman yakınlaştırır.";
+gesture.trackpad.curve.pan = "Kaydır";
+gesture.trackpad.curve.pan.help = "İki parmak düzenleyiciyi kaydırır. Fare tekerleği yine yakınlaştırır.";
+gesture.trackpad.curve.zoom = "Yakınlaştır";
+gesture.trackpad.curve.zoom.help = "İki parmakla kaydırma, fare tekerleği gibi yakınlaştırır.";
 // What two fingers on the trackpad do
 gesture.trackpad.two = "İki parmak";
 gesture.trackpad.two.help = "İzleme dörtgeniyle görünümde gezinin. İki parmakla kıstırma her zaman yakınlaştırır, döndürme ise yuvarlamayı kontrol eder; parmaklardan birini kaldırmak diğer eyleme geçer.";
@@ -1107,8 +1214,22 @@ history.replay.camera = "Kamerayı eski durumuna getir";
 history.replay.camera.help = "Geçmişteki Kamerayı eski durumuna getir seçeneği kapalı olsa bile kamera yeniden oynatılan işlemleri takip eder.";
 // Popup opened by the play button, above its two options
 history.replay.confirm = "Geçmiş yeniden oynatılsın mı?";
+// Option of the replay popup: shows the gizmo, the object handles and the tool overlays in the viewport during the replay
+history.replay.handles = "Tutamaklar";
+history.replay.handles.help = "Görünüm alanında Gizmo'yu, tutamakları ve araç kaplamalarını gösterir.";
 history.replay.help = "Başa döner, ardından işlemleri bu hızda (saniye başına işlem) teker teker yeniden yapar.
 Durdurmak için düğmeye tekrar dokunun. Geri alma, yineleme veya bir kayda dokunma da oynatmayı durdurur.";
+// Option of the replay popup: the replay runs with no interface at all, not even the small replay controls
+history.replay.minify = "Kullanıcı arayüzünü küçült";
+history.replay.minify.help = "Yeniden oynatma denetimlerini de gizler. Yeniden oynatmayı duraklatmak için ekrana dokunun.";
+// Popup shown when the user touches the canvas or uses a shortcut while the history replay runs: the replay waits for a choice
+history.replay.pause = "Yeniden oynatma duraklatıldı";
+// Button of the replay paused popup: ends the replay and jumps to the most recent operation
+history.replay.pause.end = "Sona git";
+// Button of the replay paused popup: the replay continues
+history.replay.pause.resume = "Devam et";
+// Button of the replay paused popup: ends the replay and stays on the current operation
+history.replay.pause.stop = "Burada dur";
 // Option of the replay popup: runs backwards, undoing from the current state to the root
 history.replay.reverse = "Tersine çevir";
 history.replay.reverse.help = "Baştan yeniden oynatmak yerine mevcut durumdan başa kadar işlemleri geri alır.";
@@ -1317,6 +1438,8 @@ item.edit = "Düzenle";
 item.edit.help = "Bu damgayla şekillendirilmiş, bir heykel katmanı ve piksel başına bir dörtgen içeren bir düzlem ekler.
 
 Şekillendirin, ardından `Topoloji -> Pişir -> VDM` ile tekrar pişirin.";
+// Short button label, turns on the option named by the message next to it
+item.enable = "Etkinleştir";
 // Short button label, opens a popup to correct the pixels of an imported image
 item.fix = "Düzelt";
 item.fix.help = "Görüntünün kendisini düzeltir: orta değer, ters çevirme, döndürme.
@@ -1374,6 +1497,8 @@ item.searchFolder = "Yalnızca bu klasörde ara";
 item.select = "Seç";
 // Show an item (object, layer, etc)
 item.show = "Göster";
+// Show items in the library that cannot be used by the current tool or mode
+item.showIncompatible = "";
 // Show the name of every item under its preview image
 item.showName = "Adları göster";
 // The show button of the curve/primitive handlers only toggles them all, instead of picking one kind
@@ -1522,7 +1647,18 @@ light.type.point = "Nokta";
 light.type.spot = "Spot";
 
 link.address = "Bu aygıt";
-link.ai.request = "";
+link.ai.allow = "Yapay zeka uygulamalarına izin ver";
+link.ai.allow.help = "Bu bilgisayardaki yapay zeka uygulamalarının Nomad'ı MCP üzerinden kontrol etmesine izin verir.
+
+Adresi kopyalayıp yapay zeka uygulamanıza HTTP MCP sunucusu olarak ekleyin veya kurulum istemini kopyalayıp yapay zekanıza gönderin. Oturum açma veya anahtar gerekmez.
+
+Nomad, bir uygulama kontrolü almadan önce bir kez sorar. Yeniden sorulması için uygulamayı Eşleştirilmiş cihazlar listesinden kaldırın.";
+link.ai.copy = "MCP adresini kopyala";
+link.ai.copy.short = "MCP";
+link.ai.copyPrompt = "Kurulum istemini kopyala";
+link.ai.portBusy = "$0 bağlantı noktası başka bir uygulama tarafından kullanılıyor";
+link.ai.prompt = "Nomad'ı bir MCP sunucusu olarak ekle: ad nomad, HTTP aktarımı, URL $0, kimlik doğrulama yok.";
+link.ai.request = "$0, Nomad'ı kontrol etmek istiyor";
 link.approve = "Kabul et";
 link.bridges = "Köprü betikleri (GitHub)";
 link.cameras = "Kameralar";
@@ -1565,7 +1701,7 @@ link.mode.nomad.help = "Bir cihazda Ana makine, diğerlerinde Katıl seçeneğin
 link.nearby = "Yakındaki cihazlar";
 link.objects = "Nesneler ve geometri";
 link.off = "Kapalı";
-link.pairings = "";
+link.pairings = "Eşleştirilmiş cihazlar";
 link.peer = "Eş";
 link.peerAddress = "İstemci adresi";
 link.port = "Ağ bağlantı noktası";
@@ -1620,8 +1756,8 @@ material.displacement.apply = "Uygula";
 material.displacement.apply.help = "Verteksleri yer değiştirmeye göre taşır, ardından haritayı kaldırır. Sonuç etkin katmana gider.";
 // Whether the displacement height follows the object scale (local) or stays fixed (world)
 material.displacement.space = "Yükseklik";
-material.displacement.space.help = "Yerel: yükseklik nesnenin ölçeğiyle büyür ve küçülür.
-Dünya: yükseklik, nesnenin ölçeği ne olursa olsun aynı kalır.";
+material.displacement.space.help = "• Yerel: yükseklik nesnenin ölçeğiyle büyür ve küçülür.
+• Dünya: yükseklik, nesnenin ölçeği ne olursa olsun aynı kalır.";
 // Light that the surface can emit (glow)
 material.emissive = "Yayıcı";
 // Invert which side of the object's triangles is culled
@@ -1659,13 +1795,15 @@ material.pbrRefraction.warning = "Kırılma seviyesi için PBR gölgeleme modu g
 // See glossary
 material.pbrRoughnessMetalness.warning = "Pürüzlülük ve Metaliklik seviyesi için PBR gölgeleme modu gereklidir.";
 // See glossary
+material.pbrShadowCatcher.warning = "Gölge yakalayıcı, PBR gölgelendirme modunu gerektirir.";
+// See glossary
 material.pbrSubsurface.warning = "Yüzey altı saçılımı için PBR gölgeleme modu gereklidir.";
 // material (additive and blending) will write into depth
 material.preRefract = "Ön kırılma geçişi";
 material.preRefract.help = "Saydam malzemelerin kırılma geçişinden önce çizilmeye zorlanmasını sağlar.
 
 Kırılmalı bir malzeme diğer saydam yüzeylerin önünde işlendiğinde kullanışlıdır.";
-// Hover help of the palette button beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
+// Hover help of the preset preview beside the Textures title in the mesh Material menu: it opens the painting material presets, a tap copies a preset's textures onto the mesh
 material.preset = "Malzeme önayarı uygula";
 // Material preview in the viewport
 material.preview = "Malzeme önizlemesi";
@@ -1702,7 +1840,7 @@ material.texture.mipmap = "Mipmap";
 // Nearest Filtering (closest sample)
 material.texture.nearest = "En Yakın";
 // Help on the link buttons of the texture settings: a linked section is shared by every linked texture channel
-material.texture.sync = "";
+material.texture.sync = "Bağlı tüm dokularla paylaşılır";
 // Textures, basically images wrapped on models (synonym: Maps, Texture maps)
 material.textures = "Dokular";
 material.textures.help = "İçe aktarılan görseller, Nomad'a döndüğünüzde orijinal dosyalarıyla eşitlenir.";
@@ -1880,6 +2018,8 @@ paint.gradient = "Gradyan";
 paint.gradient.mirror.help = "Eğriyi çizginin ortası etrafında aynalar: bir yarısını düzenleyin, diğer yarısı onu takip eder.";
 // Second material of the gradient, painted where the curve is low; when disabled the paint fades into the surface
 paint.gradientEnd = "Bitiş malzemesi";
+// Help of the Extend button, closed shapes (lasso, ellipse...): the end material also covers everything around the shape
+paint.gradientEnd.extend.help = "Dış hattın ötesine devam eder: şeklin çevresindeki yüzey bitiş malzemesini alır.";
 // Help of the sync button next to the end material title
 paint.gradientEnd.sync = "Boya malzemesini bitiş malzemesine kopyalar.";
 // Factor/Opacity of paint tool
@@ -2123,11 +2263,16 @@ Bu araç için belirli bir basınç ayarı kullanmak istiyorsanız, bu seçenekt
 
 // Geometry Primitive (box, sphere, cylinder, etc)
 primitive = "Primitif";
+// Text and Shape: where the curve crosses the letters or the shape, 0% at the bottom, 100% at the top
+primitive.baseline = "Taban çizgisi";
 primitive.box = "Küp";
 // Box
 primitive.boxRegular = "Aynı büyüklük (küp)";
 // If the revolution surface has caps (E.g: cylinder)
 primitive.cap = "Kapak";
+primitive.cap.clamp = "Örtüşmeyi sınırla";
+primitive.cap.clamp.help = "Kenarlar çarpışmadan önce pahı durdurur; böylece quad döngüleri temiz, üst yüzler düz kalır. Tam pahı dar bölgelerin ötesine itmek için kapatın.";
+primitive.cap.clamp.short = "Sınırla";
 // How the cap surface is filled: Grid or Paving
 primitive.cap.fill = "Dolgu";
 primitive.cap.grid = "Izgara";
@@ -2187,6 +2332,7 @@ primitive.planeSameSize = "Aynı büyüklük (kare)";
 primitive.profile = "Profil";
 // History entry: a control point of the profile was moved
 primitive.profile.point = "Nokta";
+primitive.profile.sync.help = "Bu profildeki düzenlemeler, onu Senkronize açıkken kullanan diğer nesneleri de günceller.";
 primitive.profile.viewport = "Görünümde göster";
 // project points onto a sphere
 primitive.projectSphere = "Küre";
@@ -2194,6 +2340,21 @@ primitive.projectSphere = "Küre";
 primitive.radius = "Yarıçap";
 primitive.radius.end = "Yarıçap sonu";
 primitive.radius.start = "Yarıçap başlangıcı";
+// Primitive extruded from an imported vector drawing (SVG)
+primitive.shape = "Şekil";
+primitive.shape.edit = "Düzenle";
+primitive.shape.empty = "Bu dosyada dolgulu şekil bulunamadı.";
+primitive.shape.limit = "Yüz sınırına ulaşıldı. Tüm şekli göstermek için sınırı artırın.";
+// Short badge on a shape with multiple contours when only a single contour can be used
+primitive.shape.multi = "";
+// Short badge on an open curve when only closed shapes can be used
+primitive.shape.open = "";
+// Opens the list of the curves of a 2D shape, from front to back, to reorder them
+primitive.shape.order = "Sıra";
+primitive.shape.order.help = "Şekiller önden arkaya sıralanır. Bir satırı basılı tutun, ardından yeniden sıralamak için sürükleyin. Bir eğriyi o satırla gruplamak için satırın üst yarısına bırakın. Bir grubu bütün olarak taşımak, döndürmek veya ölçeklemek için ona dokunun. Bir delik altındaki her şekli keser, dolu bir şekil altındaki delikleri doldurur.";
+// Toggle on a group of curves in a 2D shape: whether its overlapping curves cut each other or fill
+primitive.shape.overlaps = "Çakışmalar";
+primitive.shape.overlaps.help = "Bir grubun eğrilerinin çakıştıkları yerde nasıl dolduğu. Kes: başka bir eğrinin içindeki eğri onu her zaman keser. Doldur: biri ters yönde çizilmedikçe çakışan eğriler toplanır.";
 // Size (of cube x dimension)
 primitive.size = "Büyüklük";
 primitive.sizeX = "X Büyüklüğü";
@@ -2209,8 +2370,11 @@ primitive.text.bend = "Bük";
 primitive.text.bold = "Kalın";
 primitive.text.boldItalic = "Kalın İtalik";
 primitive.text.center = "Ortalanmış";
+primitive.text.conform = "Uydur";
+primitive.text.conform.help = "Mesh'in yüzeyi ne kadar yakından izlediği. Düşük değerler küçük çıkıntıları yok sayar ve rijide doğru düzleşir.";
 primitive.text.depth = "Derinlik";
 primitive.text.edit = "Metni düzenle";
+primitive.text.fan = "Yelpaze";
 primitive.text.font = "Yazı tipi";
 primitive.text.italic = "İtalik";
 primitive.text.left = "Sol";
@@ -2257,6 +2421,8 @@ Beklediğiniz şekilde çalışmayacağından, simetriyi devre dışı bırakman
 
 Diğer düzlemleri etkileyen bir düzlemi boyamak için maske panelinde `Topolojik bağlantılı` seçeneğini kullanabilirsiniz.";
 primitive.tube = "Tüp";
+primitive.tube.unfold = "Katlanmayı önle";
+primitive.tube.unfold.help = "Tüpün kendi üzerine katlanmaması için keskin bükümlerin iç tarafını sıkıştırır.";
 // Finalize the primitive as a sculptable mesh; this does not mean checking data validity
 primitive.validate = "Tamamla";
 
@@ -2316,9 +2482,9 @@ repeater.surface.scatter = "Dağıt";
 // Surface repeater: draw another random set
 repeater.surface.shuffle = "Karıştır";
 repeater.surface.shuffle.help = "Başka bir rastgele küme seçer.";
-// Surface repeater: move the original child onto the surface
-repeater.surface.snap = "Yakala";
-repeater.surface.snap.help = "Orijinalin eksen merkezini en yakın yüzey noktasına yansıtır ve yukarı eksenini normale hizalar. Kopyalar izler.";
+// Surface repeater: put the first child back on the surface, upright
+repeater.surface.snap = "Alt öğeyi sıfırla";
+repeater.surface.snap.help = "İlk alt öğeyi yüzeye geri yerleştirir: pivotu en yakın noktaya, yukarı ekseni normal boyunca. Boyutu korunur, diğer alt öğeler onu izler.";
 // Surface repeater, Scatter mode: the minimum distance between two copies
 repeater.surface.spacing = "Aralık";
 repeater.surface.spacing.help = "İki kopya arasındaki en az mesafe. Karıştır başka bir düzen oluşturur.";
@@ -2491,6 +2657,24 @@ Ağ örgüsünü daha yüksek bir çözünürlükte görüntülemek isterseniz, 
 // Maximum number of vertices (points)
 settings.multires.maxVertices = "Maks. verteks sayısı";
 settings.multires.maxVertices.help = "Nomad alt bölümlemeden önce bellek kontolü yürütmez, çok yüksek sayılar kolaylıkla çökmelere yol açabilir.";
+// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
+settings.navigator = "Gezgin";
+// Alignment (can be auto/on/off)
+settings.navigator.align = "Hizalamayı Sınırla";
+settings.navigator.align.help = "Görünümleri dünya ekseni ile hizalayın. Etkinleştirildiğinde, sadece 6 sabit görünüm mümkündür.
+
+Otomatikte, kısıtlama sadece kamera Yörünge modundayken gerçekleşir.";
+// Extra snapping views on the edges and corners of the navigator
+settings.navigator.edgeCorner = "Kenarlar ve köşeler";
+settings.navigator.edgeCorner.help = "Kenarlara ve köşelere tutturma görünümleri ekler (kehribar bölgeler).";
+// Flip the camera (rotate 180° to see the other side)
+settings.navigator.flip = "180° Çevir";
+settings.navigator.flip.help = "Görünüm zaten sabitlendiğinde görünümü çevir.";
+// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
+settings.navigator.turntable = "Döner platform sürüklemesi";
+settings.navigator.turntable.help = "Gezgin'i sürüklemek kamerayı yatış yapmadan döndürür ve her yaslama görünümünde durur.
+
+Gezgin'i bunun yerine İztopu dönüşüyle sürüklemek için bu seçeneği devre dışı bırakın. Her iki durumda da sürükleme yatay veya dikey kalır.";
 // These options will be reset when the app restarts
 settings.notSaved = "Bu seçenekler ayarlara kaydedilmez.";
 // Outline (contour highlight around the selected object)
@@ -2540,27 +2724,13 @@ settings.showMasking = "Maskeyi göster";
 settings.showPainting = "Boyamayı göster";
 // https://en.wikipedia.org/wiki/Shading
 settings.smoothShading = "Yumuşak gölgelendirme";
-// Navigation widget in the viewport corner, shaped as a cube, a sphere or axes (easy to snap/align the view)
-settings.navigator = "Gezgin";
-// Alignment (can be auto/on/off)
-settings.navigator.align = "Hizalamayı Sınırla";
-settings.navigator.align.help = "Görünümleri dünya ekseni ile hizalayın. Etkinleştirildiğinde, sadece 6 sabit görünüm mümkündür.
-
-Otomatikte, kısıtlama sadece kamera Yörünge modundayken gerçekleşir.";
-// Extra snapping views on the edges and corners of the navigator
-settings.navigator.edgeCorner = "Kenarlar ve köşeler";
-settings.navigator.edgeCorner.help = "Kenarlara ve köşelere tutturma görünümleri ekler (kehribar bölgeler).";
-// Flip the camera (rotate 180° to see the other side)
-settings.navigator.flip = "180° Çevir";
-settings.navigator.flip.help = "Görünüm zaten sabitlendiğinde görünümü çevir.";
-// Dragging the navigator rotates like the Turntable mode, even if the camera is in Trackball
-settings.navigator.turntable = "Döner platform sürüklemesi";
-settings.navigator.turntable.help = "Gezgin'i sürüklemek kamerayı yatış yapmadan döndürür ve her yaslama görünümünde durur.
-
-Gezgin'i bunun yerine İztopu dönüşüyle sürüklemek için bu seçeneği devre dışı bırakın. Her iki durumda da sürükleme yatay veya dikey kalır.";
 // Stats (information logs about the scene displayed on screen)
 settings.stats = "İstatistik";
 settings.stats.all = "Tüm sahneyi göster";
+// Stats option: an extra line with the memory taken by the meshes, the undo history and the textures
+settings.stats.memory = "Bellek ayrıntıları";
+// Stats option: tapping the stats opens the Memory panel. Auto turns it off on small screens like phones
+settings.stats.memoryTap = "Dokunma Belleği açar";
 // If the object is opened (a simple plane for example), two sided means we'll be able to see if from the two sides of the planes
 settings.twoSided = "İki taraflı";
 settings.twoSided.help = "Yüzler her iki taraftan da görülebilir.";
@@ -2615,13 +2785,13 @@ shading.textures.help = "Hâlen Nomad içinde dokular oluşturamaz ya da düzenl
 
 Ama dokular içeren bir dosyayı içe aktarırsanız, bunları yapabilmeniz gerekir.
 
-• Desteklenen dokular
-Opaklık: Aydınlatılmış, MatCap, Aydınlatmasız
-Normal: Aydınlatılmış, MatCap
-Renk: Aydınlatılmış, Aydınlatmasız
-Yayıcı: Aydınlatılmış
-Pürüzlülük: Aydınlatılmış
-Metaliklik: Aydınlatılmış";
+Desteklenen dokular:
+• Opaklık: Aydınlatılmış, MatCap, Aydınlatmasız
+• Normal: Aydınlatılmış, MatCap
+• Renk: Aydınlatılmış, Aydınlatmasız
+• Yayıcı: Aydınlatılmış
+• Pürüzlülük: Aydınlatılmış
+• Metaliklik: Aydınlatılmış";
 // Unlit rendering mode, it simply displays a solid/flat color
 shading.unlit = "Aydınlatmasız";
 shading.unlit.help = "Işıklandırma olmadan, tek renkli gölgelendirme modudur.";
@@ -2641,6 +2811,8 @@ space.local = "Yerel";
 space.screen = "Ekran";
 space.world = "Dünya";
 
+// Memory taken by brushes, matcaps, environments and other library items
+stat.assets = "Varlıklar";
 // Disk space taken by the undo/redo history spilled to storage
 stat.diskHistory = "Geçmiş diski";
 // Polygon faces, not human faces
@@ -2659,11 +2831,15 @@ stat.ramOther = "Diğer";
 // Memory taken by the scene
 stat.ramScene = "Sahne";
 stat.scene.vertex = "Sahne verteksleri";
+// Memory the system charges the app that Nomad does not count itself
+stat.untracked = "İzlenmeyen";
 stat.used = "Kullanılan: $0";
 // Memory used by the app (RAM, not storage!)
 stat.usedMemory = "Kullanılan bellek";
 stat.vertex = "Verteks";
 stat.vertices = "Verteksler";
+// VRAM = video memory on the graphics card
+stat.vram = "VRAM";
 // VRAM = video memory on the graphics card
 stat.vramRender = "Vram işleme";
 // VRAM = video memory on the graphics card
@@ -2844,20 +3020,19 @@ stroke.depth.min = "Alt alan";
 stroke.depth.offset = "Yükseklik ofseti";
 stroke.falloffProject = "Etki";
 stroke.falloffProject.circle = "Daire";
-stroke.falloffProject.cylinder = "Silindir";
-stroke.falloffProject.help = "• Küre (3d)
-Etki, köşenin fırçanın merkezine olan mesafesi alınarak hesaplanır.
-
-• Daire (2d)
-Köşe önce alan düzlemine yansıtılır, ardından fırçanın merkezine olan mesafesi alınır.
+stroke.falloffProject.circle.help = "Köşe önce alan düzlemine yansıtılır, ardından fırçanın merkezine olan mesafesi alınır.
 Bu, alfaların örneklenme şekline benzerdir.";
+stroke.falloffProject.cylinder = "Silindir";
+stroke.falloffProject.cylinder.help = "Fırça siluet ekseni boyunca derinliği yok sayar ve tüm mesh'in içinden geçer.";
 // Falloff measured across the stroke: the curve becomes the cross-section of the stroke
 stroke.falloffProject.ridge = "Sırt";
+stroke.falloffProject.ridge.help = "Düşüş darbe boyunca enine uzanır: eğri, darbenin kesiti olur.";
 // Help of the symmetry button next to the falloff curve, when the falloff is Ridge
 stroke.falloffProject.ridge.mirror.help = "Profili fırça darbesi boyunca yansıtır: bir tarafı düzenlediğinizde diğer taraf onu izler.
 
 Kapalıyken eğri, fırça darbesinin sol tarafından sağ tarafına gider.";
 stroke.falloffProject.sphere = "Küre";
+stroke.falloffProject.sphere.help = "Etki, köşenin fırçanın merkezine olan mesafesi alınarak hesaplanır.";
 // Synonymous: Scatter/Jitter/Randomize
 stroke.jitter = "Rastgeleleştir";
 stroke.jitter.period = "Periyot (daha yavaş)";
@@ -2910,6 +3085,17 @@ Bu seçenek, küçük bir ekranda parmaklarınızı kullanırken, parmağınız�
 // Share the radius value across all tools
 stroke.shareRadius = "Yarıçapı paylaş";
 stroke.shareRadius.help = "Yarıçap değerini tüm araçlara paylaşır.";
+// How the side bar shows the tool strokes
+stroke.sideBar = "Yan çubuk";
+stroke.sideBar.all = "Tüm araçlara uygula";
+stroke.sideBar.all.confirm = "Bu yan çubuk düzeni her araç için kullanılsın mı?";
+stroke.sideBar.button = "Tek düğme";
+stroke.sideBar.button.help = "Tek bir düğme darbe listesini açar.";
+stroke.sideBar.column = "Tüm darbeler";
+stroke.sideBar.column.help = "Her darbe için bir düğme. Yarıçap ve yoğunluk her darbenin açılır penceresine taşınır.";
+stroke.sideBar.help = "Yan çubuğun darbeleri her araç için nasıl gösterdiği.";
+stroke.sideBar.hidden = "Gizli";
+stroke.sideBar.hidden.help = "Darbe düğmesi yok. Darbeyi bu menüden seçin.";
 // Infinite depth, move everything under the circle, disregarding depth
 stroke.silhouette = "Siluet";
 stroke.silhouette.closest = "En Yakın";
@@ -2939,16 +3125,18 @@ stroke.trail.count.help = "En son fırça darbesi noktalarını yeniden uygula."
 stroke.trail.enable = "İz";
 stroke.trail.intensity = "İz yoğunluğu";
 stroke.trail.radius = "İz yarıçapı";
+// Second line under "Radius" / "Intensity" on the anchored stroke buttons
+stroke.type.anchor = "";
 // Sculpt and paint along the brush stroke at regular spacing
 stroke.type.dot = "Nokta";
 // Sculpt continuously
 stroke.type.drag = "Sürükle";
 // Lock a region and move it around
 stroke.type.grab = "Yakala";
-// Lock a region and sculpt it by changing the tool intensity
-stroke.type.grabIntensity = "Yakala • dinamik yoğunluk";
-// Lock a point of interest and sculpt it by changing the tool radius
-stroke.type.grabRadius = "Yakala • dinamik yarıçap";
+// Press to anchor the brush, then drag to set the tool intensity (like Blender's anchored stroke)
+stroke.type.grabIntensity = "Sabit noktadan yoğunluk";
+// Press to anchor the brush, then drag to set the tool radius (Blender's anchored stroke)
+stroke.type.grabRadius = "Sabit noktadan yarıçap";
 // Roll the brush alpha along the stroke; "Roll" is not "Role"
 stroke.type.roll = "Yuvarla";
 // Tile/repeat the brush alpha across a screen-aligned projection
@@ -3036,20 +3224,40 @@ symmetry.toolIgnore = "Geçerli araç simetriyi göz ardı ediyor.";
 toggle.auto = "Otomatik";
 toggle.no = "Hayır";
 toggle.off = "Kapalı";
+toggle.on = "Açık";
 toggle.yes = "Evet";
 
 // If an option is shared among the tools
 tool.all = "Tümü";
 // Ideally short strings (Arrange selected objects)
 tool.arrange = "Düzenle";
+// Ideally short strings (Bend a sculpted object along a curve)
+tool.bend = "Bük";
+// Bend tool toggle: turns the bending on once the curve is placed along the object
+tool.bend.activate = "Etkinleştir";
+tool.bend.activate.help = "Nesneyi eğriyle bükmek için açın. Kapalıyken eğri nesneyi bükmeden hareket eder, böylece önce onu yerleştirebilirsiniz.";
+tool.bend.fit = "Otomatik uydur";
+tool.bend.fit.help = "Eğriyi nesnenin ortası boyunca yerleştirir.";
+tool.bend.fitSurface = "Yüzeye uydur";
+tool.bend.fitSurface.help = "Eğriyi yüzeyini izleyerek nesne boyunca yerleştirir.";
 // Ideally short strings
 tool.brush = "Fırça";
+tool.brush.clampRadius = "Yarıçap içinde kal";
+tool.brush.clampRadius.help = "Verteksler asla fırça yarıçapının ötesine geçmez, böylece yüksek yoğunluk geride dikenler bırakamaz. Daha güçlü bir etki için kapatın.";
 // Ideally short strings
 tool.clay = "Kil";
 // Ideally short strings (Subtract)
 tool.clay.sub = "Alt";
 // Ideally short strings (Delete Layer, a tool that can cancel the Layer deformation/paint)
 tool.clearLayer = "KatmanSil";
+tool.conform = "Uydur";
+tool.conform.attract = "Çek";
+tool.conform.attract.help = "Sürüklerken mesh'in yakındaki kısımlarını diğer yüzeylere doğru çeker. %0'da mesh yapışmadan yalnızca çarpışır.";
+tool.conform.nodes = "Detay";
+tool.conform.selfCollide = "Kendi kendine çarpışma";
+tool.conform.showNodes = "Düğümler";
+tool.conform.wrap = "Sar";
+tool.conform.wrap.help = "Mesh'i yakındaki yüzeylerin üzerine çeker. Daha yakına çekmek için tekrar dokunun.";
 // Ideally short: create a sharp groove or fold in the sculpted surface; this does not bend the object
 tool.crease = "Oluk";
 tool.crease.offsetFactor = "Ofset faktörü";
@@ -3099,6 +3307,8 @@ tool.gizmo.autoHide = "Etkileşimde gizle";
 // If true, there is less spacing between gizmo handlers (rotate, scale, etc)
 tool.gizmo.compact = "Kompakt";
 tool.gizmo.distribute = "Dağıt";
+// Opacity of the other gizmo handles while one is dragged
+tool.gizmo.editOpacity = "";
 // Ideally short strings
 tool.gizmo.editPivot = "Eksen";
 // Angle threshold
@@ -3163,6 +3373,9 @@ tool.gizmo.tap.normal = "Normal";
 tool.gizmo.tap.normal.help = "Gizmo'yu ilk kesişime taşıyıp yüzey normaline göre hizalar.";
 tool.gizmo.tap.pivot = "Tek dokunuşta (Eksen modu)";
 tool.gizmo.tap.pivot.help = "Yalnızca Eksen açıkken etkindir: örgü yüzeyine bir kez dokunulduğunda eksenin nasıl taşınacağını belirler.";
+// Draws the uniform scale handle of the gizmo as a large outer ring instead of a small dot
+tool.gizmo.uniformRing = "";
+tool.gizmo.uniformRing.help = "";
 // Ideally short strings (Hide)
 tool.hide = "Gizle";
 // Fill the object's hole
@@ -3176,6 +3389,8 @@ tool.hole.threshold = "Eşik epsilon";
 tool.hole.threshold.help = "Bu değerde küçük bir ayarlama yapmak delik doldurma algoritmasında yardımcı olabilir.";
 // Ideally short strings
 tool.inflate = "Şişir";
+// Slider next to Inflate: the shape swells as a whole, like a balloon
+tool.inflate.balloon = "Balon";
 // Ideally short strings (Insert object into the scene)
 tool.insert = "Ekle";
 // Intensity of the tool (force)
@@ -3205,6 +3420,8 @@ tool.lattice.falloff = "Düşüş";
 tool.lattice.grid = "Izgara noktaları";
 // Invert the selected editable lattice points
 tool.lattice.invertSelection = "Seçimi tersine çevir";
+// Opacity of the lattice cage parts hidden behind the meshes (short, shown under a slider value)
+tool.lattice.occluded = "Örtülü";
 // Lattice edit mode: drag the points/edges directly
 tool.lattice.points = "Noktalar";
 // How stiff the lattice interpolation is (0 smooth bspline, 1 rigid linear)
@@ -3359,20 +3576,29 @@ tool.shape = "Biçim";
 tool.shape.band = "Şerit";
 // Ideally short strings (Band selection: past the far guide, everything keeps the full value, like a soft half-space)
 tool.shape.bandExtend = "Uzat";
+// Ideally short strings (Band selection: past both guides, the near side keeps the start value and the far side the full value)
+tool.shape.bandExtend.both = "Uzat: İki taraf";
+tool.shape.bandExtend.both.help = "Yakın taraf da eğrinin başındaki değerle devam eder.";
+// Ideally short strings (Band selection: only past the far guide)
+tool.shape.bandExtend.end = "Uzat: Tek taraf";
 tool.shape.bandExtend.help = "Kılavuzların ötesine devam eder: uzak taraf şeritte durmak yerine tam değeri alır.";
+// Ideally short strings (Band selection: stops at both guides)
+tool.shape.bandExtend.off = "Uzat: Kapalı";
 // Ideally short strings (Band selection: swap which guide the gradient starts from)
 tool.shape.bandFlip = "Ters çevir";
+tool.shape.bandWidth = "";
+tool.shape.bandWidth.help = "";
 // Ideally short strings (Whether a shape is closed or not, a tube is open, a torus is closed)
 tool.shape.closed = "Kapalı";
 // Ideally short strings (Curve selection, same as Lasso and it's an open shape)
 tool.shape.curve = "Eğri";
 tool.shape.edit = "Düzenle";
-tool.shape.edit.help = "Kapalı: bırakınca uygula.
-Açık: bırakınca düzenle.
-Basılı tut: bırakınca uygula veya düzenlemek için basılı tut.";
 tool.shape.edit.longPress = "Düzenle: basılı tut";
+tool.shape.edit.longPress.help = "Bırakınca uygula veya düzenlemek için basılı tut.";
 tool.shape.edit.off = "Düzenle: kapalı";
+tool.shape.edit.off.help = "Bırakınca uygula.";
 tool.shape.edit.on = "Düzenle: açık";
+tool.shape.edit.on.help = "Bırakınca düzenle.";
 // Ideally short strings (Ellipse selection)
 tool.shape.ellipse = "Elips";
 // The selection ellipse will be centered around the cursor
@@ -3381,10 +3607,14 @@ tool.shape.ellipseCentered = "Ortalanmış";
 tool.shape.ellipseCircle = "Daire";
 // Ideally short strings (Flip/Invert/Negate the shape)
 tool.shape.flip = "Ters Çevir";
+tool.shape.join = "";
+tool.shape.join.help = "";
 // Ideally short strings (Lasso selection)
 tool.shape.lasso = "Lasso";
 // Ideally short strings (Line selection, split the screen in half)
 tool.shape.line = "Çizgi";
+tool.shape.offset = "";
+tool.shape.offset.help = "";
 // Ideally short strings (Path selection, same as Lasso but with more precision and it's an open shape)
 tool.shape.path = "Yol";
 // Ideally short strings (Polygon selection, same as Lasso but with more precision)
@@ -3405,21 +3635,23 @@ tool.smooth = "Pürüzsüzleştir";
 // Face group outlines keep their corners while the rest of the outline smooths
 tool.smooth.corner = "Köşeleri koru";
 tool.smooth.corner.help = "Yüz grubu sınırları bu açıdan daha fazla döndükleri yerlerde sabit kalır; böylece kenarlar pürüzsüzleşirken köşeler keskin kalır. Yüz grubu Pürüzsüzleştir ve Rahatlat ile çalışır.";
+// Smooth and Relax keep the face group borders: a border vertex only moves along its border
+tool.smooth.group = "Keskin sınır";
+tool.smooth.group.help = "Yüz grubu sınırları yalnızca kendi boyunca kayar, böylece her grup dış hattını korur.";
 // The vertex on the boundary of the mesh will stay still
 tool.smooth.keepBoundary = "Sınırı koru";
 tool.smooth.keepBoundary.help = "Mesh sınırındaki köşeler sabit kalacaktır.";
+tool.smooth.keepBoundary.short = "Sınırı koru";
 // Ideally short strings (Tries to smooth the topology by making the polygons more regular)
 tool.smooth.relax = "Rahatlat";
 tool.smooth.screen = "Ekran düzleştirme";
 tool.smooth.screen.help = "Yüksek poligonlu durumlarda bile bağımsız düzleştirme alabilmek için bu seçeneği kullanın.";
 tool.smooth.screen.samples = "Ekran örnekleri";
-tool.smooth.stable = "Stabil düzleştirme";
-tool.smooth.stable.help = "Düzleştirmeyi topoloji bağımsız hale getirmeye çalışır.
-
-Bu mod, değişen topoloji yoğunluğu ve yüksek düzleştirme yoğunluk değeri ile en iyi şekilde çalışır.";
 tool.smooth.taubin = "Hacmi koru";
-tool.smooth.taubin.inflate = "Şişir";
-tool.smooth.taubin.shrink = "Küçült";
+tool.smooth.taubin.short = "Hacmi koru";
+tool.smooth.uniform = "Düzgün yumuşatma";
+tool.smooth.uniform.help = "Seyrek alanlar yoğun alanlardan daha hızlı yumuşamasın diye yumuşatmayı yerel kenar uzunluğuna göre ölçekler.";
+tool.smooth.uniform.short = "Düzgün";
 // Ideally short strings (Smudge the paint of the object)
 tool.smudge = "Leke";
 tool.smudge.quality = "Kalite";
@@ -3558,9 +3790,9 @@ Pişirme için tipik iş akışı şöyledir:
 İşlem sonrasında, tepe renkleri yeni bir devre dışı katmana taşınacak, böylece renkli doku ile çarpılmak yerine göz ardı edilmek üzere.
 
 Seçilen nesnelerin hangi nesnelerinin 'baking' için kullanılacağı belirlenecektir:
-- tüm seçili nesneler ve ana seçili nesne 'baked' olacak (sahne menüsünde güçlü vurgulama)
-- eğer sadece bir seçili nesne varsa, görünür tüm nesneler göz önünde bulundurulacaktır
-- aksi takdirde, eğer tüm nesneler gizlenmişse (örneğin Solo kullanılarak), tüm sahne dikkate alınacaktır";
+• tüm seçili nesneler ve ana seçili nesne 'baked' olacak (sahne menüsünde güçlü vurgulama)
+• eğer sadece bir seçili nesne varsa, görünür tüm nesneler göz önünde bulundurulacaktır
+• aksi takdirde, eğer tüm nesneler gizlenmişse (örneğin Solo kullanılarak), tüm sahne dikkate alınacaktır";
 // Warning shown after a VDM bake, the border of the plane is its outer edge
 topology.bake.vdm.border = "Heykel düzlemin kenarına ulaşıyor; damgalandığında VDM sert bir kenar gösterecek.";
 // Error shown when a VDM bake fails
@@ -3617,22 +3849,17 @@ topology.dynamic.detail = "Detay";
 topology.dynamic.global = "Genel açık/kapalı";
 topology.dynamic.method = "Detayın kaynağı:";
 topology.dynamic.method.constant = "Sabit";
-topology.dynamic.method.help = "• Yakınlaştırma
-Detay seviyesi yüzeye olan uzaklığa bağlıdır.
-
-• Yarıçap
-Araç yarıçapı detay miktarını belirler.
-
-• Sabit
-Detay sabittir, detay değeri voksel kaydırıcısıyla da paylaşılır.";
+topology.dynamic.method.constant.help = "Detay sabittir, detay değeri voksel kaydırıcısıyla da paylaşılır.";
 topology.dynamic.method.radius = "Yarıçap";
+topology.dynamic.method.radius.help = "Araç yarıçapı detay miktarını belirler.";
 topology.dynamic.method.screen = "Ekran";
+topology.dynamic.method.screen.help = "Detay seviyesi yüzeye olan uzaklığa bağlıdır.";
 topology.dynamic.quality = "Tercih et...";
-topology.dynamic.quality.help = "Kaliteyi seçerseniz, 2 temel farklılık şunlar olur:
-• Rötuş, şekillendirme operatöründen daha önce uygulanır, çok küçük detayları boyarken veya şekillendirirken daha az interpolasyon artifaktı alırsınız
-• Rötuş aşamalı olarak uygulanmaz, çok küçük detayları şekillendiriyorsanız veya hızlı darbeler yapıyorsanız, topoloji her zaman doğru şekilde rötuşlanır";
 topology.dynamic.quality.quality = "Kalite";
+topology.dynamic.quality.quality.help = "Rötuş, şekillendirme operatöründen daha önce uygulanır, çok küçük detayları boyarken veya şekillendirirken daha az interpolasyon artifaktı alırsınız.
+Rötuş aşamalı olarak uygulanmaz, çok küçük detayları şekillendiriyorsanız veya hızlı darbeler yapıyorsanız, topoloji her zaman doğru şekilde rötuşlanır.";
 topology.dynamic.quality.speed = "Hız";
+topology.dynamic.quality.speed.help = "Darbenin daha az noktasını tek geçişte rötuşlar. Daha hızlıdır, ancak hızlı darbeler ve çok küçük detaylar daha az rötuşlanmış olabilir.";
 topology.dynamic.useFalloff = "Darbe düşüşünü kullan";
 // Whether the pencil pressure can impact the level of detail
 topology.dynamic.usePressure = "Yarıçapta basınç kullan";
@@ -3727,14 +3954,13 @@ topology.surface.extrapolate = "Verteks ekstrapolasyonu";
 topology.surface.method = "Yöntem";
 // We can only remove triangles/quads (synonym: Simplify)
 topology.surface.method.decimation = "Azaltım";
-topology.surface.method.help = "Dinamik topoloji davranışı:
-• Tek tipleştirme: detay ekleme ve çıkarma
-• Alt bölüm: detay ekleme
-• Azaltım: detay çıkarma";
+topology.surface.method.decimation.help = "Detay çıkarma.";
 // We can only add triangles/quads (synonym: Refine)
 topology.surface.method.subdivision = "Alt bölümleme";
+topology.surface.method.subdivision.help = "Detay ekleme.";
 // Uniformisation means we can both add and remove triangles/quads
 topology.surface.method.uniformisation = "Tek tipleştirme";
+topology.surface.method.uniformisation.help = "Detay ekleme ve çıkarma.";
 // Dynamic topology (DynTopo)
 topology.surface.remesh = "Yeniden ağ örgülendirme";
 topology.surface.useMasking = "Maskelenmiş alanı koru";
